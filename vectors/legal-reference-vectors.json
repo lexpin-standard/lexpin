@@ -1,0 +1,1488 @@
+{
+ "_about": "Test vectors for the legal reference string, jur:act[@edition[:lang]][/path][!reading][#q=digest]. An implementation reads each valid string to the parts shown and writes the parts back to the same string; it refuses each invalid string with the error shown; it gives each printed label the label shown; and it gives each text the normalised form and the digest shown (the first 16 hexadecimal characters of the SHA-256 of the normalised text in UTF-8). One list needs the registers: with each register's closed list of the kinds of act, a resolver refuses each string of unknown_act_kinds with the error shown, at the kind shown; each of these strings is well formed, so the grammar alone accepts it.",
+ "format": "legal-reference-vectors/v0",
+ "kinds": [
+  "art",
+  "par",
+  "sub",
+  "pnt",
+  "ind",
+  "snt",
+  "int",
+  "anx",
+  "rct",
+  "prot",
+  "part",
+  "tit",
+  "cpt",
+  "sct",
+  "pg",
+  "fn",
+  "wrp",
+  "cit",
+  "ssct"
+ ],
+ "counted_kinds": [
+  "sub",
+  "ind",
+  "snt",
+  "int",
+  "wrp",
+  "cit"
+ ],
+ "readings": [
+  "a-contrario"
+ ],
+ "errors": [
+  "empty",
+  "work",
+  "jurisdiction",
+  "act",
+  "edition",
+  "language",
+  "path",
+  "kind",
+  "label",
+  "range",
+  "reading",
+  "digest",
+  "counted_kind_needs_edition"
+ ],
+ "valid": [
+  {
+   "ref": "eu:dir.2006.112",
+   "note": "An act of the European Union, no place: the whole Directive",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "path": []
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/art_44",
+   "note": "An edition (the day the consolidated text states) and an article",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "art",
+      "label": "44"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/art_59c/par_1/pnt_b",
+   "note": "An article with a letter, its paragraph, its point",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "art",
+      "label": "59c"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "pnt",
+      "label": "b"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/art_54/par_1/sub_2",
+   "note": "A subparagraph is counted, so the reference names its edition",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "art",
+      "label": "54"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "sub",
+      "label": "2"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/anx_iii/pnt_10c",
+   "note": "A point of an annex",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "anx",
+      "label": "iii"
+     },
+     {
+      "kind": "pnt",
+      "label": "10c"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@:fr",
+   "note": "A language other than the default, no edition",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "lang": "fr",
+    "path": []
+   }
+  },
+  {
+   "ref": "eu:dir.2025.516@orig/art_2/pnt_4/pnt_b",
+   "note": "The text as first published; a point inside a point",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2025.516",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "art",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "4"
+     },
+     {
+      "kind": "pnt",
+      "label": "b"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:reg-impl.2011.282@2025-04-14/art_24b",
+   "note": "An Implementing Regulation: the kind holds the hyphen",
+   "parts": {
+    "jur": "eu",
+    "act": "reg-impl.2011.282",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "art",
+      "label": "24b"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:cjeu.2005.446/par_33",
+   "note": "A judgment of the Court of Justice, by its paragraph",
+   "parts": {
+    "jur": "eu",
+    "act": "cjeu.2005.446",
+    "path": [
+     {
+      "kind": "par",
+      "label": "33"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/rct_5",
+   "note": "A recital",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "rct",
+      "label": "5"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/tit_v/cpt_3/sct_2/art_44",
+   "note": "A title, a chapter and a section before the article",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "tit",
+      "label": "v"
+     },
+     {
+      "kind": "cpt",
+      "label": "3"
+     },
+     {
+      "kind": "sct",
+      "label": "2"
+     },
+     {
+      "kind": "art",
+      "label": "44"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:ec-notes.2024.sme-scheme@orig/pg_117",
+   "note": "A page of a document that has no numbered parts",
+   "parts": {
+    "jur": "eu",
+    "act": "ec-notes.2024.sme-scheme",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "pg",
+      "label": "117"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:ec-notes.2024.sme-scheme@orig/fn_124",
+   "note": "A footnote",
+   "parts": {
+    "jur": "eu",
+    "act": "ec-notes.2024.sme-scheme",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "fn",
+      "label": "124"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:ec-notes.2024.sme-scheme@orig",
+   "note": "A guidance document with no number: a short name of its subject",
+   "parts": {
+    "jur": "eu",
+    "act": "ec-notes.2024.sme-scheme",
+    "edition": "orig",
+    "path": []
+   }
+  },
+  {
+   "ref": "pt:civa@2026-05-20/art_18/par_1/pnt_c",
+   "note": "A code cited by name; article, número, alínea",
+   "parts": {
+    "jur": "pt",
+    "act": "civa",
+    "edition": "2026-05-20",
+    "path": [
+     {
+      "kind": "art",
+      "label": "18"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "pnt",
+      "label": "c"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pt:civa@2026-05-20/art_58-a/par_1",
+   "note": "An inserted article (Art. 58.º-A)",
+   "parts": {
+    "jur": "pt",
+    "act": "civa",
+    "edition": "2026-05-20",
+    "path": [
+     {
+      "kind": "art",
+      "label": "58-a"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pt:civa@2026-05-20/anx_lista-i/pnt_2.27",
+   "note": "An item of a list annexed to the code; the label keeps its dot",
+   "parts": {
+    "jur": "pt",
+    "act": "civa",
+    "edition": "2026-05-20",
+    "path": [
+     {
+      "kind": "anx",
+      "label": "lista-i"
+     },
+     {
+      "kind": "pnt",
+      "label": "2.27"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pt:civa/art_6/par_6/pnt_a!a-contrario",
+   "note": "A reading: the provision applies by its contrary",
+   "parts": {
+    "jur": "pt",
+    "act": "civa",
+    "path": [
+     {
+      "kind": "art",
+      "label": "6"
+     },
+     {
+      "kind": "par",
+      "label": "6"
+     },
+     {
+      "kind": "pnt",
+      "label": "a"
+     }
+    ],
+    "reading": "a-contrario"
+   }
+  },
+  {
+   "ref": "pt:lei.2022.10-a@2024-12-31/art_4/par_1/pnt_c",
+   "note": "A numbered act: kind, year, number",
+   "parts": {
+    "jur": "pt",
+    "act": "lei.2022.10-a",
+    "edition": "2024-12-31",
+    "path": [
+     {
+      "kind": "art",
+      "label": "4"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "pnt",
+      "label": "c"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pt:portaria.2023.87.s2",
+   "note": "A fourth position where the law needs it (2.ª Série)",
+   "parts": {
+    "jur": "pt",
+    "act": "portaria.2023.87.s2",
+    "path": []
+   }
+  },
+  {
+   "ref": "pt:at-oc.2012.30135/pnt_8",
+   "note": "A circular of a tax authority: the authority is in the kind",
+   "parts": {
+    "jur": "pt",
+    "act": "at-oc.2012.30135",
+    "path": [
+     {
+      "kind": "pnt",
+      "label": "8"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pt:at-oc.2026.25116/pnt_3.5..3.10",
+   "note": "A range of points",
+   "parts": {
+    "jur": "pt",
+    "act": "at-oc.2026.25116",
+    "path": [
+     {
+      "kind": "pnt",
+      "label": "3.5",
+      "to": "3.10"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pt-20:dlr.2021.15-a/art_2",
+   "note": "A region as the jurisdiction (ISO 3166-2)",
+   "parts": {
+    "jur": "pt-20",
+    "act": "dlr.2021.15-a",
+    "path": [
+     {
+      "kind": "art",
+      "label": "2"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "es:l.1992.37@2023-01-01/art_84/par_uno/pnt_2/pnt_a",
+   "note": "Spain: a law keyed by its number (Ley 37/1992), and a paragraph the law prints as a word",
+   "parts": {
+    "jur": "es",
+    "act": "l.1992.37",
+    "edition": "2023-01-01",
+    "path": [
+     {
+      "kind": "art",
+      "label": "84"
+     },
+     {
+      "kind": "par",
+      "label": "uno"
+     },
+     {
+      "kind": "pnt",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "a"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "es-nc:lf.1993.12/art_19",
+   "note": "Spain's region Navarra, under its own jurisdiction: a Ley Foral keyed by Navarra's own number, as the State's identifier of the act has it (eli/es-nc/lf/1993/11/15/12); the kind is of Navarra, not of the State",
+   "parts": {
+    "jur": "es-nc",
+    "act": "lf.1993.12",
+    "path": [
+     {
+      "kind": "art",
+      "label": "19"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "es-ct:dl.2009.1",
+   "note": "Spain's Autonomous Community of Cataluña, under its own jurisdiction (ISO 3166-2): a Decreto-ley keyed from the State's identifier of the act (eli/es-ct/dl/2009/12/22/1); the kind is of Cataluña, not of the State",
+   "parts": {
+    "jur": "es-ct",
+    "act": "dl.2009.1",
+    "path": []
+   }
+  },
+  {
+   "ref": "ie:cons@2019-11-13/art_15/par_2/pnt_1",
+   "note": "Ireland: the Constitution, an act with no official number, keyed by the value its State's own list gives it; it prints the place as Article 15.2.1°. With no language this is the Irish text, the default one: the Constitution lets its Irish text prevail",
+   "parts": {
+    "jur": "ie",
+    "act": "cons",
+    "edition": "2019-11-13",
+    "path": [
+     {
+      "kind": "art",
+      "label": "15"
+     },
+     {
+      "kind": "par",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "ie:act.2010.31/anx_2/par_9",
+   "note": "Ireland: Schedule 2, paragraph 9 of an Act keyed by its number; the word that names the kind of unit (Schedule) is not part of the label",
+   "parts": {
+    "jur": "ie",
+    "act": "act.2010.31",
+    "path": [
+     {
+      "kind": "anx",
+      "label": "2"
+     },
+     {
+      "kind": "par",
+      "label": "9"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "de:ustg@2026-01-01/art_13b/par_2/pnt_5/pnt_a/snt_1",
+   "note": "Germany: Paragraph, Absatz, Nummer, Buchstabe, Satz",
+   "parts": {
+    "jur": "de",
+    "act": "ustg",
+    "edition": "2026-01-01",
+    "path": [
+     {
+      "kind": "art",
+      "label": "13b"
+     },
+     {
+      "kind": "par",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "5"
+     },
+     {
+      "kind": "pnt",
+      "label": "a"
+     },
+     {
+      "kind": "snt",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "de:bgbl-1.1979.s1953/art_13b/par_2/pnt_5/pnt_a",
+   "note": "Germany: a federal act has no number of its own, and no record of the State states the sort of act for every act; the kind is the Part of the official gazette as the State's own identifier names it, and before 2023 the id is `s` and a page (eli/bund/bgbl-1/1979/s1953, the Umsatzsteuergesetz, which de:ustg also names)",
+   "parts": {
+    "jur": "de",
+    "act": "bgbl-1.1979.s1953",
+    "path": [
+     {
+      "kind": "art",
+      "label": "13b"
+     },
+     {
+      "kind": "par",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "5"
+     },
+     {
+      "kind": "pnt",
+      "label": "a"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "de:bgbl-1.2024.205",
+   "note": "Germany: since 2023 one act is one number of the gazette, and the id is that number (BGBl. 2024 I Nr. 205)",
+   "parts": {
+    "jur": "de",
+    "act": "bgbl-1.2024.205",
+    "path": []
+   }
+  },
+  {
+   "ref": "de:bgbl-1.2023.1",
+   "note": "Germany: the year is the gazette's, never the year of the signing day; this regulation was signed on 19.12.2022 and is number 1 of Part I of 2023 (BGBl. 2023 I Nr. 1), so its id is a number and not `s` and a page",
+   "parts": {
+    "jur": "de",
+    "act": "bgbl-1.2023.1",
+    "path": []
+   }
+  },
+  {
+   "ref": "fr:cgi/art_283/par_2-bis",
+   "note": "France: a label with \"bis\"",
+   "parts": {
+    "jur": "fr",
+    "act": "cgi",
+    "path": [
+     {
+      "kind": "art",
+      "label": "283"
+     },
+     {
+      "kind": "par",
+      "label": "2-bis"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "it:dpr.1972.633/art_17/par_6/pnt_a-ter",
+   "note": "Italy: a decree, comma, lettera a-ter",
+   "parts": {
+    "jur": "it",
+    "act": "dpr.1972.633",
+    "path": [
+     {
+      "kind": "art",
+      "label": "17"
+     },
+     {
+      "kind": "par",
+      "label": "6"
+     },
+     {
+      "kind": "pnt",
+      "label": "a-ter"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "be:loi.1969.07-03@:nl/art_21/par_3/pnt_7",
+   "note": "Belgium: a law with no number is named by its day; the Dutch text",
+   "parts": {
+    "jur": "be",
+    "act": "loi.1969.07-03",
+    "lang": "nl",
+    "path": [
+     {
+      "kind": "art",
+      "label": "21"
+     },
+     {
+      "kind": "par",
+      "label": "3"
+     },
+     {
+      "kind": "pnt",
+      "label": "7"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "gr:n.2000.2859/art_14/par_1/pnt_alpha",
+   "note": "Greece: a Greek letter is written in Latin letters",
+   "parts": {
+    "jur": "gr",
+    "act": "n.2000.2859",
+    "path": [
+     {
+      "kind": "art",
+      "label": "14"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "pnt",
+      "label": "alpha"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "bg:zdds/art_21/par_2/pnt_b",
+   "note": "Bulgaria: a code cited by name",
+   "parts": {
+    "jur": "bg",
+    "act": "zdds",
+    "path": [
+     {
+      "kind": "art",
+      "label": "21"
+     },
+     {
+      "kind": "par",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "b"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "se:sfs.2023.200/cpt_3/art_30a",
+   "note": "Sweden: a chapter before the article",
+   "parts": {
+    "jur": "se",
+    "act": "sfs.2023.200",
+    "path": [
+     {
+      "kind": "cpt",
+      "label": "3"
+     },
+     {
+      "kind": "art",
+      "label": "30a"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "int:dta.1974.ch-pt/art_10/par_2/pnt_a",
+   "note": "A treaty between two States",
+   "parts": {
+    "jur": "int",
+    "act": "dta.1974.ch-pt",
+    "path": [
+     {
+      "kind": "art",
+      "label": "10"
+     },
+     {
+      "kind": "par",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "a"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@2014-04-03:en/pnt_5.5.2#q=aa276478c65c8e52",
+   "note": "A digest of the exact words meant at the place",
+   "parts": {
+    "jur": "eu",
+    "act": "ec-notes.2014.tbe",
+    "edition": "2014-04-03",
+    "lang": "en",
+    "path": [
+     {
+      "kind": "pnt",
+      "label": "5.5.2"
+     }
+    ],
+    "quoteDigest": "aa276478c65c8e52"
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/art_135/par_1/int_1",
+   "note": "The words before a list (\"Member States shall exempt the following transactions:\"): the law prints no label for them, so they are counted and the reference names its edition",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "edition": "2025-04-14",
+    "path": [
+     {
+      "kind": "art",
+      "label": "135"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "int",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pl:ustawa.2004.535@2026-09-01/art_113/par_2/pnt_2/wrp_1",
+   "note": "The words after a list, in the sentence the list is part of (Polish art. 113 ust. 2 pkt 2, after lit. a to c: \"– jeżeli czynności te nie mają charakteru transakcji pomocniczych\"): counted",
+   "parts": {
+    "jur": "pl",
+    "act": "ustawa.2004.535",
+    "edition": "2026-09-01",
+    "path": [
+     {
+      "kind": "art",
+      "label": "113"
+     },
+     {
+      "kind": "par",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "2"
+     },
+     {
+      "kind": "wrp",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "pl:uchwala.2004.535.mp",
+   "note": "Poland: an act has no number of its own, so the id is its position in the official journal and the year is the journal's; an act of the Monitor Polski takes the journal's code as the fourth position (M.P. 2004 nr 30 poz. 535). The same year and position in the Dziennik Ustaw is another act, pl:ustawa.2004.535",
+   "parts": {
+    "jur": "pl",
+    "act": "uchwala.2004.535.mp",
+    "path": []
+   }
+  },
+  {
+   "ref": "eu:dir.2008.8@orig/cit_1",
+   "note": "The first citation of a preamble (\"Having regard to the Treaty establishing the European Community, and in particular Article 93 thereof,\"): counted",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2008.8",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "cit",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "eu:dir.2006.112/tit_v/cpt_3/sct_3/ssct_8/art_58",
+   "note": "An article with its title, chapter, section and subsection: valid, though the article number alone names it (a container is needed only where the numbering restarts)",
+   "parts": {
+    "jur": "eu",
+    "act": "dir.2006.112",
+    "path": [
+     {
+      "kind": "tit",
+      "label": "v"
+     },
+     {
+      "kind": "cpt",
+      "label": "3"
+     },
+     {
+      "kind": "sct",
+      "label": "3"
+     },
+     {
+      "kind": "ssct",
+      "label": "8"
+     },
+     {
+      "kind": "art",
+      "label": "58"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "mt:act.1998.23",
+   "note": "Malta: an Act is numbered by year. The text prints the number as a Roman numeral (ACT XXIII of 1998), and the State's own identifier has it in digits (eli/act/1998/23)",
+   "parts": {
+    "jur": "mt",
+    "act": "act.1998.23",
+    "path": []
+   }
+  },
+  {
+   "ref": "mt:ln.2012.89",
+   "note": "Malta: a Legal Notice (L.N. 89 of 2012; in Maltese A.L. 89 tal-2012)",
+   "parts": {
+    "jur": "mt",
+    "act": "ln.2012.89",
+    "path": []
+   }
+  },
+  {
+   "ref": "mt:cap-406/art_9/par_1/pnt_c-dot",
+   "note": "Malta: a Chapter of the Laws of Malta has a number and no year, so it is named by a rule from the State's own identifier (eli/cap/406). The Maltese text, the default one, prints this point as (ċ)",
+   "parts": {
+    "jur": "mt",
+    "act": "cap-406",
+    "path": [
+     {
+      "kind": "art",
+      "label": "9"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "pnt",
+      "label": "c-dot"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "mt:cap-406@:en/art_9/par_1/pnt_c-dot",
+   "note": "The same point, read in the English text, which prints it as (c): the label is the one of the default text, whichever text is read",
+   "parts": {
+    "jur": "mt",
+    "act": "cap-406",
+    "lang": "en",
+    "path": [
+     {
+      "kind": "art",
+      "label": "9"
+     },
+     {
+      "kind": "par",
+      "label": "1"
+     },
+     {
+      "kind": "pnt",
+      "label": "c-dot"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "mt:sl-382-2",
+   "note": "Malta: subsidiary legislation under a Chapter, named by the same rule (eli/sl/382.2). A text prints it with a zero that the name does not have (S.L. 382.02)",
+   "parts": {
+    "jur": "mt",
+    "act": "sl-382-2",
+    "path": []
+   }
+  },
+  {
+   "ref": "mt:const",
+   "note": "Malta: the Constitution, which the State's own identifier names by a word in the place of a number (eli/const)",
+   "parts": {
+    "jur": "mt",
+    "act": "const",
+    "path": []
+   }
+  },
+  {
+   "ref": "ie:cons@2019-11-13:en/art_15/par_2/pnt_1",
+   "note": "Ireland: the English text of the same place of the Constitution. An edition and a language together; the labels are the same in both texts, and lang says which text was read",
+   "parts": {
+    "jur": "ie",
+    "act": "cons",
+    "edition": "2019-11-13",
+    "lang": "en",
+    "path": [
+     {
+      "kind": "art",
+      "label": "15"
+     },
+     {
+      "kind": "par",
+      "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "fr:arrete.2025.09-08.ecor2524069a/art_1",
+   "note": "France: an act made with no number, by its day and the identifier the State's record gives it (the NOR); the State's legal database names 73 arrêtés of that day",
+   "parts": {
+    "jur": "fr",
+    "act": "arrete.2025.09-08.ecor2524069a",
+    "path": [
+     {
+      "kind": "art",
+      "label": "1"
+     }
+    ]
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "ref": "",
+   "note": "Nothing",
+   "error": "empty"
+  },
+  {
+   "ref": "civa",
+   "note": "No jurisdiction and act: a reference is jur:act",
+   "error": "work"
+  },
+  {
+   "ref": "portugal:civa",
+   "note": "The jurisdiction is a code, not a name",
+   "error": "jurisdiction"
+  },
+  {
+   "ref": "pt:CIVA",
+   "note": "Lower case only",
+   "error": "act"
+  },
+  {
+   "ref": "pt:civa_2026",
+   "note": "An underscore is not part of an act key",
+   "error": "act"
+  },
+  {
+   "ref": "pt:dl.2023",
+   "note": "A numbered act needs its number",
+   "error": "act"
+  },
+  {
+   "ref": "pt:dl.87.2023",
+   "note": "The year is always second",
+   "error": "act"
+  },
+  {
+   "ref": "pt:dl.2023.87.s2.x",
+   "note": "At most four positions",
+   "error": "act"
+  },
+  {
+   "ref": "pt:civa@",
+   "note": "An empty edition",
+   "error": "edition"
+  },
+  {
+   "ref": "pt:civa@20260520",
+   "note": "An edition is YYYY-MM-DD",
+   "error": "edition"
+  },
+  {
+   "ref": "pt:civa@2026-02-30",
+   "note": "Not a real day",
+   "error": "edition"
+  },
+  {
+   "ref": "pt:civa@2026-05-20:PT",
+   "note": "A language is lower case",
+   "error": "language"
+  },
+  {
+   "ref": "pt:civa/",
+   "note": "An empty path",
+   "error": "path"
+  },
+  {
+   "ref": "pt:civa/artigo_6",
+   "note": "A kind outside the closed list",
+   "error": "kind"
+  },
+  {
+   "ref": "pt:civa/art",
+   "note": "A segment needs its label",
+   "error": "path"
+  },
+  {
+   "ref": "pt:civa/art_A",
+   "note": "A label is lower case",
+   "error": "label"
+  },
+  {
+   "ref": "pt:civa/art_6.º",
+   "note": "A label is ASCII: the label rule writes 6.º as 6",
+   "error": "label"
+  },
+  {
+   "ref": "pt:civa/pnt_2..2",
+   "note": "A range that goes nowhere",
+   "error": "range"
+  },
+  {
+   "ref": "pt:civa/pnt_1..2..3",
+   "note": "A range has two ends",
+   "error": "range"
+  },
+  {
+   "ref": "pt:civa/art_6!contrario",
+   "note": "A reading outside the closed list",
+   "error": "reading"
+  },
+  {
+   "ref": "pt:civa/art_6#q=abc",
+   "note": "A digest is 16 hexadecimal characters",
+   "error": "digest"
+  },
+  {
+   "ref": "pt:civa/art_6#aa276478c65c8e52",
+   "note": "A digest is written #q=",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:dir.2006.112/art_54/par_1/sub_2",
+   "note": "A counted kind (a subparagraph) without an edition",
+   "error": "counted_kind_needs_edition"
+  },
+  {
+   "ref": "eu:dir.2006.112/art_135/par_1/int_1",
+   "note": "The words before a list are counted, so they need an edition",
+   "error": "counted_kind_needs_edition"
+  },
+  {
+   "ref": "eu:dir.2006.112@2025-04-14/art_54/par_1/sub_a",
+   "note": "The label of a counted kind is a whole number from 1",
+   "error": "label"
+  }
+ ],
+ "labels": [
+  {
+   "printed": "58.º-A",
+   "label": "58-a"
+  },
+  {
+   "printed": "6.º",
+   "label": "6"
+  },
+  {
+   "printed": "2°",
+   "label": "2"
+  },
+  {
+   "printed": "§ 13b",
+   "label": "13b"
+  },
+  {
+   "printed": "2.27",
+   "label": "2.27"
+  },
+  {
+   "printed": "Lista I",
+   "label": "lista-i"
+  },
+  {
+   "printed": "a)",
+   "label": "a"
+  },
+  {
+   "printed": "(10c)",
+   "label": "10c"
+  },
+  {
+   "printed": "α΄",
+   "label": "alpha"
+  },
+  {
+   "printed": "ч)",
+   "label": "ch"
+  },
+  {
+   "printed": "Uno",
+   "label": "uno"
+  },
+  {
+   "printed": "bis",
+   "label": "bis"
+  },
+  {
+   "printed": "III",
+   "label": "iii"
+  },
+  {
+   "printed": "n)",
+   "label": "n"
+  },
+  {
+   "printed": "ñ)",
+   "label": "n-tilde"
+  },
+  {
+   "printed": "č)",
+   "label": "c-caron"
+  },
+  {
+   "printed": "đ)",
+   "label": "d-stroke"
+  },
+  {
+   "printed": "ł)",
+   "label": "l-stroke"
+  },
+  {
+   "printed": "dž)",
+   "label": "d-z-caron"
+  },
+  {
+   "printed": "ş)",
+   "label": "s-comma"
+  },
+  {
+   "printed": "ș)",
+   "label": "s-comma"
+  },
+  {
+   "printed": "1.1.4/1",
+   "label": "1.1.4-1"
+  },
+  {
+   "printed": "§ 3/1.",
+   "label": "3-1"
+  },
+  {
+   "printed": "3:40a",
+   "label": "3-40a"
+  },
+  {
+   "printed": "§ 1er.",
+   "label": "1"
+  },
+  {
+   "printed": "§ 1.",
+   "label": "1"
+  },
+  {
+   "printed": "Ier",
+   "label": "i"
+  },
+  {
+   "printed": "Único",
+   "label": "unico"
+  },
+  {
+   "printed": "þ",
+   "label": null
+  },
+  {
+   "printed": "Uchwała",
+   "label": "uchwala"
+  },
+  {
+   "printed": "Maßgabe",
+   "label": "massgabe"
+  },
+  {
+   "printed": "Særregler",
+   "label": "saerregler"
+  },
+  {
+   "printed": "Øvrige",
+   "label": "ovrige"
+  },
+  {
+   "printed": "Œuvres",
+   "label": "oeuvres"
+  },
+  {
+   "printed": "Također",
+   "label": "takoder"
+  },
+  {
+   "printed": "Ħames",
+   "label": "hames"
+  },
+  {
+   "printed": "Coŀlegi",
+   "label": "collegi"
+  },
+  {
+   "printed": "Col·legi",
+   "label": "collegi"
+  },
+  {
+   "printed": "Þing",
+   "label": "thing"
+  },
+  {
+   "printed": "Viðauki",
+   "label": "vidauki"
+  },
+  {
+   "printed": "Kısım",
+   "label": "kisim"
+  },
+  {
+   "printed": "þ)",
+   "label": null
+  },
+  {
+   "printed": "ð)",
+   "label": null
+  },
+  {
+   "printed": "a_2",
+   "label": null
+  },
+  {
+   "printed": "",
+   "label": null
+  },
+  {
+   "printed": "(ċ)",
+   "label": "c-dot"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "The place of supply of services to a taxable person",
+   "normalised": "The place of supply of services to a taxable person",
+   "digest": "49f8bcb1cb1a761c"
+  },
+  {
+   "text": "  The place\n   of supply\tof services to a taxable person  ",
+   "normalised": "The place of supply of services to a taxable person",
+   "digest": "49f8bcb1cb1a761c"
+  },
+  {
+   "text": "Informação",
+   "normalised": "Informação",
+   "digest": "20be5de55beb69b7"
+  },
+  {
+   "text": "Informação",
+   "normalised": "Informação",
+   "digest": "20be5de55beb69b7"
+  }
+ ],
+ "act_keys": [
+  {
+   "act": "civa",
+   "parts": {
+    "form": "named",
+    "name": "civa"
+   }
+  },
+  {
+   "act": "dl.2023.87",
+   "parts": {
+    "form": "numbered",
+    "kind": "dl",
+    "year": 2023,
+    "id": "87"
+   }
+  },
+  {
+   "act": "lei.2022.10-a",
+   "parts": {
+    "form": "numbered",
+    "kind": "lei",
+    "year": 2022,
+    "id": "10-a"
+   }
+  },
+  {
+   "act": "portaria.2023.87.s2",
+   "parts": {
+    "form": "numbered",
+    "kind": "portaria",
+    "year": 2023,
+    "id": "87",
+    "extra": "s2"
+   }
+  },
+  {
+   "act": "at-oc.2012.30135",
+   "parts": {
+    "form": "numbered",
+    "kind": "at-oc",
+    "year": 2012,
+    "id": "30135"
+   }
+  },
+  {
+   "act": "reg-impl.2011.282",
+   "parts": {
+    "form": "numbered",
+    "kind": "reg-impl",
+    "year": 2011,
+    "id": "282"
+   }
+  },
+  {
+   "act": "loi.1969.07-03",
+   "parts": {
+    "form": "numbered",
+    "kind": "loi",
+    "year": 1969,
+    "id": "07-03"
+   }
+  },
+  {
+   "act": "ec-notes.2024.sme-scheme",
+   "parts": {
+    "form": "numbered",
+    "kind": "ec-notes",
+    "year": 2024,
+    "id": "sme-scheme"
+   }
+  },
+  {
+   "act": "dl.2023",
+   "parts": null
+  },
+  {
+   "act": "dl.87.2023",
+   "parts": null
+  },
+  {
+   "act": "DL.2023.87",
+   "parts": null
+  },
+  {
+   "act": "bgbl-1.1979.s1953",
+   "parts": {
+    "form": "numbered",
+    "kind": "bgbl-1",
+    "year": 1979,
+    "id": "s1953"
+   }
+  },
+  {
+   "act": "cap-406",
+   "parts": {
+    "form": "named",
+    "name": "cap-406"
+   }
+  },
+  {
+   "act": "arrete.2025.09-08.ecor2524069a",
+   "parts": {
+    "form": "numbered",
+    "kind": "arrete",
+    "year": 2025,
+    "id": "09-08",
+    "extra": "ecor2524069a"
+   }
+  }
+ ],
+ "unknown_act_kinds": [
+  {
+   "ref": "eu:madeup.2020.1",
+   "note": "the European Union has no such kind of act",
+   "error": "act_kind_not_in_register",
+   "kind": "madeup"
+  },
+  {
+   "ref": "pt:madeup.2020.1/art_1",
+   "note": "Portugal has no such kind of act; the path is not looked at",
+   "error": "act_kind_not_in_register",
+   "kind": "madeup"
+  },
+  {
+   "ref": "es:portaria.2023.87",
+   "note": "a Portaria is a kind of Portugal, not of Spain: a kind is of its jurisdiction",
+   "error": "act_kind_not_in_register",
+   "kind": "portaria"
+  },
+  {
+   "ref": "ie:madeup.2020.1",
+   "note": "Ireland has no such kind of act",
+   "error": "act_kind_not_in_register",
+   "kind": "madeup"
+  },
+  {
+   "ref": "pl:dzu.2004.535",
+   "note": "Poland's kinds are the sorts of act (ustawa, uchwala); an official journal is no kind",
+   "error": "act_kind_not_in_register",
+   "kind": "dzu"
+  },
+  {
+   "ref": "de:gesetz.2024.205",
+   "note": "Germany's kinds are the Parts of its official gazette (bgbl-1, bgbl-2); the sort of act is no kind",
+   "error": "act_kind_not_in_register",
+   "kind": "gesetz"
+  },
+  {
+   "ref": "mt:cap.2026.406",
+   "note": "Malta's kinds are the two sorts of act that it numbers by year (act, ln); a Chapter has no year, so it is no kind: it is the name mt:cap-406",
+   "error": "act_kind_not_in_register",
+   "kind": "cap"
+  }
+ ]
+}

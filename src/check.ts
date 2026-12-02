@@ -1,0 +1,263 @@
+/**
+ * THE CHECK OF A PLACE (LexPin v0, clause 6): the words a reference points at, so that a quote is looked for INSIDE
+ * the place it names, never in a whole file and never by a character range.
+ *
+ * This entry reads no file and loads no platform module: the caller hands it a LIBRARY (`PlaceLibrary`), which says
+ * which kinds of act a jurisdiction has, which editions an act has, and gives an edition's text. A resolver that
+ * holds the law on disk, in a database or behind a web service binds its own library; the rules of the check are
+ * here, once.
+ *
+ * THE ORDER OF THE REFUSALS: the kind of the act (`act_kind_not_in_register`, LEXPIN-5-06), then the act
+ * (`act_not_in_register`), then the edition (`edition_needed`, `edition_not_in_register`), then the place
+ * (`place_not_on_disk`, `place_not_in_text`).
+ *
+ * HOW FAR A PLACE IS NARROWED depends on the form of the edition's text, and the answer always says how far it went
+ * (`narrowedBy`: the count of leading path segments the text is cut down to):
+ *   - `eu_articles` (an act of the EU as articles, annexes and recitals): to the ARTICLE, the ANNEX or the RECITAL.
+ *     A point of an annex that starts a line with "(n)" (`annexesWithPoints`) is cut out too (`annexPointsOf`).
+ *   - `pt_civa_entries` (entries keyed by article, número, alínea and sub-alínea, and by an item of a list or an
+ *     annex): to the deepest of those the reference names. INFORMATIVE: this is the first resolver's own parse of
+ *     Portugal's VAT Code (`art53.n2.a`, `art9.27`, `lista_I.2.27`), and no specification defines its keys. Another
+ *     resolver binds `whole` or `eu_articles`. When a second act needs entries, the key grammar is written down and
+ *     the form gets a name of no one act.
+ *   - `whole` (an act kept as one text): the whole text, `narrowedBy` 0. The place is not checked: never a false
+ *     "not in text". An edition that holds only one place of an act (`holdsOnly`) answers for that place and refuses
+ *     any other.
+ * A place that the form reaches and does not have is an ERROR (`place_not_in_text`). A deeper segment the form does
+ * not reach (a sentence, a sub-paragraph) is not an error: the text stays at the last place found.
+ */
+import { countQuote, legalRefWork, parseLegalActKey, type LegalQuote, type LegalRef, type LegalRefSegment } from './legalRef.js';
+
+/** Why a place has no text. A closed list, in the order the check refuses. */
+export const PLACE_TEXT_ERRORS = Object.freeze([
+  /** The jurisdiction has a closed list of kinds of act, and the kind of the reference's numbered act key is not in it. */
+  'act_kind_not_in_register',
+  /** The register has no row for the reference's `jur:act`. */
+  'act_not_in_register',
+  /** The act has more than one edition and the reference names none. */
+  'edition_needed',
+  /** The reference names an edition the register does not hold. */
+  'edition_not_in_register',
+  /** The edition holds only one place of the act, and the reference names another. */
+  'place_not_on_disk',
+  /** The parsed text reaches this depth and has no such place. */
+  'place_not_in_text',
+] as const);
+export type PlaceTextError = (typeof PLACE_TEXT_ERRORS)[number];
+
+export type PlaceText =
+  | {
+    ok: true;
+    text: string;
+    /** The edition the text is of (the one named, or the act's only one). */
+    edition: string;
+    /** How many leading segments of the path the text is narrowed by. Equal to the path's length: the exact place. */
+    narrowedBy: number;
+  }
+  | { ok: false; error: PlaceTextError; at: string };
+
+/** One part of a parsed text: its words. */
+export interface ParsedPart { content: string }
+
+/** The form `eu_articles`: `{ articles: { art_44 }, annexes: { annex_III }, recitals?: { recital_1 } }`. */
+export interface EuArticlesText {
+  articles: Readonly<Record<string, ParsedPart>>;
+  annexes?: Readonly<Record<string, ParsedPart>>;
+  recitals?: Readonly<Record<string, ParsedPart>>;
+}
+
+/** The form `pt_civa_entries`: `{ entries: { 'art53.n2.a', 'art9.27', 'art58-A.n1', 'lista_I.2.27', 'anexo_A.I' } }`. */
+export interface CivaEntriesText {
+  entries: Readonly<Record<string, ParsedPart>>;
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isParts = (v: unknown): v is Record<string, ParsedPart> =>
+  isRecord(v) && Object.values(v).every((p) => isRecord(p) && typeof p.content === 'string');
+
+/** A parsed text of the form `eu_articles`, as the check reads it. A caller holds its file to this before it binds it. */
+export function isEuArticlesText(v: unknown): v is EuArticlesText {
+  return isRecord(v) && isParts(v.articles) && (v.annexes === undefined || isParts(v.annexes)) && (v.recitals === undefined || isParts(v.recitals));
+}
+
+/** A parsed text of the form `pt_civa_entries`, as the check reads it. */
+export function isCivaEntriesText(v: unknown): v is CivaEntriesText {
+  return isRecord(v) && isParts(v.entries);
+}
+
+/** The text of an edition, in the form the check narrows. Each is read only when it is needed. */
+export type EditionForm =
+  | { form: 'eu_articles'; parsed: () => EuArticlesText; annexesWithPoints?: readonly string[] }
+  | { form: 'pt_civa_entries'; parsed: () => CivaEntriesText }
+  | { form: 'whole' };
+
+/** One edition of an act, as a library gives it. */
+export interface LibraryEdition {
+  /** The edition part of a reference: `2026-05-20`, or `orig`. */
+  id: string;
+  /** The whole text of the edition. */
+  whole: () => string;
+  form: EditionForm;
+  /** Set when the edition holds only one place of the act: that place's path (`art_9/par_1`). */
+  holdsOnly?: string;
+}
+
+/** What a resolver knows: the registers and the texts. */
+export interface PlaceLibrary {
+  /** The closed list of the kinds of act of a jurisdiction, or undefined when it has none yet. */
+  kindsOf(jur: string): ReadonlySet<string> | undefined;
+  /** An edition of an act (`work` is `jur:act`); with no edition named, the act's only one. */
+  editionOf(work: string, edition: string | undefined): LibraryEdition | 'act_not_in_register' | 'edition_needed' | 'edition_not_in_register';
+}
+
+const segmentText = (s: LegalRefSegment): string => `${s.kind}_${s.label}${s.to !== undefined ? `..${s.to}` : ''}`;
+
+type Narrowed = { text: string; narrowedBy: number } | { error: PlaceTextError; at: string };
+
+const ANNEX_POINT_HEAD = /^\s*\(([0-9]+[a-z]?)\)\s/;
+const RULED_LINE = /^\s*_{5,}\s*$/;
+/** A line that holds only a mark of the consolidation ("▼M32", "▼B"): which act gave the words that follow. */
+const CONSOLIDATION_MARK = /^\s*[▼►◄]\S*\s*$/;
+
+/**
+ * The numbered points of an annex whose points start a line with "(n)", in the annex's order, each with its own words.
+ * Annex III of the VAT Directive: "(1) Foodstuffs ...", "(10c) ...", and so on to "(29)". Three facts of that text the
+ * cut respects: a deleted point leaves a ruled line and no head (point 14); the annex's footnotes come last and are
+ * numbered from (1) again, so the list ends where a number repeats; and a ruled line ends the last point before them.
+ */
+export function annexPointsOf(annexContent: string): ReadonlyMap<string, string> {
+  const lines = annexContent.split('\n');
+  const heads: Array<{ label: string; line: number }> = [];
+  for (const [i, line] of lines.entries()) {
+    const m = ANNEX_POINT_HEAD.exec(line);
+    if (!m) continue;
+    if (heads.some((h) => h.label === m[1])) break;
+    heads.push({ label: m[1]!, line: i });
+  }
+  const points = new Map<string, string>();
+  heads.forEach((head, k) => {
+    const own = lines.slice(head.line, k + 1 < heads.length ? heads[k + 1]!.line : lines.length);
+    const ruled = own.findIndex((line) => RULED_LINE.test(line));
+    points.set(head.label, (ruled >= 0 ? own.slice(0, ruled) : own).filter((line) => !CONSOLIDATION_MARK.test(line)).join('\n'));
+  });
+  return points;
+}
+
+function narrowEuArticles(
+  parsedOf: () => EuArticlesText, segments: readonly LegalRefSegment[], whole: () => string, annexesWithPoints: readonly string[],
+): Narrowed {
+  // A title, a chapter or a section before the article narrows nothing: an article's number is unique in the act.
+  const at = segments.findIndex((s) => s.kind === 'art' || s.kind === 'anx' || s.kind === 'rct');
+  if (at < 0) return { text: whole(), narrowedBy: 0 };
+  const segment = segments[at]!;
+  if (segment.to !== undefined) return { text: whole(), narrowedBy: 0 };
+  const parsed = parsedOf();
+  const [group, key] = segment.kind === 'art' ? [parsed.articles, `art_${segment.label}`]
+    : segment.kind === 'anx' ? [parsed.annexes, `annex_${segment.label.toUpperCase()}`]
+      : [parsed.recitals, `recital_${segment.label}`];
+  const content = group !== undefined && Object.prototype.hasOwnProperty.call(group, key) ? group[key]!.content : null;
+  if (content === null) return { error: 'place_not_in_text', at: segmentText(segment) };
+  const point = segments[at + 1];
+  if (segment.kind === 'anx' && annexesWithPoints.includes(segment.label) && point?.kind === 'pnt' && point.to === undefined) {
+    const words = annexPointsOf(content).get(point.label);
+    if (words === undefined) return { error: 'place_not_in_text', at: segmentText(point) };
+    return { text: words, narrowedBy: at + 2 };
+  }
+  return { text: content, narrowedBy: at + 1 };
+}
+
+const CIVA_ARTICLE = /^([0-9]+)(?:-([a-z]))?$/;
+const CIVA_ANNEX = /^(lista|anexo)-([a-z]+)$/;
+
+/** An article with números has no entry of its own: a place exists when an entry has its key, or a key under it. */
+function narrowCivaEntries(parsedOf: () => CivaEntriesText, segments: readonly LegalRefSegment[], whole: () => string): Narrowed {
+  if (segments.length === 0) return { text: whole(), narrowedBy: 0 };
+  const { entries } = parsedOf();
+  const keys = Object.keys(entries);
+  const has = (key: string): boolean => Object.prototype.hasOwnProperty.call(entries, key) || keys.some((k) => k.startsWith(`${key}.`));
+
+  const first = segments[0]!;
+  if (first.to !== undefined) return { text: whole(), narrowedBy: 0 };
+  let key: string;
+  if (first.kind === 'art') {
+    const m = CIVA_ARTICLE.exec(first.label);
+    if (!m) return { error: 'place_not_in_text', at: segmentText(first) };
+    key = `art${m[1]}${m[2] !== undefined ? `-${m[2].toUpperCase()}` : ''}`;
+  } else if (first.kind === 'anx') {
+    const m = CIVA_ANNEX.exec(first.label);
+    if (!m) return { error: 'place_not_in_text', at: segmentText(first) };
+    key = `${m[1]}_${m[2]!.toUpperCase()}`;
+  } else {
+    // A chapter or a section: the entries do not index them.
+    return { text: whole(), narrowedBy: 0 };
+  }
+  if (!has(key)) return { error: 'place_not_in_text', at: segmentText(first) };
+
+  let narrowedBy = 1;
+  for (const segment of segments.slice(1)) {
+    if (segment.to !== undefined || (segment.kind !== 'par' && segment.kind !== 'pnt')) break;
+    // A número is `.n2` in most articles; the items of Art. 9.º are printed "27)" and keyed `.27`.
+    const next = segment.kind === 'par' ? [`${key}.n${segment.label}`, `${key}.${segment.label}`] : [`${key}.${segment.label}`];
+    const found = next.find(has);
+    if (found === undefined) return { error: 'place_not_in_text', at: segmentText(segment) };
+    key = found;
+    narrowedBy++;
+  }
+  const text = keys.filter((k) => k === key || k.startsWith(`${key}.`)).map((k) => entries[k]!.content).join('\n');
+  return { text, narrowedBy };
+}
+
+/**
+ * The kind of a numbered act key when its jurisdiction has a closed list of kinds and the kind is not in it; null
+ * otherwise (a code cited by a name, a kind of the list, a jurisdiction with no list of kinds).
+ */
+export function actKindNotInRegister(ref: Pick<LegalRef, 'jur' | 'act'>, library: Pick<PlaceLibrary, 'kindsOf'>): string | null {
+  const kinds = library.kindsOf(ref.jur);
+  const key = parseLegalActKey(ref.act);
+  if (kinds === undefined || key === null || key.form !== 'numbered') return null;
+  return kinds.has(key.kind) ? null : key.kind;
+}
+
+/** The text of the place a reference names. See the header for how far a place is narrowed. */
+export function placeTextOf(ref: LegalRef, library: PlaceLibrary): PlaceText {
+  const work = legalRefWork(ref);
+  const unknownKind = actKindNotInRegister(ref, library);
+  if (unknownKind !== null) return { ok: false, error: 'act_kind_not_in_register', at: unknownKind };
+  const edition = library.editionOf(work, ref.edition);
+  if (edition === 'act_not_in_register') return { ok: false, error: 'act_not_in_register', at: work };
+  if (edition === 'edition_needed') return { ok: false, error: 'edition_needed', at: work };
+  if (edition === 'edition_not_in_register') return { ok: false, error: 'edition_not_in_register', at: ref.edition ?? work };
+
+  let narrowed: Narrowed;
+  if (edition.holdsOnly !== undefined) {
+    const held = edition.holdsOnly.split('/');
+    const named = ref.path.slice(0, held.length).map(segmentText);
+    if (named.length < held.length || named.some((s, i) => s !== held[i])) {
+      return { ok: false, error: 'place_not_on_disk', at: ref.path.map(segmentText).join('/') };
+    }
+    narrowed = { text: edition.whole(), narrowedBy: held.length };
+  } else if (edition.form.form === 'eu_articles') {
+    narrowed = narrowEuArticles(edition.form.parsed, ref.path, edition.whole, edition.form.annexesWithPoints ?? []);
+  } else if (edition.form.form === 'pt_civa_entries') {
+    narrowed = narrowCivaEntries(edition.form.parsed, ref.path, edition.whole);
+  } else {
+    narrowed = { text: edition.whole(), narrowedBy: 0 };
+  }
+  if ('error' in narrowed) return { ok: false, error: narrowed.error, at: narrowed.at };
+  return { ok: true, text: narrowed.text, edition: edition.id, narrowedBy: narrowed.narrowedBy };
+}
+
+export type QuoteAtPlace =
+  | { ok: true; count: number; edition: string; narrowedBy: number }
+  | { ok: false; error: PlaceTextError; at: string };
+
+/**
+ * How often a quote is in the place a reference names (`countQuote`: both sides normalised the one way). `count` 1 is
+ * the only good answer for a pinned quote; 0 says the words are not there, 2 or more that the quote needs a `prefix`
+ * or a `suffix`, or a narrower place.
+ */
+export function quoteAtPlace(ref: LegalRef, quote: LegalQuote, library: PlaceLibrary): QuoteAtPlace {
+  const place = placeTextOf(ref, library);
+  if (!place.ok) return place;
+  return { ok: true, count: countQuote(place.text, quote), edition: place.edition, narrowedBy: place.narrowedBy };
+}

@@ -1,0 +1,56 @@
+{
+  "name": "@lexpin-standard/lexpin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LexPin v0, step 1: one string that names a place in a legal text. The reference reader and writer of the string, the label rule, the act key, the official ids of an act of the EU legislator, the quote digest, and the conformance vectors. No runtime dependencies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./eu-official-ids": {
+      "types": "./dist/euOfficialIds.d.ts",
+      "import": "./dist/euOfficialIds.js"
+    },
+    "./quote-digest": {
+      "types": "./dist/quoteDigest.d.ts",
+      "import": "./dist/quoteDigest.js"
+    },
+    "./cite": {
+      "types": "./dist/cite.d.ts",
+      "import": "./dist/cite.js"
+    },
+    "./check": {
+      "types": "./dist/check.d.ts",
+      "import": "./dist/check.js"
+    },
+    "./vectors": "./vectors/legal-reference-vectors.json",
+    "./citation-vectors": "./vectors/citation-vectors.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "vectors",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.5",
+    "typescript": "^5.3.2",
+    "vitest": "^4.0.15"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

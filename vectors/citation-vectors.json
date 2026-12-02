@@ -1,0 +1,2284 @@
+{
+ "_about": "Test vectors for reading printed citations into LexPin references. With the data below (the names that texts print for some acts, the words of some kinds of numbered act, and the editions known for some acts), an implementation reads each text and finds exactly the citations shown, in that order: the words each one prints, and its references, or the reason it gives none. A text may give an act for itself (context_act): the act a citation means when it names none, or says «deste Código». The data is a small sample made for these vectors, not a register. The forms are those of the Portuguese, English, Spanish, Polish, German, Maltese, Dutch, Italian and French texts of the law.",
+ "format": "lexpin-citation-vectors/v0",
+ "reasons": [
+  "act_not_named",
+  "act_unknown",
+  "place_incomplete",
+  "place_order",
+  "several_lists",
+  "counted_kind_needs_edition",
+  "year_two_digits",
+  "gazette_page",
+  "roman_numeral",
+  "label"
+ ],
+ "data": {
+  "acts": [
+   {
+    "work": "pt:civa",
+    "names": [
+     "CIVA",
+     "Código do IVA",
+     "Código do Imposto sobre o Valor Acrescentado"
+    ],
+    "annexWordKept": true
+   },
+   {
+    "work": "pt:cirs",
+    "names": [
+     "CIRS",
+     "Código do IRS"
+    ]
+   },
+   {
+    "work": "pt:riti",
+    "names": [
+     "RITI"
+    ]
+   },
+   {
+    "work": "eu:dir.2006.112",
+    "names": [
+     "VAT Directive",
+     "Diretiva IVA"
+    ],
+    "letterJoin": ""
+   },
+   {
+    "work": "es:l.1992.37",
+    "names": [
+     "LIVA",
+     "Ley del IVA"
+    ]
+   },
+   {
+    "work": "ie:act.2010.31",
+    "names": [
+     "Value-Added Tax Consolidation Act 2010",
+     "VATCA 2010"
+    ],
+    "letterJoin": ""
+   },
+   {
+    "work": "pl:ustawa.2004.535",
+    "names": [
+     "ustawy o VAT"
+    ],
+    "letterJoin": ""
+   },
+   {
+    "work": "de:ustg",
+    "names": [
+     "UStG",
+     "Umsatzsteuergesetz",
+     "Umsatzsteuergesetzes"
+    ],
+    "letterJoin": ""
+   },
+   {
+    "work": "mt:cap-406",
+    "names": [
+     "VAT Act",
+     "Att dwar it-Taxxa fuq il-Valur Miżjud"
+    ],
+    "listLetters": {
+     "c": "c-dot"
+    }
+   },
+   {
+    "work": "nl:bwbr0002629",
+    "names": [
+     "Wet op de omzetbelasting 1968",
+     "Wet OB 1968"
+    ],
+    "letterJoin": ""
+   },
+   {
+    "work": "fr:cgi",
+    "names": [
+     "code général des impôts",
+     "CGI"
+    ]
+   },
+   {
+    "work": "fr:cibs",
+    "names": [
+     "code des impositions sur les biens et services",
+     "CIBS"
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "jur": "pt",
+    "kind": "dl",
+    "words": [
+     "Decreto-Lei",
+     "DL"
+    ],
+    "order": "number/year"
+   },
+   {
+    "jur": "pt",
+    "kind": "lei",
+    "words": [
+     "Lei"
+    ],
+    "order": "number/year"
+   },
+   {
+    "jur": "pt",
+    "kind": "dlr",
+    "words": [
+     "Decreto Legislativo Regional"
+    ],
+    "order": "number/year",
+    "suffixJur": {
+     "A": "pt-20",
+     "M": "pt-30"
+    }
+   },
+   {
+    "jur": "eu",
+    "kind": "dir",
+    "words": [
+     "Directive",
+     "Diretiva"
+    ],
+    "order": "eu",
+    "issuers": [
+     "Council",
+     "Commission"
+    ],
+    "letterJoin": "",
+    "twoDigitYears": "nineteen"
+   },
+   {
+    "jur": "eu",
+    "kind": "reg-impl",
+    "words": [
+     "Implementing Regulation",
+     "Regulamento de Execução"
+    ],
+    "order": "eu",
+    "issuers": [
+     "Council",
+     "Commission"
+    ],
+    "letterJoin": "",
+    "twoDigitYears": "nineteen"
+   },
+   {
+    "jur": "eu",
+    "kind": "reg",
+    "words": [
+     "Regulation",
+     "Regulamento"
+    ],
+    "order": "eu",
+    "issuers": [
+     "Council",
+     "Commission"
+    ],
+    "letterJoin": "",
+    "twoDigitYears": "nineteen"
+   },
+   {
+    "jur": "es",
+    "kind": "l",
+    "words": [
+     "Ley"
+    ],
+    "order": "number/year"
+   },
+   {
+    "jur": "de",
+    "kind": "bgbl-1",
+    "words": [
+     "BGBl.",
+     "Bundesgesetzblatt"
+    ],
+    "order": "gazette",
+    "gazettePart": "I"
+   },
+   {
+    "jur": "de",
+    "kind": "bgbl-2",
+    "words": [
+     "BGBl.",
+     "Bundesgesetzblatt"
+    ],
+    "order": "gazette",
+    "gazettePart": "II"
+   },
+   {
+    "jur": "mt",
+    "kind": "act",
+    "words": [
+     "Act",
+     "Att",
+     "L-Att"
+    ],
+    "order": "of-year",
+    "roman": true
+   },
+   {
+    "jur": "mt",
+    "kind": "ln",
+    "words": [
+     "Legal Notice",
+     "L.N.",
+     "Avviż Legali",
+     "A.L."
+    ],
+    "order": "of-year"
+   },
+   {
+    "jur": "mt",
+    "kind": "cap",
+    "words": [
+     "Cap.",
+     "Kap."
+    ],
+    "order": "name",
+    "longForms": [
+     {
+      "before": "Chapter",
+      "after": "of the Laws of Malta"
+     }
+    ]
+   },
+   {
+    "jur": "mt",
+    "kind": "sl",
+    "words": [
+     "S.L.",
+     "L.S."
+    ],
+    "order": "name"
+   },
+   {
+    "jur": "it",
+    "kind": "dpr",
+    "words": [
+     "decreto del Presidente della Repubblica",
+     "D.P.R."
+    ],
+    "order": "date-number"
+   },
+   {
+    "jur": "it",
+    "kind": "dlgs",
+    "words": [
+     "decreto legislativo",
+     "D.Lgs."
+    ],
+    "order": "date-number"
+   },
+   {
+    "jur": "it",
+    "kind": "dl",
+    "words": [
+     "decreto-legge",
+     "D.L."
+    ],
+    "order": "date-number"
+   },
+   {
+    "jur": "it",
+    "kind": "l",
+    "words": [
+     "legge"
+    ],
+    "order": "date-number"
+   },
+   {
+    "jur": "fr",
+    "kind": "loi",
+    "words": [
+     "loi"
+    ],
+    "order": "year-number"
+   },
+   {
+    "jur": "fr",
+    "kind": "decret",
+    "words": [
+     "décret"
+    ],
+    "order": "year-number"
+   },
+   {
+    "jur": "fr",
+    "kind": "ordonnance",
+    "words": [
+     "ordonnance"
+    ],
+    "order": "year-number"
+   }
+  ],
+  "editions": {
+   "eu:dir.2006.112": "2025-04-14",
+   "de:ustg": "2026-06-29"
+  }
+ },
+ "cases": [
+  {
+   "text": "Art. 53.º, n.º 2, CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "Art. 53.º, n.º 2, CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art 53 n 2 civa",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "art 53 n 2 civa",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "ART. 53º, Nº 2, CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "ART. 53º, Nº 2, CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Art.53º,nº2 CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "Art.53º,nº2 CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigo 53.º n.º 2 do Código do IVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "artigo 53.º n.º 2 do Código do IVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art.º 53.º, n.º 2 do codigo do iva",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "art.º 53.º, n.º 2 do codigo do iva",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artº 53 nº 2 do CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "artº 53 nº 2 do CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Art 53, n. 2, CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "Art 53, n. 2, CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 53.º  ,  n.º  2  ,  CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "art. 53.º  ,  n.º  2  ,  CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Artigo 53.º, número 2, do CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "Artigo 53.º, número 2, do CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 53.°, n.° 2, CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "art. 53.°, n.° 2, CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 53.o, n.o 2, CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "art. 53.o, n.o 2, CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 53.º, n.º 2, CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "art. 53.º, n.º 2, CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "ARTIGO 53.º N.º 2 DO CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "ARTIGO 53.º N.º 2 DO CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "n.º 2 do artigo 53.º do CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "n.º 2 do artigo 53.º do CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "CIVA, art. 53.º, n.º 2",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "CIVA, art. 53.º, n.º 2",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 53/2 do CIVA",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "art. 53/2 do CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigo 53.º n.º 2 do Código do Imposto sobre o Valor Acrescentado",
+   "note": "one place, written in many ways",
+   "found": [
+    {
+     "printed": "artigo 53.º n.º 2 do Código do Imposto sobre o Valor Acrescentado",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 53.º-A do CIVA",
+   "note": "an article put in later: the act prints «53.º-A»",
+   "found": [
+    {
+     "printed": "art. 53.º-A do CIVA",
+     "refs": [
+      "pt:civa/art_53-a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 53A CIVA",
+   "note": "the act prints «53.º-A», so «53A» is the same label",
+   "found": [
+    {
+     "printed": "art. 53A CIVA",
+     "refs": [
+      "pt:civa/art_53-a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigo 53 - A do CIVA",
+   "found": [
+    {
+     "printed": "artigo 53 - A do CIVA",
+     "refs": [
+      "pt:civa/art_53-a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 45a VAT Directive",
+   "note": "the act prints «45a», with no hyphen",
+   "found": [
+    {
+     "printed": "Article 45a VAT Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_45a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 45-A of the VAT Directive",
+   "found": [
+    {
+     "printed": "Article 45-A of the VAT Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_45a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "a alínea a) do n.º 2 do artigo 53.º do CIVA",
+   "note": "from the smallest part to the widest",
+   "found": [
+    {
+     "printed": "alínea a) do n.º 2 do artigo 53.º do CIVA",
+     "refs": [
+      "pt:civa/art_53/par_2/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 9.º, n.º 1, al. b), subalínea ii), do CIVA",
+   "found": [
+    {
+     "printed": "art. 9.º, n.º 1, al. b), subalínea ii), do CIVA",
+     "refs": [
+      "pt:civa/art_9/par_1/pnt_b/pnt_ii"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "a subalínea ii) da alínea b) do n.º 1 do artigo 9.º do CIVA",
+   "found": [
+    {
+     "printed": "subalínea ii) da alínea b) do n.º 1 do artigo 9.º do CIVA",
+     "refs": [
+      "pt:civa/art_9/par_1/pnt_b/pnt_ii"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 18.º/1/c) CIVA",
+   "note": "the número and the alínea after slashes",
+   "found": [
+    {
+     "printed": "art. 18.º/1/c) CIVA",
+     "refs": [
+      "pt:civa/art_18/par_1/pnt_c"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "verba 2.27 da Lista I do CIVA",
+   "note": "the CIVA has two series of annexes, so the label keeps the word «Lista»",
+   "found": [
+    {
+     "printed": "verba 2.27 da Lista I do CIVA",
+     "refs": [
+      "pt:civa/anx_lista-i/pnt_2.27"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Lista I, verba 2.27, CIVA",
+   "found": [
+    {
+     "printed": "Lista I, verba 2.27, CIVA",
+     "refs": [
+      "pt:civa/anx_lista-i/pnt_2.27"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigos 53.º e 54.º do CIVA",
+   "note": "a list: one reference for each item",
+   "found": [
+    {
+     "printed": "artigos 53.º e 54.º do CIVA",
+     "refs": [
+      "pt:civa/art_53",
+      "pt:civa/art_54"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "arts. 2.º, 3.º e 4.º CIVA",
+   "found": [
+    {
+     "printed": "arts. 2.º, 3.º e 4.º CIVA",
+     "refs": [
+      "pt:civa/art_2",
+      "pt:civa/art_3",
+      "pt:civa/art_4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "n.ºs 1 a 3 do artigo 2.º do CIRS",
+   "note": "a range: one reference",
+   "found": [
+    {
+     "printed": "n.ºs 1 a 3 do artigo 2.º do CIRS",
+     "refs": [
+      "pt:cirs/art_2/par_1..3"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigos 53.º-A a 53.º-C do CIVA",
+   "found": [
+    {
+     "printed": "artigos 53.º-A a 53.º-C do CIVA",
+     "refs": [
+      "pt:civa/art_53-a..53-c"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "alíneas a) e b) do n.º 1 do art. 2.º do CIVA",
+   "found": [
+    {
+     "printed": "alíneas a) e b) do n.º 1 do art. 2.º do CIVA",
+     "refs": [
+      "pt:civa/art_2/par_1/pnt_a",
+      "pt:civa/art_2/par_1/pnt_b"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "o n.º 2 al. a) do artigo 9.º do CIVA",
+   "note": "the parts rise from the widest, and the article named after them holds them",
+   "found": [
+    {
+     "printed": "n.º 2 al. a) do artigo 9.º do CIVA",
+     "refs": [
+      "pt:civa/art_9/par_2/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "a alínea a) e a alínea b) do n.º 1 do artigo 2.º do CIVA",
+   "note": "a place with no article, joined to one that has it, takes its wider parts and its act",
+   "found": [
+    {
+     "printed": "alínea a)",
+     "refs": [
+      "pt:civa/art_2/par_1/pnt_a"
+     ]
+    },
+    {
+     "printed": "alínea b) do n.º 1 do artigo 2.º do CIVA",
+     "refs": [
+      "pt:civa/art_2/par_1/pnt_b"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "o n.º 1 e o n.º 2 do artigo 3.º do CIVA",
+   "found": [
+    {
+     "printed": "n.º 1",
+     "refs": [
+      "pt:civa/art_3/par_1"
+     ]
+    },
+    {
+     "printed": "n.º 2 do artigo 3.º do CIVA",
+     "refs": [
+      "pt:civa/art_3/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "o artigo 5.º e o artigo 6.º do RITI",
+   "note": "a place with no act takes the act of the citation it is joined to",
+   "found": [
+    {
+     "printed": "artigo 5.º",
+     "refs": [
+      "pt:riti/art_5"
+     ]
+    },
+    {
+     "printed": "artigo 6.º do RITI",
+     "refs": [
+      "pt:riti/art_6"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Art. 53.º do CIVA e art. 9.º do RITI",
+   "found": [
+    {
+     "printed": "Art. 53.º do CIVA",
+     "refs": [
+      "pt:civa/art_53"
+     ]
+    },
+    {
+     "printed": "art. 9.º do RITI",
+     "refs": [
+      "pt:riti/art_9"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "O regime do art. 53.º do CIVA aplica-se. Ver também art. 58.º, n.º 1, al. a) CIVA.",
+   "found": [
+    {
+     "printed": "art. 53.º do CIVA",
+     "refs": [
+      "pt:civa/art_53"
+     ]
+    },
+    {
+     "printed": "art. 58.º, n.º 1, al. a) CIVA",
+     "refs": [
+      "pt:civa/art_58/par_1/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "**Art. 53.º CIVA**",
+   "note": "marks around a citation are not part of it",
+   "found": [
+    {
+     "printed": "Art. 53.º CIVA",
+     "refs": [
+      "pt:civa/art_53"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "segundo o CIVA, o artigo 53.º do RITI",
+   "note": "a place that names its own act is never given the act before it",
+   "found": [
+    {
+     "printed": "artigo 53.º do RITI",
+     "refs": [
+      "pt:riti/art_53"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "nos termos do Decreto-Lei n.º 102/2008",
+   "note": "an act cited by its number alone is the whole act",
+   "found": [
+    {
+     "printed": "Decreto-Lei n.º 102/2008",
+     "refs": [
+      "pt:dl.2008.102"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigo 3.º do Decreto-Lei n.º 198/90",
+   "note": "a year of two digits, and the kind's data does not say how to read it: «198/90» is an act of 1990, «102/08» one of 2008",
+   "found": [
+    {
+     "printed": "artigo 3.º do Decreto-Lei n.º 198/90",
+     "reason": "year_two_digits"
+    }
+   ]
+  },
+  {
+   "text": "nos termos do DL 102/08",
+   "found": [
+    {
+     "printed": "DL 102/08",
+     "reason": "year_two_digits"
+    }
+   ]
+  },
+  {
+   "text": "artigo 3.º do Decreto-Lei n.º 198/1990",
+   "note": "the same act with its year in full",
+   "found": [
+    {
+     "printed": "artigo 3.º do Decreto-Lei n.º 198/1990",
+     "refs": [
+      "pt:dl.1990.198/art_3"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "a Lei 82-E/2014, art. 3.º",
+   "found": [
+    {
+     "printed": "Lei 82-E/2014, art. 3.º",
+     "refs": [
+      "pt:lei.2014.82-e/art_3"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Decreto Legislativo Regional n.º 15-A/2021/A",
+   "note": "the mark after the year names the Region",
+   "found": [
+    {
+     "printed": "Decreto Legislativo Regional n.º 15-A/2021/A",
+     "refs": [
+      "pt-20:dlr.2021.15-a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 44 of Directive 2006/112/EC",
+   "found": [
+    {
+     "printed": "Article 44 of Directive 2006/112/EC",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_44"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigo 44.º da Diretiva 2006/112/CE",
+   "found": [
+    {
+     "printed": "artigo 44.º da Diretiva 2006/112/CE",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_44"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 2 of Directive 77/388/EEC",
+   "note": "the data says that every two-digit year of this kind is 19xx",
+   "found": [
+    {
+     "printed": "Article 2 of Directive 77/388/EEC",
+     "refs": [
+      "eu:dir.1977.388/art_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 2(1)(a) of the VAT Directive",
+   "found": [
+    {
+     "printed": "Article 2(1)(a) of the VAT Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_2/par_1/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "point (a) of Article 2(1) of Directive 2006/112/EC",
+   "found": [
+    {
+     "printed": "point (a) of Article 2(1) of Directive 2006/112/EC",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_2/par_1/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 54(1), second subparagraph, of the VAT Directive",
+   "found": [
+    {
+     "printed": "Article 54(1), second subparagraph, of the VAT Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_54/par_1/sub_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "the second subparagraph of Article 54(1) of the VAT Directive",
+   "found": [
+    {
+     "printed": "second subparagraph of Article 54(1) of the VAT Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_54/par_1/sub_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Articles 44, 45 and 46 of the VAT Directive",
+   "found": [
+    {
+     "printed": "Articles 44, 45 and 46 of the VAT Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_44",
+      "eu:dir.2006.112@2025-04-14/art_45",
+      "eu:dir.2006.112@2025-04-14/art_46"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Annex III, point 7, of the VAT Directive",
+   "found": [
+    {
+     "printed": "Annex III, point 7, of the VAT Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/anx_iii/pnt_7"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "point (7) of Annex III to Directive 2006/112/EC",
+   "found": [
+    {
+     "printed": "point (7) of Annex III to Directive 2006/112/EC",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/anx_iii/pnt_7"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 1 of Council Implementing Regulation (EU) No 282/2011",
+   "note": "«No» puts the number before the year",
+   "found": [
+    {
+     "printed": "Article 1 of Council Implementing Regulation (EU) No 282/2011",
+     "refs": [
+      "eu:reg-impl.2011.282/art_1"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Regulation (EU) 2018/302, Article 3",
+   "note": "no «No»: the year comes first",
+   "found": [
+    {
+     "printed": "Regulation (EU) 2018/302, Article 3",
+     "refs": [
+      "eu:reg.2018.302/art_3"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artículo 20, apartado uno, número 22.º de la Ley 37/1992",
+   "note": "Spain: artículo > apartado (a number in words) > número (a point) > letra",
+   "found": [
+    {
+     "printed": "artículo 20, apartado uno, número 22.º de la Ley 37/1992",
+     "refs": [
+      "es:l.1992.37/art_20/par_uno/pnt_22"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artículo 9, número 1.º, letra c), letra b') de la LIVA",
+   "note": "a letter under a letter prints a prime",
+   "found": [
+    {
+     "printed": "artículo 9, número 1.º, letra c), letra b') de la LIVA",
+     "refs": [
+      "es:l.1992.37/art_9/pnt_1/pnt_c/pnt_b-prime"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "la letra c) del número 1.º del artículo 9 de la LIVA",
+   "found": [
+    {
+     "printed": "letra c) del número 1.º del artículo 9 de la LIVA",
+     "refs": [
+      "es:l.1992.37/art_9/pnt_1/pnt_c"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artículo 20 bis de la Ley del IVA",
+   "note": "a part put in later, in a Latin word",
+   "found": [
+    {
+     "printed": "artículo 20 bis de la Ley del IVA",
+     "refs": [
+      "es:l.1992.37/art_20-bis"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artículos 20 a 25 de la LIVA",
+   "found": [
+    {
+     "printed": "artículos 20 a 25 de la LIVA",
+     "refs": [
+      "es:l.1992.37/art_20..25"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "section 46(1)(a) of the Value-Added Tax Consolidation Act 2010",
+   "note": "Ireland: the first bracket of a section is its subsection, every other a point",
+   "found": [
+    {
+     "printed": "section 46(1)(a) of the Value-Added Tax Consolidation Act 2010",
+     "refs": [
+      "ie:act.2010.31/art_46/par_1/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "section 46A(2) VATCA 2010",
+   "note": "the act prints «46A», with no hyphen",
+   "found": [
+    {
+     "printed": "section 46A(2) VATCA 2010",
+     "refs": [
+      "ie:act.2010.31/art_46a/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Schedule 2, paragraph 9, VATCA 2010",
+   "found": [
+    {
+     "printed": "Schedule 2, paragraph 9, VATCA 2010",
+     "refs": [
+      "ie:act.2010.31/anx_2/par_9"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 87 ust. 6e pkt 4 lit. c ustawy o VAT",
+   "note": "Poland: artykuł > ustęp > punkt > litera",
+   "found": [
+    {
+     "printed": "art. 87 ust. 6e pkt 4 lit. c ustawy o VAT",
+     "refs": [
+      "pl:ustawa.2004.535/art_87/par_6e/pnt_4/pnt_c"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 22 ust. 1 pkt 1a ustawy o VAT",
+   "note": "a punkt with a letter put in later",
+   "found": [
+    {
+     "printed": "art. 22 ust. 1 pkt 1a ustawy o VAT",
+     "refs": [
+      "pl:ustawa.2004.535/art_22/par_1/pnt_1a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "§ 13 Abs. 1 Nr. 1 Buchstabe a Satz 4 UStG",
+   "note": "Germany: a sentence (Satz) is counted, so it needs the edition, which the data gives",
+   "found": [
+    {
+     "printed": "§ 13 Abs. 1 Nr. 1 Buchstabe a Satz 4 UStG",
+     "refs": [
+      "de:ustg@2026-06-29/art_13/par_1/pnt_1/pnt_a/snt_4"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "§ 1b Absatz 1 UStG",
+   "note": "the long words of the newer text are the same place as «Abs.»",
+   "found": [
+    {
+     "printed": "§ 1b Absatz 1 UStG",
+     "refs": [
+      "de:ustg@2026-06-29/art_1b/par_1"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "§ 4 Nr. 8 Buchstabe a des Umsatzsteuergesetzes",
+   "found": [
+    {
+     "printed": "§ 4 Nr. 8 Buchstabe a des Umsatzsteuergesetzes",
+     "refs": [
+      "de:ustg@2026-06-29/art_4/pnt_8/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "§ 4 Nr. 28 Doppelbuchstabe aa UStG",
+   "found": [
+    {
+     "printed": "§ 4 Nr. 28 Doppelbuchstabe aa UStG",
+     "refs": [
+      "de:ustg@2026-06-29/art_4/pnt_28/pnt_aa"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "§§ 13 bis 15 UStG",
+   "note": "«bis» before a number is a range",
+   "found": [
+    {
+     "printed": "§§ 13 bis 15 UStG",
+     "refs": [
+      "de:ustg@2026-06-29/art_13..15"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "zuletzt durch Artikel 5 (BGBl. 2024 I Nr. 387) geändert",
+   "note": "Germany's gazette from 2023: the year, the Part and the number are the whole act; an article right before it in brackets is that act's",
+   "found": [
+    {
+     "printed": "Artikel 5 (BGBl. 2024 I Nr. 387)",
+     "refs": [
+      "de:bgbl-1.2024.387/art_5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "BGBl. 2023 II Nr. 12",
+   "found": [
+    {
+     "printed": "BGBl. 2023 II Nr. 12",
+     "refs": [
+      "de:bgbl-2.2023.12"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "(BGBl. I S. 1782)",
+   "note": "the gazette before 2023, by its page: the page may be inside an act, so only the State's record gives the act",
+   "found": [
+    {
+     "printed": "BGBl. I S. 1782",
+     "reason": "gazette_page"
+    }
+   ]
+  },
+  {
+   "text": "BGBl. 1992 II S. 1251",
+   "found": [
+    {
+     "printed": "BGBl. 1992 II S. 1251",
+     "reason": "gazette_page"
+    }
+   ]
+  },
+  {
+   "text": "article 20(2)(b) of the VAT Act",
+   "note": "Malta, the English text",
+   "found": [
+    {
+     "printed": "article 20(2)(b) of the VAT Act",
+     "refs": [
+      "mt:cap-406/art_20/par_2/pnt_b"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikolu 20(2)(b) tal-Att dwar it-Taxxa fuq il-Valur Miżjud",
+   "note": "the Maltese text: «tal-» is «of the», joined to its noun",
+   "found": [
+    {
+     "printed": "artikolu 20(2)(b) tal-Att dwar it-Taxxa fuq il-Valur Miżjud",
+     "refs": [
+      "mt:cap-406/art_20/par_2/pnt_b"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "paragraph (c) of sub-article (6) of article 20",
+   "note": "the English text prints «(c)» where the Maltese, the default language, prints «(ċ)»: the label is the Maltese letter's",
+   "context_act": "mt:cap-406",
+   "found": [
+    {
+     "printed": "paragraph (c) of sub-article (6) of article 20",
+     "refs": [
+      "mt:cap-406/art_20/par_6/pnt_c-dot"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "paragrafu (ċ) tas-subartikolu (6) tal-artikolu 20",
+   "context_act": "mt:cap-406",
+   "found": [
+    {
+     "printed": "paragrafu (ċ) tas-subartikolu (6) tal-artikolu 20",
+     "refs": [
+      "mt:cap-406/art_20/par_6/pnt_c-dot"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "sub-paragraph (i) of paragraph (a) of sub-article (1) of article 12",
+   "note": "a paragraph lettered in brackets is a point",
+   "context_act": "mt:cap-406",
+   "found": [
+    {
+     "printed": "sub-paragraph (i) of paragraph (a) of sub-article (1) of article 12",
+     "refs": [
+      "mt:cap-406/art_12/par_1/pnt_a/pnt_i"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Act III of 2026",
+   "note": "an Act by a Roman numeral and its year",
+   "found": [
+    {
+     "printed": "Act III of 2026",
+     "refs": [
+      "mt:act.2026.3"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "L-ATT XXIII tal-1998",
+   "found": [
+    {
+     "printed": "L-ATT XXIII tal-1998",
+     "refs": [
+      "mt:act.1998.23"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A.L. 89 tal-2012",
+   "note": "a Legal Notice, in Maltese",
+   "found": [
+    {
+     "printed": "A.L. 89 tal-2012",
+     "refs": [
+      "mt:ln.2012.89"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "article 5 of Cap. 12.",
+   "note": "a Chapter is a name by a rule, not a numbered key",
+   "found": [
+    {
+     "printed": "article 5 of Cap. 12",
+     "refs": [
+      "mt:cap-12/art_5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "S.L. 382.02.",
+   "note": "a piece of subsidiary legislation: each part of its number without leading zeros",
+   "found": [
+    {
+     "printed": "S.L. 382.02",
+     "refs": [
+      "mt:sl-382-2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "article 9(1)(c) of the Value Added Tax Act (Cap. 406)",
+   "note": "a title in words and the act's name in brackets after it: the bracket names the act, the title needs no data",
+   "found": [
+    {
+     "printed": "article 9(1)(c) of the Value Added Tax Act (Cap. 406)",
+     "refs": [
+      "mt:cap-406/art_9/par_1/pnt_c-dot"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "article 5 of the Income Tax Act (Cap. 123), and",
+   "found": [
+    {
+     "printed": "article 5 of the Income Tax Act (Cap. 123)",
+     "refs": [
+      "mt:cap-123/art_5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Chapter 451 of the Laws of Malta",
+   "note": "the long form, read only with the words after the number",
+   "found": [
+    {
+     "printed": "Chapter 451 of the Laws of Malta",
+     "refs": [
+      "mt:cap-451"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "see Chapter 451",
+   "note": "a chapter of which text? not read",
+   "found": []
+  },
+  {
+   "text": "Act IIII of 2026",
+   "note": "a Roman numeral not written the one usual way is a typo, never a number",
+   "found": [
+    {
+     "printed": "Act IIII of 2026",
+     "reason": "roman_numeral"
+    }
+   ]
+  },
+  {
+   "text": "article 2009(a) or (b) of the Civil Code",
+   "note": "brackets joined as a list; the act after them is not in the data, so the citation is refused, never written into the context act",
+   "context_act": "mt:cap-406",
+   "found": [
+    {
+     "printed": "article 2009(a) or (b)",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "fl-artikolu 2009(a) jew (b) tal-Kodiċi Ċivili",
+   "note": "Maltese: «fl-» is «in the», joined to the word; «jew» is «or»",
+   "context_act": "mt:cap-406",
+   "found": [
+    {
+     "printed": "artikolu 2009(a) jew (b)",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "article 253(c) of the Code of Organization and Civil Procedure",
+   "note": "«of the Code» is the start of another act's title when the title goes on",
+   "context_act": "mt:cap-406",
+   "found": [
+    {
+     "printed": "article 253(c)",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "article 21(2) and (3) of this Act",
+   "context_act": "mt:cap-406",
+   "found": [
+    {
+     "printed": "article 21(2) and (3) of this Act",
+     "refs": [
+      "mt:cap-406/art_21/par_2",
+      "mt:cap-406/art_21/par_3"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 9, tweede lid, onderdeel b, van de Wet op de omzetbelasting 1968",
+   "note": "the Netherlands: the paragraph by an ordinal before its word («tweede lid»). The act as in force is named by a rule from the State's identifier: BWBR0002629 is `nl:bwbr0002629`",
+   "found": [
+    {
+     "printed": "artikel 9, tweede lid, onderdeel b, van de Wet op de omzetbelasting 1968",
+     "refs": [
+      "nl:bwbr0002629/art_9/par_2/pnt_b"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 9 lid 2 sub b Wet OB 1968",
+   "note": "the short form: the number after «lid», «sub» for a point",
+   "found": [
+    {
+     "printed": "art. 9 lid 2 sub b Wet OB 1968",
+     "refs": [
+      "nl:bwbr0002629/art_9/par_2/pnt_b"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 44, eerste, vierde tot en met achtste en tiende lid, van de Wet OB 1968",
+   "note": "ordinals in a list and a range («tot en met»), before the one word «lid»",
+   "found": [
+    {
+     "printed": "artikel 44, eerste, vierde tot en met achtste en tiende lid, van de Wet OB 1968",
+     "refs": [
+      "nl:bwbr0002629/art_44/par_1",
+      "nl:bwbr0002629/art_44/par_4..8",
+      "nl:bwbr0002629/art_44/par_10"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 94, eerste lid, onderdeel g, onder ii, van de Wet OB 1968",
+   "note": "«onder ii» is a point in a point",
+   "found": [
+    {
+     "printed": "artikel 94, eerste lid, onderdeel g, onder ii, van de Wet OB 1968",
+     "refs": [
+      "nl:bwbr0002629/art_94/par_1/pnt_g/pnt_ii"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "onderdeel b van het eerste lid van artikel 9",
+   "context_act": "nl:bwbr0002629",
+   "found": [
+    {
+     "printed": "onderdeel b van het eerste lid van artikel 9",
+     "refs": [
+      "nl:bwbr0002629/art_9/par_1/pnt_b"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 9, tweede lid, van deze wet",
+   "context_act": "nl:bwbr0002629",
+   "found": [
+    {
+     "printed": "artikel 9, tweede lid, van deze wet",
+     "refs": [
+      "nl:bwbr0002629/art_9/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 48, tweede lid, van die wet",
+   "note": "«that act» names an act cited before, not this one; none is named before it here",
+   "context_act": "nl:bwbr0002629",
+   "found": [
+    {
+     "printed": "artikel 48, tweede lid, van die wet",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "artikel 9, eerste lid, van de richtlijn kapitaalvereisten",
+   "note": "another act named by its kind in small letters, never the context act",
+   "context_act": "nl:bwbr0002629",
+   "found": [
+    {
+     "printed": "artikel 9, eerste lid",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "artikel 6, tweede lid, eerste alinea, van de Wet OB 1968",
+   "note": "«eerste alinea» is a counted subparagraph: it needs an edition",
+   "found": [
+    {
+     "printed": "artikel 6, tweede lid, eerste alinea, van de Wet OB 1968",
+     "reason": "counted_kind_needs_edition"
+    }
+   ]
+  },
+  {
+   "text": "artikelen 13 tot en met 13g van de Wet OB 1968",
+   "found": [
+    {
+     "printed": "artikelen 13 tot en met 13g van de Wet OB 1968",
+     "refs": [
+      "nl:bwbr0002629/art_13..13g"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 2 of Directive 2006/112/EC and Article 3 of Implementing Regulation (EU) No 282/2011; Article 5 of that Directive",
+   "note": "«that Directive» is the last DIRECTIVE named before it, not the last act, and never the context act",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "Article 2 of Directive 2006/112/EC",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_2"
+     ]
+    },
+    {
+     "printed": "Article 3 of Implementing Regulation (EU) No 282/2011",
+     "refs": [
+      "eu:reg-impl.2011.282/art_3"
+     ]
+    },
+    {
+     "printed": "Article 5 of that Directive",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artigo 5.º do RITI; o artigo 2.º e o artigo 3.º do referido diploma",
+   "note": "«do referido diploma» is the act named before it; the place joined to it takes it too",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "artigo 5.º do RITI",
+     "refs": [
+      "pt:riti/art_5"
+     ]
+    },
+    {
+     "printed": "artigo 2.º",
+     "refs": [
+      "pt:riti/art_2"
+     ]
+    },
+    {
+     "printed": "artigo 3.º do referido diploma",
+     "refs": [
+      "pt:riti/art_3"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 5 of that Directive",
+   "note": "no act named before it: not known, never guessed",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "Article 5 of that Directive",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "o artigo 2.º e o artigo 3.º do Código Civil",
+   "note": "a place joined to a citation of an act not known shares its reason; it never falls back to the context act",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "artigo 2.º",
+     "reason": "act_unknown"
+    },
+    {
+     "printed": "artigo 3.º",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "articolo 4, quarto comma, del decreto del Presidente della Repubblica 26 ottobre 1972, n. 633",
+   "note": "Italy: an act by its date and its number, the year from the date. «quarto comma» is an unnumbered comma cited by its count: counted, so it needs an edition. The kind tokens of Italy are test data until its register states them",
+   "found": [
+    {
+     "printed": "articolo 4, quarto comma, del decreto del Presidente della Repubblica 26 ottobre 1972, n. 633",
+     "reason": "counted_kind_needs_edition"
+    }
+   ]
+  },
+  {
+   "text": "art. 7-ter, comma 1, lettera a), del D.P.R. n. 633 del 1972",
+   "note": "the short form: the number, then «del» and the year",
+   "found": [
+    {
+     "printed": "art. 7-ter, comma 1, lettera a), del D.P.R. n. 633 del 1972",
+     "refs": [
+      "it:dpr.1972.633/art_7-ter/par_1/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "articolo 10, primo comma, n. 18)",
+   "note": "«n. 18)»: a number closed by a bracket is a point; «primo comma» is counted, so the citation needs an edition",
+   "context_act": "it:dpr.1972.633",
+   "found": [
+    {
+     "printed": "articolo 10, primo comma, n. 18)",
+     "reason": "counted_kind_needs_edition"
+    }
+   ]
+  },
+  {
+   "text": "articolo 10, comma 1, n. 18)",
+   "note": "«comma 1» is a numbered comma, `par`",
+   "context_act": "it:dpr.1972.633",
+   "found": [
+    {
+     "printed": "articolo 10, comma 1, n. 18)",
+     "refs": [
+      "it:dpr.1972.633/art_10/par_1/pnt_18"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "commi da 325 a 334 dell'articolo 1 della legge 27 dicembre 2017, n. 205",
+   "note": "a range opened by «da»; «dell'» joined to its word",
+   "found": [
+    {
+     "printed": "commi da 325 a 334 dell'articolo 1 della legge 27 dicembre 2017, n. 205",
+     "refs": [
+      "it:l.2017.205/art_1/par_325..334"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "articolo 17 del decreto legislativo 9 luglio 1997, n. 241, e articolo 5 del medesimo decreto",
+   "note": "«del medesimo decreto» is the act named before it",
+   "context_act": "it:dpr.1972.633",
+   "found": [
+    {
+     "printed": "articolo 17 del decreto legislativo 9 luglio 1997, n. 241",
+     "refs": [
+      "it:dlgs.1997.241/art_17"
+     ]
+    },
+    {
+     "printed": "articolo 5 del medesimo decreto",
+     "refs": [
+      "it:dlgs.1997.241/art_5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "articolo 13 del presente decreto",
+   "context_act": "it:dpr.1972.633",
+   "found": [
+    {
+     "printed": "articolo 13 del presente decreto",
+     "refs": [
+      "it:dpr.1972.633/art_13"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "articolo 474 del codice di procedura civile",
+   "note": "another act named in small letters, not in the data: never the context act",
+   "context_act": "it:dpr.1972.633",
+   "found": [
+    {
+     "printed": "articolo 474",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "art. 17, primo periodo",
+   "note": "«primo periodo» is a counted sentence: it needs an edition",
+   "context_act": "it:dpr.1972.633",
+   "found": [
+    {
+     "printed": "art. 17, primo periodo",
+     "reason": "counted_kind_needs_edition"
+    }
+   ]
+  },
+  {
+   "text": "o artigo 53.º diz",
+   "note": "with an act given for the text, a place that names none is in it",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "artigo 53.º",
+     "refs": [
+      "pt:civa/art_53"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "o n.º 2 do artigo 53.º deste Código",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "n.º 2 do artigo 53.º deste Código",
+     "refs": [
+      "pt:civa/art_53/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Artigo 53.º\nÂmbito de aplicação",
+   "note": "a heading copied from the law: the title on the next line is no act",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "Artigo 53.º",
+     "refs": [
+      "pt:civa/art_53"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "o artigo 53.º diz",
+   "found": [
+    {
+     "printed": "artigo 53.º",
+     "reason": "act_not_named"
+    }
+   ]
+  },
+  {
+   "text": "artigo 53.º deste Código",
+   "note": "«deste Código» and no act given for the text",
+   "found": [
+    {
+     "printed": "artigo 53.º deste Código",
+     "reason": "act_not_named"
+    }
+   ]
+  },
+  {
+   "text": "artigo 53.º do Código Civil",
+   "note": "an act the data does not have",
+   "found": [
+    {
+     "printed": "artigo 53.º",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "nos termos do n.º 2",
+   "found": [
+    {
+     "printed": "n.º 2",
+     "reason": "place_incomplete"
+    }
+   ]
+  },
+  {
+   "text": "alínea a) e o artigo 5.º do CIVA",
+   "note": "«e o» is never a list of letters",
+   "found": [
+    {
+     "printed": "alínea a)",
+     "reason": "place_incomplete"
+    },
+    {
+     "printed": "artigo 5.º do CIVA",
+     "refs": [
+      "pt:civa/art_5"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "n.º 2 do artigo 53.º, alínea a), do CIVA",
+   "found": [
+    {
+     "printed": "n.º 2 do artigo 53.º, alínea a), do CIVA",
+     "reason": "place_order"
+    }
+   ]
+  },
+  {
+   "text": "n.ºs 1 e 2 dos artigos 3.º e 4.º do CIVA",
+   "found": [
+    {
+     "printed": "n.ºs 1 e 2 dos artigos 3.º e 4.º do CIVA",
+     "reason": "several_lists"
+    }
+   ]
+  },
+  {
+   "text": "Article 54(1), second subparagraph, of Directive 2006/112/EC",
+   "found": [
+    {
+     "printed": "Article 54(1), second subparagraph, of Directive 2006/112/EC",
+     "refs": [
+      "eu:dir.2006.112@2025-04-14/art_54/par_1/sub_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 98(2), first subparagraph, of Regulation (EU) 2018/302",
+   "note": "a counted part needs the edition, and none is given for this act",
+   "found": [
+    {
+     "printed": "Article 98(2), first subparagraph, of Regulation (EU) 2018/302",
+     "reason": "counted_kind_needs_edition"
+    }
+   ]
+  },
+  {
+   "text": "art. 2.º, 1, a) do CIVA",
+   "note": "«1» carries no ordinal mark as «2.º» does: it is no second article, and the reader does not guess what it is",
+   "found": [
+    {
+     "printed": "art. 2.º",
+     "reason": "act_not_named"
+    }
+   ]
+  },
+  {
+   "text": "n.º 102/2008",
+   "note": "the number of an act is never a paragraph",
+   "found": []
+  },
+  {
+   "text": "arte 2 e artista 3",
+   "note": "words that start as a citation word does",
+   "found": []
+  },
+  {
+   "text": "o CIVA prevê uma isenção",
+   "note": "a name alone is a mention, not a citation",
+   "found": []
+  },
+  {
+   "text": "artigo 2/2020 do CIVA",
+   "note": "«/2020» is no número: the reader stops and does not guess",
+   "found": [
+    {
+     "printed": "artigo 2",
+     "reason": "act_not_named"
+    }
+   ]
+  },
+  {
+   "text": "artigo 5.º do anexo I do CIVA",
+   "note": "not read yet: an article inside an annex",
+   "found": [
+    {
+     "printed": "artigo 5.º do anexo I do CIVA",
+     "reason": "place_order"
+    }
+   ]
+  },
+  {
+   "text": "au 2° du I de l'article 257 du code général des impôts",
+   "note": "France: divisions with no word, from the smallest; the first under the article is its paragraph, each deeper one a point",
+   "found": [
+    {
+     "printed": "2° du I de l'article 257 du code général des impôts",
+     "refs": [
+      "fr:cgi/art_257/par_i/pnt_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "au a du 1° du II de l'article 1517 du CGI",
+   "note": "France: three divisions; «1°» is 1",
+   "found": [
+    {
+     "printed": "a du 1° du II de l'article 1517 du CGI",
+     "refs": [
+      "fr:cgi/art_1517/par_ii/pnt_1/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "aux 1° et 2° du I de l'article 156 du CGI",
+   "note": "France: a list at one division",
+   "found": [
+    {
+     "printed": "1° et 2° du I de l'article 156 du CGI",
+     "refs": [
+      "fr:cgi/art_156/par_i/pnt_1",
+      "fr:cgi/art_156/par_i/pnt_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "au 2 de l'article 271 du CGI",
+   "note": "France: the reader adds no division a cite leaves out: the code prints this «2» under «I» and under «II», and only the place check over a divided text refuses it",
+   "found": [
+    {
+     "printed": "2 de l'article 271 du CGI",
+     "refs": [
+      "fr:cgi/art_271/par_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "l'article 199 undecies B du CGI et l'article 1594-0 G du CGI",
+   "note": "France: an article number with its Latin word and its capitals, and one with «-0»",
+   "found": [
+    {
+     "printed": "article 199 undecies B du CGI",
+     "refs": [
+      "fr:cgi/art_199-undecies-b"
+     ]
+    },
+    {
+     "printed": "article 1594-0 G du CGI",
+     "refs": [
+      "fr:cgi/art_1594-0-g"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "art. 223 WH bis du CGI",
+   "note": "France: no French word before the article: its capitals are read because an act of France follows them",
+   "found": [
+    {
+     "printed": "art. 223 WH bis du CGI",
+     "refs": [
+      "fr:cgi/art_223-wh-bis"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Article 95 EC",
+   "note": "capitals after a number are no part of it outside a French citation: «EC» names an act the data does not hold",
+   "found": [
+    {
+     "printed": "Article 95",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "des articles 39 et 39 A du CGI, et des articles 39 à 41 du CGI",
+   "note": "France: «A» in capitals is part of a number; «à» is a range",
+   "found": [
+    {
+     "printed": "articles 39 et 39 A du CGI",
+     "refs": [
+      "fr:cgi/art_39",
+      "fr:cgi/art_39-a"
+     ]
+    },
+    {
+     "printed": "articles 39 à 41 du CGI",
+     "refs": [
+      "fr:cgi/art_39..41"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "l'article L. 312-35 du code des impositions sur les biens et services",
+   "note": "France: a code's prefix: the label is the heading's «L312-35»",
+   "found": [
+    {
+     "printed": "article L. 312-35 du code des impositions sur les biens et services",
+     "refs": [
+      "fr:cibs/art_l312-35"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "articles L.312-35 à L 312-37 du CIBS",
+   "note": "France: the prefix's full stop and space do not matter",
+   "found": [
+    {
+     "printed": "articles L.312-35 à L 312-37 du CIBS",
+     "refs": [
+      "fr:cibs/art_l312-35..l312-37"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "l'article R*421-40 du CIBS",
+   "note": "France: «R*» is read and gives no label: the label rule has no form for «*» yet",
+   "found": [
+    {
+     "printed": "article R*421-40 du CIBS",
+     "reason": "label"
+    }
+   ]
+  },
+  {
+   "text": "l'article 1er de la loi n° 2020-1721 du 29 décembre 2020",
+   "note": "France: «1er» is 1; a law by its year and number",
+   "found": [
+    {
+     "printed": "article 1er de la loi n° 2020-1721 du 29 décembre 2020",
+     "refs": [
+      "fr:loi.2020.1721/art_1"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "la loi n° 85-695 du 11 juillet 1985 et la loi n° 85-695",
+   "note": "France: a year of two digits: the date's year where the date is printed, else refused",
+   "found": [
+    {
+     "printed": "loi n° 85-695 du 11 juillet 1985",
+     "refs": [
+      "fr:loi.1985.695"
+     ]
+    },
+    {
+     "printed": "loi n° 85-695",
+     "reason": "year_two_digits"
+    }
+   ]
+  },
+  {
+   "text": "le premier alinéa du I de l'article 209 du CGI",
+   "note": "France: an alinéa is counted, so it needs an edition",
+   "found": [
+    {
+     "printed": "premier alinéa du I de l'article 209 du CGI",
+     "reason": "counted_kind_needs_edition"
+    }
+   ]
+  },
+  {
+   "text": "au I du présent article",
+   "note": "France: the text's own article is not known",
+   "found": [
+    {
+     "printed": "I",
+     "reason": "place_incomplete"
+    }
+   ]
+  },
+  {
+   "text": "au I de l'article 13 du présent code",
+   "note": "France: «du présent code» is the text's own act",
+   "context_act": "fr:cgi",
+   "found": [
+    {
+     "printed": "I de l'article 13 du présent code",
+     "refs": [
+      "fr:cgi/art_13/par_i"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "l'article 287 du CGI. Au 1 du même article 287, le taux, et au 1 du même article 288",
+   "note": "France: «même article 287» is of the act of the last citation of article 287; with none, the act is not known",
+   "found": [
+    {
+     "printed": "article 287 du CGI",
+     "refs": [
+      "fr:cgi/art_287"
+     ]
+    },
+    {
+     "printed": "1 du même article 287",
+     "refs": [
+      "fr:cgi/art_287/par_1"
+     ]
+    },
+    {
+     "printed": "1 du même article 288",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "l'article L. 312-35 du CIBS et l'article L. 312-36 du même code",
+   "note": "France: «du même code»: a code named by its short name",
+   "found": [
+    {
+     "printed": "article L. 312-35 du CIBS",
+     "refs": [
+      "fr:cibs/art_l312-35"
+     ]
+    },
+    {
+     "printed": "article L. 312-36 du même code",
+     "refs": [
+      "fr:cibs/art_l312-36"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "l'article 6 du CGI, l'article 5 du code de commerce et l'article 7 du même code",
+   "note": "France: «du même code» after a code the data does not hold is not known, never the code named before it",
+   "found": [
+    {
+     "printed": "article 6 du CGI",
+     "refs": [
+      "fr:cgi/art_6"
+     ]
+    },
+    {
+     "printed": "article 5",
+     "reason": "act_unknown"
+    },
+    {
+     "printed": "article 7 du même code",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "visées par l'ordonnance du 8 septembre 1945 et la loi n° 2020-1721 du 29 décembre 2020, à l'article 9 de ladite ordonnance",
+   "note": "France: «ladite ordonnance» is the act last named with the word «ordonnance»: one with no number is not known, never the law named after it",
+   "found": [
+    {
+     "printed": "loi n° 2020-1721 du 29 décembre 2020",
+     "refs": [
+      "fr:loi.2020.1721"
+     ]
+    },
+    {
+     "printed": "article 9 de ladite ordonnance",
+     "reason": "act_unknown"
+    }
+   ]
+  },
+  {
+   "text": "constantes do anexo I à Lei n.º 47/2020, de 24 de agosto",
+   "note": "«à» joins an annex to its act",
+   "found": [
+    {
+     "printed": "anexo I",
+     "refs": [
+      "pt:lei.2020.47/anx_i"
+     ]
+    },
+    {
+     "printed": "Lei n.º 47/2020",
+     "refs": [
+      "pt:lei.2020.47"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "nos artigos 87.º e 89.º da lei geral tributária, seguindo os termos do artigo 90.º da referida lei",
+   "note": "«da referida lei» after a law the data does not hold is not known, never an act named before it",
+   "context_act": "pt:civa",
+   "found": [
+    {
+     "printed": "artigos 87.º e 89.º",
+     "reason": "act_unknown"
+    },
+    {
+     "printed": "artigo 90.º da referida lei",
+     "reason": "act_unknown"
+    }
+   ]
+  }
+ ]
+}
