@@ -1,5 +1,5 @@
 {
- "_about": "Test vectors for reading printed citations into LexPin references. With the data below (the names that texts print for some acts, the words of some kinds of numbered act, and the editions known for some acts), an implementation reads each text and finds exactly the citations shown, in that order: the words each one prints, and its references, or the reason it gives none. A text may give an act for itself (context_act): the act a citation means when it names none, or says «deste Código». The data is a small sample made for these vectors, not a register. The forms are those of the Portuguese, English, Spanish, Polish, German, Maltese, Dutch, Italian and French texts of the law.",
+ "_about": "Test vectors for reading printed citations into LexPin references. With the data below (the names that texts print for some acts, the words of some kinds of numbered act, and the edition the caller names for each act: a citation's words do not say which text they mean, so with no edition for its act a citation gives no reference), an implementation reads each text and finds exactly the citations shown, in that order: the words each one prints, and its references, or the reason it gives none. A text may give an act for itself (context_act): the act a citation means when it names none, or says «deste Código». The data is a small sample made for these vectors, not a register. The forms are those of the Portuguese, English, Spanish, Polish, German, Maltese, Dutch, Italian and French texts of the law. For an act whose text these vectors do not hold, the edition is `orig`: the vectors test how a citation is read, not that the place is in that text. One act has no edition, to show the reason `edition_needed`.",
  "format": "lexpin-citation-vectors/v0",
  "reasons": [
   "act_not_named",
@@ -7,7 +7,7 @@
   "place_incomplete",
   "place_order",
   "several_lists",
-  "counted_kind_needs_edition",
+  "edition_needed",
   "year_two_digits",
   "gazette_page",
   "roman_numeral",
@@ -87,10 +87,17 @@
     }
    },
    {
-    "work": "nl:bwbr0002629",
+    "work": "nl:stb.1968.329",
     "names": [
      "Wet op de omzetbelasting 1968",
      "Wet OB 1968"
+    ],
+    "letterJoin": ""
+   },
+   {
+    "work": "nl:stb.1992.315",
+    "names": [
+     "Algemene wet bestuursrecht"
     ],
     "letterJoin": ""
    },
@@ -319,8 +326,40 @@
    }
   ],
   "editions": {
+   "de:bgbl-1.2024.387": "orig",
+   "de:ustg": "2026-06-29",
+   "es:l.1992.37": "orig",
+   "eu:dir.1977.388": "orig",
    "eu:dir.2006.112": "2025-04-14",
-   "de:ustg": "2026-06-29"
+   "eu:reg-impl.2011.282": "2025-04-14",
+   "eu:reg.2018.302": "orig",
+   "fr:cgi": "2026-07-29",
+   "fr:cibs": "orig",
+   "fr:loi.1985.695": "orig",
+   "fr:loi.2020.1721": "orig",
+   "ie:act.2010.31": "orig",
+   "it:dlgs.1997.241": "orig",
+   "it:dpr.1972.633": "2026-05-23",
+   "it:l.2017.205": "orig",
+   "mt:act.1998.23": "orig",
+   "mt:act.2026.3": "orig",
+   "mt:cap-12": "orig",
+   "mt:cap-123": "orig",
+   "mt:cap-406": "2026-04-01",
+   "mt:cap-451": "orig",
+   "mt:ln.2012.89": "orig",
+   "mt:sl-382-2": "orig",
+   "nl:stb.1968.329": "orig",
+   "nl:stb.1992.315": "orig",
+   "pl:ustawa.2004.535": "orig",
+   "pt-20:dlr.2021.15-a": "2021-06-28",
+   "pt:cirs": "orig",
+   "pt:civa": "2026-05-20",
+   "pt:dl.1990.198": "orig",
+   "pt:dl.2008.102": "orig",
+   "pt:lei.2014.82-e": "orig",
+   "pt:lei.2020.47": "orig",
+   "pt:riti": "orig"
   }
  },
  "cases": [
@@ -331,7 +370,7 @@
     {
      "printed": "Art. 53.º, n.º 2, CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -343,7 +382,7 @@
     {
      "printed": "art 53 n 2 civa",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -355,7 +394,7 @@
     {
      "printed": "ART. 53º, Nº 2, CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -367,7 +406,7 @@
     {
      "printed": "Art.53º,nº2 CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -379,7 +418,7 @@
     {
      "printed": "artigo 53.º n.º 2 do Código do IVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -391,7 +430,7 @@
     {
      "printed": "art.º 53.º, n.º 2 do codigo do iva",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -403,7 +442,7 @@
     {
      "printed": "artº 53 nº 2 do CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -415,7 +454,7 @@
     {
      "printed": "Art 53, n. 2, CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -427,7 +466,7 @@
     {
      "printed": "art. 53.º  ,  n.º  2  ,  CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -439,7 +478,7 @@
     {
      "printed": "Artigo 53.º, número 2, do CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -451,7 +490,7 @@
     {
      "printed": "art. 53.°, n.° 2, CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -463,7 +502,7 @@
     {
      "printed": "art. 53.o, n.o 2, CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -475,7 +514,7 @@
     {
      "printed": "art. 53.º, n.º 2, CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -487,7 +526,7 @@
     {
      "printed": "ARTIGO 53.º N.º 2 DO CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -499,7 +538,7 @@
     {
      "printed": "n.º 2 do artigo 53.º do CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -511,7 +550,7 @@
     {
      "printed": "CIVA, art. 53.º, n.º 2",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -523,7 +562,7 @@
     {
      "printed": "art. 53/2 do CIVA",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -535,7 +574,7 @@
     {
      "printed": "artigo 53.º n.º 2 do Código do Imposto sobre o Valor Acrescentado",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -547,7 +586,7 @@
     {
      "printed": "art. 53.º-A do CIVA",
      "refs": [
-      "pt:civa/art_53-a"
+      "pt:civa@2026-05-20/art_53-a"
      ]
     }
    ]
@@ -559,7 +598,7 @@
     {
      "printed": "art. 53A CIVA",
      "refs": [
-      "pt:civa/art_53-a"
+      "pt:civa@2026-05-20/art_53-a"
      ]
     }
    ]
@@ -570,7 +609,7 @@
     {
      "printed": "artigo 53 - A do CIVA",
      "refs": [
-      "pt:civa/art_53-a"
+      "pt:civa@2026-05-20/art_53-a"
      ]
     }
    ]
@@ -605,7 +644,7 @@
     {
      "printed": "alínea a) do n.º 2 do artigo 53.º do CIVA",
      "refs": [
-      "pt:civa/art_53/par_2/pnt_a"
+      "pt:civa@2026-05-20/art_53/par_2/pnt_a"
      ]
     }
    ]
@@ -616,7 +655,7 @@
     {
      "printed": "art. 9.º, n.º 1, al. b), subalínea ii), do CIVA",
      "refs": [
-      "pt:civa/art_9/par_1/pnt_b/pnt_ii"
+      "pt:civa@2026-05-20/art_9/par_1/pnt_b/pnt_ii"
      ]
     }
    ]
@@ -627,7 +666,7 @@
     {
      "printed": "subalínea ii) da alínea b) do n.º 1 do artigo 9.º do CIVA",
      "refs": [
-      "pt:civa/art_9/par_1/pnt_b/pnt_ii"
+      "pt:civa@2026-05-20/art_9/par_1/pnt_b/pnt_ii"
      ]
     }
    ]
@@ -639,7 +678,7 @@
     {
      "printed": "art. 18.º/1/c) CIVA",
      "refs": [
-      "pt:civa/art_18/par_1/pnt_c"
+      "pt:civa@2026-05-20/art_18/par_1/pnt_c"
      ]
     }
    ]
@@ -651,7 +690,7 @@
     {
      "printed": "verba 2.27 da Lista I do CIVA",
      "refs": [
-      "pt:civa/anx_lista-i/pnt_2.27"
+      "pt:civa@2026-05-20/anx_lista-i/pnt_2.27"
      ]
     }
    ]
@@ -662,7 +701,7 @@
     {
      "printed": "Lista I, verba 2.27, CIVA",
      "refs": [
-      "pt:civa/anx_lista-i/pnt_2.27"
+      "pt:civa@2026-05-20/anx_lista-i/pnt_2.27"
      ]
     }
    ]
@@ -674,8 +713,8 @@
     {
      "printed": "artigos 53.º e 54.º do CIVA",
      "refs": [
-      "pt:civa/art_53",
-      "pt:civa/art_54"
+      "pt:civa@2026-05-20/art_53",
+      "pt:civa@2026-05-20/art_54"
      ]
     }
    ]
@@ -686,9 +725,9 @@
     {
      "printed": "arts. 2.º, 3.º e 4.º CIVA",
      "refs": [
-      "pt:civa/art_2",
-      "pt:civa/art_3",
-      "pt:civa/art_4"
+      "pt:civa@2026-05-20/art_2",
+      "pt:civa@2026-05-20/art_3",
+      "pt:civa@2026-05-20/art_4"
      ]
     }
    ]
@@ -700,7 +739,7 @@
     {
      "printed": "n.ºs 1 a 3 do artigo 2.º do CIRS",
      "refs": [
-      "pt:cirs/art_2/par_1..3"
+      "pt:cirs@orig/art_2/par_1..3"
      ]
     }
    ]
@@ -711,7 +750,7 @@
     {
      "printed": "artigos 53.º-A a 53.º-C do CIVA",
      "refs": [
-      "pt:civa/art_53-a..53-c"
+      "pt:civa@2026-05-20/art_53-a..53-c"
      ]
     }
    ]
@@ -722,8 +761,8 @@
     {
      "printed": "alíneas a) e b) do n.º 1 do art. 2.º do CIVA",
      "refs": [
-      "pt:civa/art_2/par_1/pnt_a",
-      "pt:civa/art_2/par_1/pnt_b"
+      "pt:civa@2026-05-20/art_2/par_1/pnt_a",
+      "pt:civa@2026-05-20/art_2/par_1/pnt_b"
      ]
     }
    ]
@@ -735,7 +774,7 @@
     {
      "printed": "n.º 2 al. a) do artigo 9.º do CIVA",
      "refs": [
-      "pt:civa/art_9/par_2/pnt_a"
+      "pt:civa@2026-05-20/art_9/par_2/pnt_a"
      ]
     }
    ]
@@ -747,13 +786,13 @@
     {
      "printed": "alínea a)",
      "refs": [
-      "pt:civa/art_2/par_1/pnt_a"
+      "pt:civa@2026-05-20/art_2/par_1/pnt_a"
      ]
     },
     {
      "printed": "alínea b) do n.º 1 do artigo 2.º do CIVA",
      "refs": [
-      "pt:civa/art_2/par_1/pnt_b"
+      "pt:civa@2026-05-20/art_2/par_1/pnt_b"
      ]
     }
    ]
@@ -764,13 +803,13 @@
     {
      "printed": "n.º 1",
      "refs": [
-      "pt:civa/art_3/par_1"
+      "pt:civa@2026-05-20/art_3/par_1"
      ]
     },
     {
      "printed": "n.º 2 do artigo 3.º do CIVA",
      "refs": [
-      "pt:civa/art_3/par_2"
+      "pt:civa@2026-05-20/art_3/par_2"
      ]
     }
    ]
@@ -782,13 +821,13 @@
     {
      "printed": "artigo 5.º",
      "refs": [
-      "pt:riti/art_5"
+      "pt:riti@orig/art_5"
      ]
     },
     {
      "printed": "artigo 6.º do RITI",
      "refs": [
-      "pt:riti/art_6"
+      "pt:riti@orig/art_6"
      ]
     }
    ]
@@ -799,13 +838,13 @@
     {
      "printed": "Art. 53.º do CIVA",
      "refs": [
-      "pt:civa/art_53"
+      "pt:civa@2026-05-20/art_53"
      ]
     },
     {
      "printed": "art. 9.º do RITI",
      "refs": [
-      "pt:riti/art_9"
+      "pt:riti@orig/art_9"
      ]
     }
    ]
@@ -816,13 +855,13 @@
     {
      "printed": "art. 53.º do CIVA",
      "refs": [
-      "pt:civa/art_53"
+      "pt:civa@2026-05-20/art_53"
      ]
     },
     {
      "printed": "art. 58.º, n.º 1, al. a) CIVA",
      "refs": [
-      "pt:civa/art_58/par_1/pnt_a"
+      "pt:civa@2026-05-20/art_58/par_1/pnt_a"
      ]
     }
    ]
@@ -834,7 +873,7 @@
     {
      "printed": "Art. 53.º CIVA",
      "refs": [
-      "pt:civa/art_53"
+      "pt:civa@2026-05-20/art_53"
      ]
     }
    ]
@@ -846,7 +885,7 @@
     {
      "printed": "artigo 53.º do RITI",
      "refs": [
-      "pt:riti/art_53"
+      "pt:riti@orig/art_53"
      ]
     }
    ]
@@ -858,7 +897,7 @@
     {
      "printed": "Decreto-Lei n.º 102/2008",
      "refs": [
-      "pt:dl.2008.102"
+      "pt:dl.2008.102@orig"
      ]
     }
    ]
@@ -889,7 +928,7 @@
     {
      "printed": "artigo 3.º do Decreto-Lei n.º 198/1990",
      "refs": [
-      "pt:dl.1990.198/art_3"
+      "pt:dl.1990.198@orig/art_3"
      ]
     }
    ]
@@ -900,7 +939,7 @@
     {
      "printed": "Lei 82-E/2014, art. 3.º",
      "refs": [
-      "pt:lei.2014.82-e/art_3"
+      "pt:lei.2014.82-e@orig/art_3"
      ]
     }
    ]
@@ -912,7 +951,7 @@
     {
      "printed": "Decreto Legislativo Regional n.º 15-A/2021/A",
      "refs": [
-      "pt-20:dlr.2021.15-a"
+      "pt-20:dlr.2021.15-a@2021-06-28"
      ]
     }
    ]
@@ -946,7 +985,7 @@
     {
      "printed": "Article 2 of Directive 77/388/EEC",
      "refs": [
-      "eu:dir.1977.388/art_2"
+      "eu:dir.1977.388@orig/art_2"
      ]
     }
    ]
@@ -1037,7 +1076,7 @@
     {
      "printed": "Article 1 of Council Implementing Regulation (EU) No 282/2011",
      "refs": [
-      "eu:reg-impl.2011.282/art_1"
+      "eu:reg-impl.2011.282@2025-04-14/art_1"
      ]
     }
    ]
@@ -1049,7 +1088,7 @@
     {
      "printed": "Regulation (EU) 2018/302, Article 3",
      "refs": [
-      "eu:reg.2018.302/art_3"
+      "eu:reg.2018.302@orig/art_3"
      ]
     }
    ]
@@ -1061,7 +1100,7 @@
     {
      "printed": "artículo 20, apartado uno, número 22.º de la Ley 37/1992",
      "refs": [
-      "es:l.1992.37/art_20/par_uno/pnt_22"
+      "es:l.1992.37@orig/art_20/par_uno/pnt_22"
      ]
     }
    ]
@@ -1073,7 +1112,7 @@
     {
      "printed": "artículo 9, número 1.º, letra c), letra b') de la LIVA",
      "refs": [
-      "es:l.1992.37/art_9/pnt_1/pnt_c/pnt_b-prime"
+      "es:l.1992.37@orig/art_9/pnt_1/pnt_c/pnt_b-prime"
      ]
     }
    ]
@@ -1084,7 +1123,7 @@
     {
      "printed": "letra c) del número 1.º del artículo 9 de la LIVA",
      "refs": [
-      "es:l.1992.37/art_9/pnt_1/pnt_c"
+      "es:l.1992.37@orig/art_9/pnt_1/pnt_c"
      ]
     }
    ]
@@ -1096,7 +1135,7 @@
     {
      "printed": "artículo 20 bis de la Ley del IVA",
      "refs": [
-      "es:l.1992.37/art_20-bis"
+      "es:l.1992.37@orig/art_20-bis"
      ]
     }
    ]
@@ -1107,7 +1146,7 @@
     {
      "printed": "artículos 20 a 25 de la LIVA",
      "refs": [
-      "es:l.1992.37/art_20..25"
+      "es:l.1992.37@orig/art_20..25"
      ]
     }
    ]
@@ -1119,7 +1158,7 @@
     {
      "printed": "section 46(1)(a) of the Value-Added Tax Consolidation Act 2010",
      "refs": [
-      "ie:act.2010.31/art_46/par_1/pnt_a"
+      "ie:act.2010.31@orig/art_46/par_1/pnt_a"
      ]
     }
    ]
@@ -1131,7 +1170,7 @@
     {
      "printed": "section 46A(2) VATCA 2010",
      "refs": [
-      "ie:act.2010.31/art_46a/par_2"
+      "ie:act.2010.31@orig/art_46a/par_2"
      ]
     }
    ]
@@ -1142,7 +1181,7 @@
     {
      "printed": "Schedule 2, paragraph 9, VATCA 2010",
      "refs": [
-      "ie:act.2010.31/anx_2/par_9"
+      "ie:act.2010.31@orig/anx_2/par_9"
      ]
     }
    ]
@@ -1154,7 +1193,7 @@
     {
      "printed": "art. 87 ust. 6e pkt 4 lit. c ustawy o VAT",
      "refs": [
-      "pl:ustawa.2004.535/art_87/par_6e/pnt_4/pnt_c"
+      "pl:ustawa.2004.535@orig/art_87/par_6e/pnt_4/pnt_c"
      ]
     }
    ]
@@ -1166,7 +1205,7 @@
     {
      "printed": "art. 22 ust. 1 pkt 1a ustawy o VAT",
      "refs": [
-      "pl:ustawa.2004.535/art_22/par_1/pnt_1a"
+      "pl:ustawa.2004.535@orig/art_22/par_1/pnt_1a"
      ]
     }
    ]
@@ -1236,7 +1275,7 @@
     {
      "printed": "Artikel 5 (BGBl. 2024 I Nr. 387)",
      "refs": [
-      "de:bgbl-1.2024.387/art_5"
+      "de:bgbl-1.2024.387@orig/art_5"
      ]
     }
    ]
@@ -1246,9 +1285,7 @@
    "found": [
     {
      "printed": "BGBl. 2023 II Nr. 12",
-     "refs": [
-      "de:bgbl-2.2023.12"
-     ]
+     "reason": "edition_needed"
     }
    ]
   },
@@ -1278,7 +1315,7 @@
     {
      "printed": "article 20(2)(b) of the VAT Act",
      "refs": [
-      "mt:cap-406/art_20/par_2/pnt_b"
+      "mt:cap-406@2026-04-01/art_20/par_2/pnt_b"
      ]
     }
    ]
@@ -1290,7 +1327,7 @@
     {
      "printed": "artikolu 20(2)(b) tal-Att dwar it-Taxxa fuq il-Valur Miżjud",
      "refs": [
-      "mt:cap-406/art_20/par_2/pnt_b"
+      "mt:cap-406@2026-04-01/art_20/par_2/pnt_b"
      ]
     }
    ]
@@ -1303,7 +1340,7 @@
     {
      "printed": "paragraph (c) of sub-article (6) of article 20",
      "refs": [
-      "mt:cap-406/art_20/par_6/pnt_c-dot"
+      "mt:cap-406@2026-04-01/art_20/par_6/pnt_c-dot"
      ]
     }
    ]
@@ -1315,7 +1352,7 @@
     {
      "printed": "paragrafu (ċ) tas-subartikolu (6) tal-artikolu 20",
      "refs": [
-      "mt:cap-406/art_20/par_6/pnt_c-dot"
+      "mt:cap-406@2026-04-01/art_20/par_6/pnt_c-dot"
      ]
     }
    ]
@@ -1328,7 +1365,7 @@
     {
      "printed": "sub-paragraph (i) of paragraph (a) of sub-article (1) of article 12",
      "refs": [
-      "mt:cap-406/art_12/par_1/pnt_a/pnt_i"
+      "mt:cap-406@2026-04-01/art_12/par_1/pnt_a/pnt_i"
      ]
     }
    ]
@@ -1340,7 +1377,7 @@
     {
      "printed": "Act III of 2026",
      "refs": [
-      "mt:act.2026.3"
+      "mt:act.2026.3@orig"
      ]
     }
    ]
@@ -1351,7 +1388,7 @@
     {
      "printed": "L-ATT XXIII tal-1998",
      "refs": [
-      "mt:act.1998.23"
+      "mt:act.1998.23@orig"
      ]
     }
    ]
@@ -1363,7 +1400,7 @@
     {
      "printed": "A.L. 89 tal-2012",
      "refs": [
-      "mt:ln.2012.89"
+      "mt:ln.2012.89@orig"
      ]
     }
    ]
@@ -1375,7 +1412,7 @@
     {
      "printed": "article 5 of Cap. 12",
      "refs": [
-      "mt:cap-12/art_5"
+      "mt:cap-12@orig/art_5"
      ]
     }
    ]
@@ -1387,7 +1424,7 @@
     {
      "printed": "S.L. 382.02",
      "refs": [
-      "mt:sl-382-2"
+      "mt:sl-382-2@orig"
      ]
     }
    ]
@@ -1399,7 +1436,7 @@
     {
      "printed": "article 9(1)(c) of the Value Added Tax Act (Cap. 406)",
      "refs": [
-      "mt:cap-406/art_9/par_1/pnt_c-dot"
+      "mt:cap-406@2026-04-01/art_9/par_1/pnt_c-dot"
      ]
     }
    ]
@@ -1410,7 +1447,7 @@
     {
      "printed": "article 5 of the Income Tax Act (Cap. 123)",
      "refs": [
-      "mt:cap-123/art_5"
+      "mt:cap-123@orig/art_5"
      ]
     }
    ]
@@ -1422,7 +1459,7 @@
     {
      "printed": "Chapter 451 of the Laws of Malta",
      "refs": [
-      "mt:cap-451"
+      "mt:cap-451@orig"
      ]
     }
    ]
@@ -1482,20 +1519,20 @@
     {
      "printed": "article 21(2) and (3) of this Act",
      "refs": [
-      "mt:cap-406/art_21/par_2",
-      "mt:cap-406/art_21/par_3"
+      "mt:cap-406@2026-04-01/art_21/par_2",
+      "mt:cap-406@2026-04-01/art_21/par_3"
      ]
     }
    ]
   },
   {
    "text": "artikel 9, tweede lid, onderdeel b, van de Wet op de omzetbelasting 1968",
-   "note": "the Netherlands: the paragraph by an ordinal before its word («tweede lid»). The act as in force is named by a rule from the State's identifier: BWBR0002629 is `nl:bwbr0002629`",
+   "note": "the Netherlands: the paragraph by an ordinal before its word («tweede lid»). The act is named by the publication that made it, as the register of the Netherlands says: «Stb. 1968, 329» is `nl:stb.1968.329`",
    "found": [
     {
      "printed": "artikel 9, tweede lid, onderdeel b, van de Wet op de omzetbelasting 1968",
      "refs": [
-      "nl:bwbr0002629/art_9/par_2/pnt_b"
+      "nl:stb.1968.329@orig/art_9/par_2/pnt_b"
      ]
     }
    ]
@@ -1507,7 +1544,7 @@
     {
      "printed": "art. 9 lid 2 sub b Wet OB 1968",
      "refs": [
-      "nl:bwbr0002629/art_9/par_2/pnt_b"
+      "nl:stb.1968.329@orig/art_9/par_2/pnt_b"
      ]
     }
    ]
@@ -1519,9 +1556,9 @@
     {
      "printed": "artikel 44, eerste, vierde tot en met achtste en tiende lid, van de Wet OB 1968",
      "refs": [
-      "nl:bwbr0002629/art_44/par_1",
-      "nl:bwbr0002629/art_44/par_4..8",
-      "nl:bwbr0002629/art_44/par_10"
+      "nl:stb.1968.329@orig/art_44/par_1",
+      "nl:stb.1968.329@orig/art_44/par_4..8",
+      "nl:stb.1968.329@orig/art_44/par_10"
      ]
     }
    ]
@@ -1533,31 +1570,31 @@
     {
      "printed": "artikel 94, eerste lid, onderdeel g, onder ii, van de Wet OB 1968",
      "refs": [
-      "nl:bwbr0002629/art_94/par_1/pnt_g/pnt_ii"
+      "nl:stb.1968.329@orig/art_94/par_1/pnt_g/pnt_ii"
      ]
     }
    ]
   },
   {
    "text": "onderdeel b van het eerste lid van artikel 9",
-   "context_act": "nl:bwbr0002629",
+   "context_act": "nl:stb.1968.329",
    "found": [
     {
      "printed": "onderdeel b van het eerste lid van artikel 9",
      "refs": [
-      "nl:bwbr0002629/art_9/par_1/pnt_b"
+      "nl:stb.1968.329@orig/art_9/par_1/pnt_b"
      ]
     }
    ]
   },
   {
    "text": "artikel 9, tweede lid, van deze wet",
-   "context_act": "nl:bwbr0002629",
+   "context_act": "nl:stb.1968.329",
    "found": [
     {
      "printed": "artikel 9, tweede lid, van deze wet",
      "refs": [
-      "nl:bwbr0002629/art_9/par_2"
+      "nl:stb.1968.329@orig/art_9/par_2"
      ]
     }
    ]
@@ -1565,7 +1602,7 @@
   {
    "text": "artikel 48, tweede lid, van die wet",
    "note": "«that act» names an act cited before, not this one; none is named before it here",
-   "context_act": "nl:bwbr0002629",
+   "context_act": "nl:stb.1968.329",
    "found": [
     {
      "printed": "artikel 48, tweede lid, van die wet",
@@ -1576,7 +1613,7 @@
   {
    "text": "artikel 9, eerste lid, van de richtlijn kapitaalvereisten",
    "note": "another act named by its kind in small letters, never the context act",
-   "context_act": "nl:bwbr0002629",
+   "context_act": "nl:stb.1968.329",
    "found": [
     {
      "printed": "artikel 9, eerste lid",
@@ -1590,7 +1627,9 @@
    "found": [
     {
      "printed": "artikel 6, tweede lid, eerste alinea, van de Wet OB 1968",
-     "reason": "counted_kind_needs_edition"
+     "refs": [
+      "nl:stb.1968.329@orig/art_6/par_2/sub_1"
+     ]
     }
    ]
   },
@@ -1600,7 +1639,56 @@
     {
      "printed": "artikelen 13 tot en met 13g van de Wet OB 1968",
      "refs": [
-      "nl:bwbr0002629/art_13..13g"
+      "nl:stb.1968.329@orig/art_13..13g"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 2:13, eerste lid, van de Algemene wet bestuursrecht",
+   "note": "the Netherlands: the Algemene wet bestuursrecht numbers an article by its chapter, a colon and its number; the label rule writes the colon as a hyphen",
+   "found": [
+    {
+     "printed": "artikel 2:13, eerste lid, van de Algemene wet bestuursrecht",
+     "refs": [
+      "nl:stb.1992.315@orig/art_2-13/par_1"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 2:16, eerste lid, onder a, van de Algemene wet bestuursrecht",
+   "note": "«onder a»: a point under the lid, the same place as «onderdeel a»",
+   "found": [
+    {
+     "printed": "artikel 2:16, eerste lid, onder a, van de Algemene wet bestuursrecht",
+     "refs": [
+      "nl:stb.1992.315@orig/art_2-16/par_1/pnt_a"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 3, eerste lid, onderdeel f, onder 1°",
+   "context_act": "nl:stb.1968.329",
+   "note": "«onder 1°»: a point under the point before it",
+   "found": [
+    {
+     "printed": "artikel 3, eerste lid, onderdeel f, onder 1°",
+     "refs": [
+      "nl:stb.1968.329@orig/art_3/par_1/pnt_f/pnt_1"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "artikel 8:60, vierde lid, eerste volzin, van de Algemene wet bestuursrecht",
+   "note": "«eerste volzin» is a counted sentence: it needs an edition",
+   "found": [
+    {
+     "printed": "artikel 8:60, vierde lid, eerste volzin, van de Algemene wet bestuursrecht",
+     "refs": [
+      "nl:stb.1992.315@orig/art_8-60/par_4/snt_1"
      ]
     }
    ]
@@ -1619,7 +1707,7 @@
     {
      "printed": "Article 3 of Implementing Regulation (EU) No 282/2011",
      "refs": [
-      "eu:reg-impl.2011.282/art_3"
+      "eu:reg-impl.2011.282@2025-04-14/art_3"
      ]
     },
     {
@@ -1638,19 +1726,19 @@
     {
      "printed": "artigo 5.º do RITI",
      "refs": [
-      "pt:riti/art_5"
+      "pt:riti@orig/art_5"
      ]
     },
     {
      "printed": "artigo 2.º",
      "refs": [
-      "pt:riti/art_2"
+      "pt:riti@orig/art_2"
      ]
     },
     {
      "printed": "artigo 3.º do referido diploma",
      "refs": [
-      "pt:riti/art_3"
+      "pt:riti@orig/art_3"
      ]
     }
    ]
@@ -1687,7 +1775,9 @@
    "found": [
     {
      "printed": "articolo 4, quarto comma, del decreto del Presidente della Repubblica 26 ottobre 1972, n. 633",
-     "reason": "counted_kind_needs_edition"
+     "refs": [
+      "it:dpr.1972.633@2026-05-23/art_4/sub_4"
+     ]
     }
    ]
   },
@@ -1698,7 +1788,7 @@
     {
      "printed": "art. 7-ter, comma 1, lettera a), del D.P.R. n. 633 del 1972",
      "refs": [
-      "it:dpr.1972.633/art_7-ter/par_1/pnt_a"
+      "it:dpr.1972.633@2026-05-23/art_7-ter/par_1/pnt_a"
      ]
     }
    ]
@@ -1710,7 +1800,9 @@
    "found": [
     {
      "printed": "articolo 10, primo comma, n. 18)",
-     "reason": "counted_kind_needs_edition"
+     "refs": [
+      "it:dpr.1972.633@2026-05-23/art_10/sub_1/pnt_18"
+     ]
     }
    ]
   },
@@ -1722,7 +1814,7 @@
     {
      "printed": "articolo 10, comma 1, n. 18)",
      "refs": [
-      "it:dpr.1972.633/art_10/par_1/pnt_18"
+      "it:dpr.1972.633@2026-05-23/art_10/par_1/pnt_18"
      ]
     }
    ]
@@ -1734,7 +1826,7 @@
     {
      "printed": "commi da 325 a 334 dell'articolo 1 della legge 27 dicembre 2017, n. 205",
      "refs": [
-      "it:l.2017.205/art_1/par_325..334"
+      "it:l.2017.205@orig/art_1/par_325..334"
      ]
     }
    ]
@@ -1747,13 +1839,13 @@
     {
      "printed": "articolo 17 del decreto legislativo 9 luglio 1997, n. 241",
      "refs": [
-      "it:dlgs.1997.241/art_17"
+      "it:dlgs.1997.241@orig/art_17"
      ]
     },
     {
      "printed": "articolo 5 del medesimo decreto",
      "refs": [
-      "it:dlgs.1997.241/art_5"
+      "it:dlgs.1997.241@orig/art_5"
      ]
     }
    ]
@@ -1765,7 +1857,7 @@
     {
      "printed": "articolo 13 del presente decreto",
      "refs": [
-      "it:dpr.1972.633/art_13"
+      "it:dpr.1972.633@2026-05-23/art_13"
      ]
     }
    ]
@@ -1788,7 +1880,9 @@
    "found": [
     {
      "printed": "art. 17, primo periodo",
-     "reason": "counted_kind_needs_edition"
+     "refs": [
+      "it:dpr.1972.633@2026-05-23/art_17/snt_1"
+     ]
     }
    ]
   },
@@ -1800,7 +1894,7 @@
     {
      "printed": "artigo 53.º",
      "refs": [
-      "pt:civa/art_53"
+      "pt:civa@2026-05-20/art_53"
      ]
     }
    ]
@@ -1812,7 +1906,7 @@
     {
      "printed": "n.º 2 do artigo 53.º deste Código",
      "refs": [
-      "pt:civa/art_53/par_2"
+      "pt:civa@2026-05-20/art_53/par_2"
      ]
     }
    ]
@@ -1825,7 +1919,7 @@
     {
      "printed": "Artigo 53.º",
      "refs": [
-      "pt:civa/art_53"
+      "pt:civa@2026-05-20/art_53"
      ]
     }
    ]
@@ -1879,7 +1973,7 @@
     {
      "printed": "artigo 5.º do CIVA",
      "refs": [
-      "pt:civa/art_5"
+      "pt:civa@2026-05-20/art_5"
      ]
     }
    ]
@@ -1919,7 +2013,9 @@
    "found": [
     {
      "printed": "Article 98(2), first subparagraph, of Regulation (EU) 2018/302",
-     "reason": "counted_kind_needs_edition"
+     "refs": [
+      "eu:reg.2018.302@orig/art_98/par_2/sub_1"
+     ]
     }
    ]
   },
@@ -1975,7 +2071,7 @@
     {
      "printed": "2° du I de l'article 257 du code général des impôts",
      "refs": [
-      "fr:cgi/art_257/par_i/pnt_2"
+      "fr:cgi@2026-07-29/art_257/par_i/pnt_2"
      ]
     }
    ]
@@ -1987,7 +2083,7 @@
     {
      "printed": "a du 1° du II de l'article 1517 du CGI",
      "refs": [
-      "fr:cgi/art_1517/par_ii/pnt_1/pnt_a"
+      "fr:cgi@2026-07-29/art_1517/par_ii/pnt_1/pnt_a"
      ]
     }
    ]
@@ -1999,8 +2095,8 @@
     {
      "printed": "1° et 2° du I de l'article 156 du CGI",
      "refs": [
-      "fr:cgi/art_156/par_i/pnt_1",
-      "fr:cgi/art_156/par_i/pnt_2"
+      "fr:cgi@2026-07-29/art_156/par_i/pnt_1",
+      "fr:cgi@2026-07-29/art_156/par_i/pnt_2"
      ]
     }
    ]
@@ -2012,7 +2108,7 @@
     {
      "printed": "2 de l'article 271 du CGI",
      "refs": [
-      "fr:cgi/art_271/par_2"
+      "fr:cgi@2026-07-29/art_271/par_2"
      ]
     }
    ]
@@ -2024,13 +2120,13 @@
     {
      "printed": "article 199 undecies B du CGI",
      "refs": [
-      "fr:cgi/art_199-undecies-b"
+      "fr:cgi@2026-07-29/art_199-undecies-b"
      ]
     },
     {
      "printed": "article 1594-0 G du CGI",
      "refs": [
-      "fr:cgi/art_1594-0-g"
+      "fr:cgi@2026-07-29/art_1594-0-g"
      ]
     }
    ]
@@ -2042,7 +2138,7 @@
     {
      "printed": "art. 223 WH bis du CGI",
      "refs": [
-      "fr:cgi/art_223-wh-bis"
+      "fr:cgi@2026-07-29/art_223-wh-bis"
      ]
     }
    ]
@@ -2064,14 +2160,14 @@
     {
      "printed": "articles 39 et 39 A du CGI",
      "refs": [
-      "fr:cgi/art_39",
-      "fr:cgi/art_39-a"
+      "fr:cgi@2026-07-29/art_39",
+      "fr:cgi@2026-07-29/art_39-a"
      ]
     },
     {
      "printed": "articles 39 à 41 du CGI",
      "refs": [
-      "fr:cgi/art_39..41"
+      "fr:cgi@2026-07-29/art_39..41"
      ]
     }
    ]
@@ -2083,7 +2179,7 @@
     {
      "printed": "article L. 312-35 du code des impositions sur les biens et services",
      "refs": [
-      "fr:cibs/art_l312-35"
+      "fr:cibs@orig/art_l312-35"
      ]
     }
    ]
@@ -2095,7 +2191,7 @@
     {
      "printed": "articles L.312-35 à L 312-37 du CIBS",
      "refs": [
-      "fr:cibs/art_l312-35..l312-37"
+      "fr:cibs@orig/art_l312-35..l312-37"
      ]
     }
    ]
@@ -2117,7 +2213,7 @@
     {
      "printed": "article 1er de la loi n° 2020-1721 du 29 décembre 2020",
      "refs": [
-      "fr:loi.2020.1721/art_1"
+      "fr:loi.2020.1721@orig/art_1"
      ]
     }
    ]
@@ -2129,7 +2225,7 @@
     {
      "printed": "loi n° 85-695 du 11 juillet 1985",
      "refs": [
-      "fr:loi.1985.695"
+      "fr:loi.1985.695@orig"
      ]
     },
     {
@@ -2144,7 +2240,9 @@
    "found": [
     {
      "printed": "premier alinéa du I de l'article 209 du CGI",
-     "reason": "counted_kind_needs_edition"
+     "refs": [
+      "fr:cgi@2026-07-29/art_209/par_i/sub_1"
+     ]
     }
    ]
   },
@@ -2166,7 +2264,7 @@
     {
      "printed": "I de l'article 13 du présent code",
      "refs": [
-      "fr:cgi/art_13/par_i"
+      "fr:cgi@2026-07-29/art_13/par_i"
      ]
     }
    ]
@@ -2178,13 +2276,13 @@
     {
      "printed": "article 287 du CGI",
      "refs": [
-      "fr:cgi/art_287"
+      "fr:cgi@2026-07-29/art_287"
      ]
     },
     {
      "printed": "1 du même article 287",
      "refs": [
-      "fr:cgi/art_287/par_1"
+      "fr:cgi@2026-07-29/art_287/par_1"
      ]
     },
     {
@@ -2200,13 +2298,13 @@
     {
      "printed": "article L. 312-35 du CIBS",
      "refs": [
-      "fr:cibs/art_l312-35"
+      "fr:cibs@orig/art_l312-35"
      ]
     },
     {
      "printed": "article L. 312-36 du même code",
      "refs": [
-      "fr:cibs/art_l312-36"
+      "fr:cibs@orig/art_l312-36"
      ]
     }
    ]
@@ -2218,7 +2316,7 @@
     {
      "printed": "article 6 du CGI",
      "refs": [
-      "fr:cgi/art_6"
+      "fr:cgi@2026-07-29/art_6"
      ]
     },
     {
@@ -2238,7 +2336,7 @@
     {
      "printed": "loi n° 2020-1721 du 29 décembre 2020",
      "refs": [
-      "fr:loi.2020.1721"
+      "fr:loi.2020.1721@orig"
      ]
     },
     {
@@ -2254,13 +2352,13 @@
     {
      "printed": "anexo I",
      "refs": [
-      "pt:lei.2020.47/anx_i"
+      "pt:lei.2020.47@orig/anx_i"
      ]
     },
     {
      "printed": "Lei n.º 47/2020",
      "refs": [
-      "pt:lei.2020.47"
+      "pt:lei.2020.47@orig"
      ]
     }
    ]

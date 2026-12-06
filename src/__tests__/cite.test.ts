@@ -63,7 +63,34 @@ describe('one place, written in many ways, is one reference', () => {
   it('every vector noted so gives pt:civa/art_53/par_2, and its whole text is the citation', () => {
     const same = vectors.cases.filter((c) => c.note === 'one place, written in many ways');
     expect(same.length).toBeGreaterThan(15);
-    for (const c of same) expect(asFound(c.text, c), c.text).toEqual([{ printed: c.text, refs: ['pt:civa/art_53/par_2'] }]);
+    for (const c of same) expect(asFound(c.text, c), c.text).toEqual([{ printed: c.text, refs: ['pt:civa@2026-05-20/art_53/par_2'] }]);
+  });
+});
+
+describe('with no edition, a citation gives no reference and the places it read', () => {
+  const civa = { acts: [{ work: 'pt:civa', names: ['CIVA'] }] };
+
+  it('one place: its work and its path, never a reference', () => {
+    expect(readCitations('art. 53.º, n.º 2, do CIVA', civa)).toEqual([{
+      start: 0, end: 25, printed: 'art. 53.º, n.º 2, do CIVA', ok: false, reason: 'edition_needed',
+      places: [{ work: 'pt:civa', path: [{ kind: 'art', label: '53' }, { kind: 'par', label: '2' }] }],
+    }]);
+  });
+
+  it('a list: one place for each item, as one reference for each item with an edition', () => {
+    const [c] = readCitations('artigos 53.º e 54.º do CIVA', civa);
+    expect(c?.ok === false && c.reason === 'edition_needed' ? c.places.map((p) => p.path[0]?.label) : null).toEqual(['53', '54']);
+    const [withEdition] = readCitations('artigos 53.º e 54.º do CIVA', { ...civa, editionOf: () => '2026-05-20' });
+    expect(withEdition?.ok ? withEdition.refs : null).toEqual(['pt:civa@2026-05-20/art_53', 'pt:civa@2026-05-20/art_54']);
+  });
+
+  it('the edition changes no other answer: a reason the place gives comes first', () => {
+    for (const text of ['nos termos do n.º 2 do CIVA', 'n.ºs 1 e 2 dos artigos 3.º e 4.º do CIVA']) {
+      const without = readCitations(text, civa).map((c) => (c.ok ? 'ok' : c.reason));
+      const withEdition = readCitations(text, { ...civa, editionOf: () => '2026-05-20' }).map((c) => (c.ok ? 'ok' : c.reason));
+      expect(without, text).toEqual(withEdition);
+      expect(without, text).not.toContain('edition_needed');
+    }
   });
 });
 

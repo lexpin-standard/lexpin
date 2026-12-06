@@ -8,8 +8,15 @@
  * here, once.
  *
  * THE ORDER OF THE REFUSALS: the kind of the act (`act_kind_not_in_register`, LEXPIN-5-06), then the act
- * (`act_not_in_register`), then the edition (`edition_needed`, `edition_not_in_register`), then the place
- * (`place_not_on_disk`, `place_not_in_text`).
+ * (`act_not_in_register`), then the edition (`edition_not_in_register`), then the place (`place_not_on_disk`,
+ * `place_not_in_text`), then, when the check is given a day, the edition's in-force period (`edition_not_in_force`,
+ * `in_force_not_known`; LEXPIN-6-05). A reference always names its edition: `parseLegalRef` refuses one with none.
+ *
+ * A CHECK WITH A DAY (`{ on: 'YYYY-MM-DD' }`) says whether the edition named was the act's text on that day, by the
+ * period the library states for it (LEXPIN-5-03): in force when the period holds the day; not in force before its
+ * first day, after its last day, or when a correction replaced it from its first day (`period: 'none'`); not known
+ * when the library states no period, or when the period is open and the day is after the day its register last
+ * checked it. It checks the edition, never each provision: a part that applies from another day says so in its words.
  *
  * HOW FAR A PLACE IS NARROWED depends on the form of the edition's text, and the answer always says how far it went
  * (`narrowedBy`: the count of leading path segments the text is cut down to):
@@ -34,14 +41,16 @@ export const PLACE_TEXT_ERRORS = Object.freeze([
   'act_kind_not_in_register',
   /** The register has no row for the reference's `jur:act`. */
   'act_not_in_register',
-  /** The act has more than one edition and the reference names none. */
-  'edition_needed',
   /** The reference names an edition the register does not hold. */
   'edition_not_in_register',
   /** The edition holds only one place of the act, and the reference names another. */
   'place_not_on_disk',
   /** The parsed text reaches this depth and has no such place. */
   'place_not_in_text',
+  /** A check with a day: the edition was not the act's text on that day (or a correction replaced it from its first day). */
+  'edition_not_in_force',
+  /** A check with a day: the library states no period for the edition, or its period is open and the day is after its last check. */
+  'in_force_not_known',
 ] as const);
 export type PlaceTextError = (typeof PLACE_TEXT_ERRORS)[number];
 
@@ -49,10 +58,12 @@ export type PlaceText =
   | {
     ok: true;
     text: string;
-    /** The edition the text is of (the one named, or the act's only one). */
+    /** The edition the text is of: the one the reference names. */
     edition: string;
     /** How many leading segments of the path the text is narrowed by. Equal to the path's length: the exact place. */
     narrowedBy: number;
+    /** A check with a day: the day, and the period it used (for an open one, with the day it was last checked). */
+    inForce?: { on: string; period: InForcePeriod };
   }
   | { ok: false; error: PlaceTextError; at: string };
 
@@ -100,14 +111,59 @@ export interface LibraryEdition {
   form: EditionForm;
   /** Set when the edition holds only one place of the act: that place's path (`art_9/par_1`). */
   holdsOnly?: string;
+  /**
+   * The days its words were the act's text in force (LEXPIN-5-03). `none`: a correction replaced it from its own first
+   * day. Not set: the library states no period, so a check with a day answers `in_force_not_known`.
+   */
+  period?: InForcePeriod | 'none';
+}
+
+/** An edition's in-force period, each day `YYYY-MM-DD` (LEXPIN-5-03). */
+export interface InForcePeriod {
+  /** The first day its words were the act's text in force. */
+  from: string;
+  /** The last day, when a later change or the act's end is known. */
+  to?: string;
+  /** For an open period: the day its register last checked that no later change applies (LEXPIN-5-03). */
+  checkedOn?: string;
+}
+
+/** What a check may be given besides the reference (LEXPIN-6-05). */
+export interface PlaceCheckOptions {
+  /** A day, `YYYY-MM-DD`: the check also says whether the edition was the act's text on that day. */
+  on?: string;
+}
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+function isDay(v: string): boolean {
+  if (!DAY.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
+
+/**
+ * Whether an edition with this period was the act's text on a day (LEXPIN-6-05), by its six conditions in their order.
+ * Days are `YYYY-MM-DD`, so they compare as strings. A period read from data may lack its first day: a known last day
+ * still answers a day after it, and any other day is not known.
+ */
+export function inForceOn(period: InForcePeriod | 'none' | undefined, day: string): 'in_force' | 'edition_not_in_force' | 'in_force_not_known' {
+  if (!isDay(day)) throw new TypeError(`not a day: ${day}`);
+  if (period === 'none') return 'edition_not_in_force';
+  if (period === undefined) return 'in_force_not_known';
+  if (period.to !== undefined && day > period.to) return 'edition_not_in_force';
+  const from: string | undefined = period.from;
+  if (from === undefined) return 'in_force_not_known';
+  if (day < from) return 'edition_not_in_force';
+  if (period.to !== undefined) return 'in_force';
+  return period.checkedOn !== undefined && day <= period.checkedOn ? 'in_force' : 'in_force_not_known';
 }
 
 /** What a resolver knows: the registers and the texts. */
 export interface PlaceLibrary {
   /** The closed list of the kinds of act of a jurisdiction, or undefined when it has none yet. */
   kindsOf(jur: string): ReadonlySet<string> | undefined;
-  /** An edition of an act (`work` is `jur:act`); with no edition named, the act's only one. */
-  editionOf(work: string, edition: string | undefined): LibraryEdition | 'act_not_in_register' | 'edition_needed' | 'edition_not_in_register';
+  /** The edition of an act that a reference names (`work` is `jur:act`). */
+  editionOf(work: string, edition: string): LibraryEdition | 'act_not_in_register' | 'edition_not_in_register';
 }
 
 const segmentText = (s: LegalRefSegment): string => `${s.kind}_${s.label}${s.to !== undefined ? `..${s.to}` : ''}`;
@@ -218,15 +274,15 @@ export function actKindNotInRegister(ref: Pick<LegalRef, 'jur' | 'act'>, library
   return kinds.has(key.kind) ? null : key.kind;
 }
 
-/** The text of the place a reference names. See the header for how far a place is narrowed. */
-export function placeTextOf(ref: LegalRef, library: PlaceLibrary): PlaceText {
+/** The text of the place a reference names. See the header for how far a place is narrowed, and for a check with a day. */
+export function placeTextOf(ref: LegalRef, library: PlaceLibrary, options: PlaceCheckOptions = {}): PlaceText {
+  if (options.on !== undefined && !isDay(options.on)) throw new TypeError(`not a day: ${options.on}`);
   const work = legalRefWork(ref);
   const unknownKind = actKindNotInRegister(ref, library);
   if (unknownKind !== null) return { ok: false, error: 'act_kind_not_in_register', at: unknownKind };
   const edition = library.editionOf(work, ref.edition);
   if (edition === 'act_not_in_register') return { ok: false, error: 'act_not_in_register', at: work };
-  if (edition === 'edition_needed') return { ok: false, error: 'edition_needed', at: work };
-  if (edition === 'edition_not_in_register') return { ok: false, error: 'edition_not_in_register', at: ref.edition ?? work };
+  if (edition === 'edition_not_in_register') return { ok: false, error: 'edition_not_in_register', at: ref.edition };
 
   let narrowed: Narrowed;
   if (edition.holdsOnly !== undefined) {
@@ -244,6 +300,12 @@ export function placeTextOf(ref: LegalRef, library: PlaceLibrary): PlaceText {
     narrowed = { text: edition.whole(), narrowedBy: 0 };
   }
   if ('error' in narrowed) return { ok: false, error: narrowed.error, at: narrowed.at };
+  if (options.on !== undefined) {
+    const inForce = inForceOn(edition.period, options.on);
+    if (inForce !== 'in_force') return { ok: false, error: inForce, at: `${work}@${edition.id} on ${options.on}` };
+    // In force: the period is a stated one (`inForceOn` answers `in_force` for no other).
+    return { ok: true, text: narrowed.text, edition: edition.id, narrowedBy: narrowed.narrowedBy, inForce: { on: options.on, period: edition.period as InForcePeriod } };
+  }
   return { ok: true, text: narrowed.text, edition: edition.id, narrowedBy: narrowed.narrowedBy };
 }
 
@@ -256,8 +318,8 @@ export type QuoteAtPlace =
  * the only good answer for a pinned quote; 0 says the words are not there, 2 or more that the quote needs a `prefix`
  * or a `suffix`, or a narrower place.
  */
-export function quoteAtPlace(ref: LegalRef, quote: LegalQuote, library: PlaceLibrary): QuoteAtPlace {
-  const place = placeTextOf(ref, library);
+export function quoteAtPlace(ref: LegalRef, quote: LegalQuote, library: PlaceLibrary, options: PlaceCheckOptions = {}): QuoteAtPlace {
+  const place = placeTextOf(ref, library, options);
   if (!place.ok) return place;
   return { ok: true, count: countQuote(place.text, quote), edition: place.edition, narrowedBy: place.narrowedBy };
 }

@@ -1,8 +1,16 @@
 /**
  * THE READER OF PRINTED CITATIONS: a text in, the place each citation in it names, as a LexPin, out.
  *
- *   readCitations('isento ao abrigo do art. 53.º, n.º 2, do CIVA', { acts: [{ work: 'pt:civa', names: ['CIVA'] }] })
- *   → [{ printed: 'art. 53.º, n.º 2, do CIVA', ok: true, refs: ['pt:civa/art_53/par_2'] }]
+ *   readCitations('isento ao abrigo do art. 53.º, n.º 2, do CIVA',
+ *     { acts: [{ work: 'pt:civa', names: ['CIVA'] }], editionOf: () => '2026-05-20' })
+ *   → [{ printed: 'art. 53.º, n.º 2, do CIVA', ok: true, refs: ['pt:civa@2026-05-20/art_53/par_2'] }]
+ *
+ * THE EDITION COMES FROM THE CALLER. A LexPin always names its edition (LexPin v0, LEXPIN-4-01), and the words of a
+ * citation never say which text they mean: the caller knows the day of the text that cites (a ruling's day, the day an
+ * answer was given) and so the edition in force on it (a resolver's register, LEXPIN-5-03). It passes it as
+ * `editionOf`. With no edition for the act, the citation gives no reference (`edition_needed`): never a guess. It
+gives the places it read instead (`places`: the work and the path, which are not a reference), for a check that asks
+only which place a text cites and not which text (a citation check against the places a writer read).
  *
  * Who needs it: anyone who must check a citation that a person or a program wrote as text (an answer of a language
  * model, a ruling, a letter). The reader gives the reference; the check (step 2) then looks at the law.
@@ -40,7 +48,7 @@
  *
  * Its conformance vectors: `vectors/citation-vectors.json` (`@lexpin-standard/lexpin/citation-vectors`).
  */
-import { COUNTED_LEGAL_REF_KINDS, formatLegalActKey, formatLegalRef, legalRefLabel, type LegalRef, type LegalRefKind, type LegalRefSegment } from './legalRef.js';
+import { formatLegalActKey, formatLegalRef, legalRefLabel, type LegalRef, type LegalRefKind, type LegalRefSegment } from './legalRef.js';
 
 /** An act that texts cite by a name: a code (`pt:civa`), or a numbered act with a short name (`eu:dir.2006.112`). */
 export interface CitedAct {
@@ -126,7 +134,10 @@ export interface CiteOptions {
   kinds?: readonly CitedKind[];
   /** The act a citation means when it names none, or says «deste Código», «of this Directive»: a work, `pt:civa`. */
   contextAct?: string;
-  /** The edition to write for a work, where the caller knows it. A counted part (`sub`, `ind`) needs one. */
+  /**
+   * The edition a citation means for a work: the text that the caller's document cites, as a resolver's register gives
+   * it (the edition in force on the document's day, LEXPIN-5-03). With none, the citation gives no reference.
+   */
   editionOf?: (work: string) => string | undefined;
 }
 
@@ -142,8 +153,11 @@ export const CITATION_REASONS = Object.freeze([
   'place_order',
   /** A list at more than one level: «n.ºs 1 e 2 dos artigos 3.º e 4.º». */
   'several_lists',
-  /** A counted part (a subparagraph, an indent), and no edition for the act. */
-  'counted_kind_needs_edition',
+  /**
+   * The caller names no edition for the act (`editionOf`): a citation's words do not say which text, and a LexPin names
+   * one. The citation gives its `places` instead.
+   */
+  'edition_needed',
   /** An act's number with a year of two digits, which the kind's data does not say how to read. */
   'year_two_digits',
   /** A gazette cited by its page: the page may be inside an act, so only the State's record gives the act. */
@@ -155,10 +169,20 @@ export const CITATION_REASONS = Object.freeze([
 ] as const);
 export type CitationReason = (typeof CITATION_REASONS)[number];
 
-/** One citation found in a text: where it is, what it prints, and its references or why there is none. */
+/** A place a citation names, read with no edition: its work (`pt:civa`) and its path. Not a reference: a reference names its edition. */
+export interface CitedPlace {
+  work: string;
+  path: readonly LegalRefSegment[];
+}
+
+/**
+ * One citation found in a text: where it is, what it prints, and its references or why there is none. With no edition
+ * (`edition_needed`), the places it read (one for each item of its list), each checked as a reference's path is.
+ */
 export type Citation =
   | { start: number; end: number; printed: string; ok: true; refs: readonly string[] }
-  | { start: number; end: number; printed: string; ok: false; reason: CitationReason };
+  | { start: number; end: number; printed: string; ok: false; reason: 'edition_needed'; places: readonly CitedPlace[] }
+  | { start: number; end: number; printed: string; ok: false; reason: Exclude<CitationReason, 'edition_needed'> };
 
 // ---------------------------------------------------------------------------------------------------------------
 // The text is read in a folded copy of the same length: lower case, no accents. Every label is taken from the
@@ -227,6 +251,8 @@ const PNT_WORD = at(`(?:alineas?|als?${_}\\.|points?|letras?|letter[ae]|pkt|punk
 const DOUBLE_LETTER_WORD = at(`doppelbuchstaben?${NOT_LETTER}`);
 const SNT_WORD = at(`(?:satz|satze)${NOT_LETTER}`);
 const SUBPNT_WORD = at(`(?:subalineas?|subal${_}\\.|sub-?paragraphs?|subparagrafu|subparagrafi|onder(?=${__}[ivx]{1,5}${NOT_WORD}))${NOT_LETTER}`);
+/** The Netherlands' «onder a» and «onder 1°»: a point under the part before it («eerste lid, onder a», «onderdeel b, onder 1°»). */
+const ONDER_WORD = at(`onder(?=${__}(?:[a-z]|\\d+${_}°)${NOT_WORD})${NOT_LETTER}`);
 const VERBA_WORD = at(`verbas?${NOT_LETTER}`);
 const ANNEX = at(`(lista|anexo|annex|schedule|bijlage)${NOT_LETTER}${_}([ivxlc]+|\\d+|[a-z])${NOT_WORD}`);
 const RECITAL_WORD = at(`(?:recitals?|considerandos?)${NOT_LETTER}`);
@@ -264,7 +290,7 @@ const ORDINALS_FR: Readonly<Record<string, number>> = Object.freeze({
   premier: 1, premiere: 1, deuxieme: 2, second: 2, seconde: 2, troisieme: 3, quatrieme: 4, cinquieme: 5, sixieme: 6,
   septieme: 7, huitieme: 8, neuvieme: 9, dixieme: 10, onzieme: 11, douzieme: 12,
 });
-const COUNTED = at(`(${[...ORDINALS, ...ORDINALS_PT, ...ORDINALS_NL, ...ORDINALS_IT, ...Object.keys(ORDINALS_FR)].sort((a, b) => b.length - a.length).join('|')})${__}(subparagraph|paragrafo|alinea|indent|travessao|gedachtestreepje|periodo|phrase)${NOT_LETTER}`);
+const COUNTED = at(`(${[...ORDINALS, ...ORDINALS_PT, ...ORDINALS_NL, ...ORDINALS_IT, ...Object.keys(ORDINALS_FR)].sort((a, b) => b.length - a.length).join('|')})${__}(subparagraph|paragrafo|alinea|indent|travessao|gedachtestreepje|periodo|phrase|volzin)${NOT_LETTER}`);
 const COMPACT = at(`${_}\\(${_}([0-9]+[a-z]?|[a-z]{1,4})${_}\\)`);
 const SLASHED = at(`${_}/${_}(?:([0-9]{1,3})(?![\\p{N}])|([a-z])${_}\\))`);
 /** What stands between two parts of one citation. */
@@ -580,7 +606,19 @@ function frenchNumberAt(f: string, t: string, pos: number, capitalsOk: boolean):
 }
 
 /** An article's number: France's forms, or any other. */
-const articleNumberAt = (capitalsOk: boolean): LabelReader => (f, t, pos) => frenchNumberAt(f, t, pos, capitalsOk) ?? numAt(f, t, pos);
+/**
+ * The Netherlands' article numbers by chapter: the Algemene wet bestuursrecht numbers each article as its chapter, a
+ * colon and its number («artikel 2:6», «artikel 7:1a», «4:18 tot en met 4:20»). The colon stands with no space between
+ * two numbers, so it is read only there, and only where an article number stands. The label rule writes the colon as
+ * a hyphen (`2-6`).
+ */
+const CHAPTER_NUMBER = at(`(\\d+:\\d+)([a-z]{1,2})?${NOT_WORD}(?!:)`);
+function chapterNumberAt(f: string, t: string, pos: number): { raw: Raw; end: number } | null {
+  const m = exec(CHAPTER_NUMBER, f, pos);
+  return m ? { raw: { num: m[1]!, ...(m[2] !== undefined ? { letter: m[2] } : {}) }, end: pos + m[0].length } : null;
+}
+
+const articleNumberAt = (capitalsOk: boolean): LabelReader => (f, t, pos) => frenchNumberAt(f, t, pos, capitalsOk) ?? chapterNumberAt(f, t, pos) ?? numAt(f, t, pos);
 /** «l'article», «des articles», «aux articles», «du même article»: the French words before an article. */
 const FRENCH_ARTICLE_BEFORE = /(?:^|[^\p{L}])(?:l['’]|(?:des|aux|les|au|du|meme)\s{1,3})$/u;
 
@@ -611,6 +649,8 @@ const letterAt = lettersBy(LETTER);
 const closedLetterAt = lettersBy(LETTER_CLOSED);
 const romanAt = lettersBy(ROMAN);
 const subLetterAt: LabelReader = (f, t, pos) => letterAt(f, t, pos) ?? romanAt(f, t, pos);
+/** After «onder»: a letter («onder a») or a number with «°» («onder 1°»). */
+const onderAt: LabelReader = (f, t, pos) => letterAt(f, t, pos) ?? numAt(f, t, pos);
 
 function dottedAt(f: string, t: string, pos: number): { raw: Raw; end: number } | null {
   const m = exec(DOTTED, f, pos);
@@ -744,6 +784,10 @@ function phraseAt(f: string, t: string, pos: number, frenchCapitals = false): { 
     const list = itemsAt(subLetterAt, f, t, skipSpace(f, pos + m[0].length), closedLetterAt);
     return list ? { phrase: [{ kind: 'pnt', level: SUBPNT, items: list.items }], end: list.end } : null;
   }
+  if ((m = exec(ONDER_WORD, f, pos))) {
+    const list = itemsAt(onderAt, f, t, skipSpace(f, pos + m[0].length));
+    return list ? { phrase: [{ kind: 'pnt', level: SUBPNT, items: list.items }], end: list.end } : null;
+  }
   if ((m = exec(PNT_WORD, f, pos))) {
     const from = skipSpace(f, pos + m[0].length);
     const list = itemsAt(letterAt, f, t, from, closedLetterAt) ?? itemsAt(dottedAt, f, t, from) ?? itemsAt(bracketedNumberAt, f, t, from);
@@ -771,8 +815,8 @@ function phraseAt(f: string, t: string, pos: number, frenchCapitals = false): { 
   if ((m = exec(COUNTED, f, pos))) {
     const ordinal = m[1]!;
     const count = String((ORDINALS.indexOf(ordinal) + 1) || (ORDINALS_PT.indexOf(ordinal) + 1) || (ORDINALS_NL.indexOf(ordinal) + 1) || (ORDINALS_IT.indexOf(ordinal) + 1) || ORDINALS_FR[ordinal]!);
-    // «primo periodo», «première phrase»: Italy's and France's sentence, counted.
-    if (m[2] === 'periodo' || m[2] === 'phrase') return { phrase: [{ kind: 'snt', level: SNT, items: [{ from: { num: count } }] }], end: pos + m[0].length };
+    // «primo periodo», «première phrase», «eerste volzin»: Italy's, France's and the Netherlands' sentence, counted.
+    if (m[2] === 'periodo' || m[2] === 'phrase' || m[2] === 'volzin') return { phrase: [{ kind: 'snt', level: SNT, items: [{ from: { num: count } }] }], end: pos + m[0].length };
     const indent = m[2] === 'indent' || m[2] === 'travessao' || m[2] === 'gedachtestreepje';
     return { phrase: [{ kind: indent ? 'ind' : 'sub', level: indent ? IND : SUB, items: [{ from: { text: count } }] }], end: pos + m[0].length };
   }
@@ -922,7 +966,7 @@ function labelOf(raw: Raw, seg: Seg, act: Act): string | null {
 
 function resolve(d: Draft, act: Act | undefined, options: CiteOptions, t: string): Citation {
   const base = { start: d.start, end: d.end, printed: t.slice(d.start, d.end) };
-  const fail = (reason: CitationReason): Citation => ({ ...base, ok: false, reason });
+  const fail = (reason: Exclude<CitationReason, 'edition_needed'>): Citation => ({ ...base, ok: false, reason });
   const jur = act?.work.slice(0, act.work.indexOf(':')) ?? '';
   const phrases = (jur === 'es' || jur.startsWith('es-'))
     ? d.phrases.map((p) => p.map((s) => (s.word === 'numero' ? { ...s, kind: 'pnt' as const, level: PNT } : s)))
@@ -945,12 +989,10 @@ function resolve(d: Draft, act: Act | undefined, options: CiteOptions, t: string
   if (act === undefined) return fail(d.missing ?? 'act_not_named');
   if (path.filter((s) => s.items.length > 1).length > 1) return fail('several_lists');
   const actKey = act.work.slice(act.work.indexOf(':') + 1);
-  const edition = options.editionOf?.(act.work);
-  if (path.some((s) => COUNTED_LEGAL_REF_KINDS.has(s.kind)) && edition === undefined) return fail('counted_kind_needs_edition');
   // One reference for each item of the one list.
   const listAt = path.findIndex((s) => s.items.length > 1);
   const choices = listAt < 0 ? [0] : path[listAt]!.items.map((_, i) => i);
-  const refs: string[] = [];
+  const places: LegalRefSegment[][] = [];
   for (const choice of choices) {
     const segments: LegalRefSegment[] = [];
     for (const [i, s] of path.entries()) {
@@ -960,13 +1002,21 @@ function resolve(d: Draft, act: Act | undefined, options: CiteOptions, t: string
       if (label === null || to === null) return fail('label');
       segments.push({ kind: s.kind, label, ...(to !== undefined ? { to } : {}) });
     }
-    const ref: LegalRef = { jur, act: actKey, ...(edition !== undefined ? { edition } : {}), path: segments };
+    places.push(segments);
+  }
+  // The place is read; the text it is in is the caller's to name (see the header). Each path is checked as a
+  // reference's path, with or without an edition: the edition never changes which paths are well formed.
+  const edition = options.editionOf?.(act.work);
+  const refs: string[] = [];
+  for (const segments of places) {
+    const ref: LegalRef = { jur, act: actKey, edition: edition ?? 'orig', path: segments };
     try {
       refs.push(formatLegalRef(ref));
     } catch {
       return fail('label');
     }
   }
+  if (edition === undefined) return { ...base, ok: false, reason: 'edition_needed', places: places.map((path) => ({ work: act.work, path })) };
   return { ...base, ok: true, refs };
 }
 

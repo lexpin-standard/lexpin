@@ -12,7 +12,7 @@
  *
  * THE STRING
  *
- *   ref      = jur ":" act [ "@" [edition] [ ":" lang ] ] [ "/" path ] [ "!" reading ] [ "#q=" digest ]
+ *   ref      = jur ":" act "@" edition [ ":" lang ] [ "/" path ] [ "!" reading ] [ "#q=" digest ]
  *   jur      = an ISO 3166-1 code in lower case ("pt"), a region of one ("pt-20"), "eu", or "int"
  *              (an agreement between States)
  *   act      = name | kind "." year "." id [ "." extra ]        (see THE ACT PART below)
@@ -23,9 +23,9 @@
  *   digest   = the first 16 hex characters of the SHA-256 of the quote, normalised
  *
  *   pt:civa@2026-05-20/anx_lista-i/pnt_2.27          CIVA Lista I verba 2.27, the edition of 20-05-2026
- *   pt:civa/art_6/par_6/pnt_a!a-contrario            CIVA Art. 6.º n.º 6 a), a contrario
+ *   pt:civa@2026-05-20/art_6/par_6/pnt_a!a-contrario CIVA Art. 6.º n.º 6 a), a contrario
  *   eu:dir.2006.112@2025-04-14/art_54/par_1/sub_2    Directive 2006/112/EC Art. 54(1), second subparagraph
- *   pt:portaria.2023.87.s2                           Portaria n.º 87/2023 (2.ª Série)
+ *   pt:portaria.2023.87.s2@orig                      Portaria n.º 87/2023 (2.ª Série), as first published
  *
  * THE ACT PART HAS FIXED POSITIONS, so that a reference parses by fixed rules for every Member
  * State of the European Union and for the Union's own bodies. Two forms, told apart by the dots:
@@ -47,7 +47,11 @@
  *   The day of an act ("de 10 de outubro") is not in the string: kind, year and id name the act;
  *   the day is a column of the register.
  *
- * Only `jur:act` is required. Each optional part has its own separator, so a part that is left out
+ * EVERY REFERENCE NAMES ITS EDITION (LexPin v0, LEXPIN-4-01, 4 December 2026): `jur:act` and the
+ * edition are required. A law's text changes over time (a place gets new words, moves, is repealed),
+ * so a string with no edition names no one text, and it is refused (`edition_needed`). The act key
+ * alone (`pt:civa`) names an act, as a register row does: it is no reference, and
+ * `parseLegalWork` reads it. Each optional part has its own separator, so a part that is left out
  * cannot be read as another. ONE SPELLING PER REFERENCE: every part is lower case and in one
  * order, so two strings name the same place only when they are equal. `formatLegalRef(parse(s))`
  * gives `s` back, and that is tested.
@@ -105,8 +109,8 @@ export function isLegalRefKind(v: string): v is LegalRefKind {
 
 /**
  * THE COUNTED KINDS: the law does not print a number for these, a reader counts them. The count
- * moves when a block is put in before it, so a path that uses one is only safe with an edition:
- * `parseLegalRef` refuses it without. And the label of a counted kind is the count: a whole number
+ * moves when a block is put in before it, so a count holds only in the edition the reference names
+ * (every reference names one). And the label of a counted kind is the count: a whole number
  * from 1 (`sub_2`, `int_1`), so any other label is refused (`sub_a`).
  *
  * `int`, `wrp` and `cit` are counted since 2026-11-30: the law prints no label for the words before or
@@ -132,8 +136,8 @@ export interface LegalRef {
   jur: string;
   /** The act part, without the jurisdiction: `civa`, or `dl.2023.87`. `parseLegalActKey` reads its positions. */
   act: string;
-  /** The day the text states for itself, or `orig`. */
-  edition?: string;
+  /** The day the text states for itself, or `orig`. Every reference names one (LEXPIN-4-01). */
+  edition: string;
   /** Only when it is not the act's default language. */
   lang?: string;
   /** From the widest part to the smallest. Empty: the whole act. */
@@ -146,7 +150,7 @@ export interface LegalRef {
 /** Why a string is not a reference. A closed list, so a caller can say which part is wrong. */
 export const LEGAL_REF_ERRORS = Object.freeze([
   'empty', 'work', 'jurisdiction', 'act', 'edition', 'language', 'path', 'kind', 'label', 'range', 'reading', 'digest',
-  'counted_kind_needs_edition',
+  'edition_needed',
 ] as const);
 export type LegalRefError = (typeof LEGAL_REF_ERRORS)[number];
 
@@ -237,22 +241,19 @@ export function parseLegalRef(input: string): LegalRefParse {
   if (!JUR.test(jur)) return bad('jurisdiction', jur);
   if (parseLegalActKey(act) === null) return bad('act', act);
 
-  let edition: string | undefined;
+  // Every reference names its edition: with none, or with `@` and a language only, it names no one text.
+  if (at < 0) return bad('edition_needed', work);
+  const version = head.slice(at + 1);
+  const sep = version.indexOf(':');
+  const editionText = sep >= 0 ? version.slice(0, sep) : version;
+  const langText = sep >= 0 ? version.slice(sep + 1) : null;
+  if (editionText === '') return bad('edition_needed', version);
+  if (editionText !== 'orig' && !isRealDay(editionText)) return bad('edition', editionText);
+  const edition = editionText;
   let lang: string | undefined;
-  if (at >= 0) {
-    const version = head.slice(at + 1);
-    const sep = version.indexOf(':');
-    const editionText = sep >= 0 ? version.slice(0, sep) : version;
-    const langText = sep >= 0 ? version.slice(sep + 1) : null;
-    if (editionText === '' && langText === null) return bad('edition', version);
-    if (editionText !== '') {
-      if (editionText !== 'orig' && !isRealDay(editionText)) return bad('edition', editionText);
-      edition = editionText;
-    }
-    if (langText !== null) {
-      if (!LANG.test(langText)) return bad('language', langText);
-      lang = langText;
-    }
+  if (langText !== null) {
+    if (!LANG.test(langText)) return bad('language', langText);
+    lang = langText;
   }
 
   const path: LegalRefSegment[] = [];
@@ -271,15 +272,10 @@ export function parseLegalRef(input: string): LegalRefParse {
       path.push({ kind, label: labels[0]!, ...(labels.length === 2 ? { to: labels[1]! } : {}) });
     }
   }
-  if (edition === undefined && path.some((s) => COUNTED_LEGAL_REF_KINDS.has(s.kind))) {
-    return bad('counted_kind_needs_edition', pathText ?? '');
-  }
-
   return {
     ok: true,
     ref: {
-      jur, act,
-      ...(edition !== undefined ? { edition } : {}),
+      jur, act, edition,
       ...(lang !== undefined ? { lang } : {}),
       path,
       ...(reading !== undefined ? { reading } : {}),
@@ -292,7 +288,7 @@ export function parseLegalRef(input: string): LegalRefParse {
 export function formatLegalRef(ref: LegalRef): string {
   const text =
     `${ref.jur}:${ref.act}` +
-    (ref.edition !== undefined || ref.lang !== undefined ? `@${ref.edition ?? ''}${ref.lang !== undefined ? `:${ref.lang}` : ''}` : '') +
+    `@${ref.edition}${ref.lang !== undefined ? `:${ref.lang}` : ''}` +
     (ref.path.length > 0 ? `/${ref.path.map((s) => `${s.kind}_${s.label}${s.to !== undefined ? `..${s.to}` : ''}`).join('/')}` : '') +
     (ref.reading !== undefined ? `!${ref.reading}` : '') +
     (ref.quoteDigest !== undefined ? `#q=${ref.quoteDigest}` : '');
@@ -304,6 +300,29 @@ export function formatLegalRef(ref: LegalRef): string {
 /** `pt:civa`: the act a reference is in, the key of the register of acts. */
 export function legalRefWork(ref: Pick<LegalRef, 'jur' | 'act'>): string {
   return `${ref.jur}:${ref.act}`;
+}
+
+/** Why a string is not an act key: the errors of its two parts. */
+export type LegalWorkError = Extract<LegalRefError, 'empty' | 'work' | 'jurisdiction' | 'act'>;
+export type LegalWorkParse =
+  | { ok: true; work: Pick<LegalRef, 'jur' | 'act'> }
+  | { ok: false; error: LegalWorkError; at: string };
+
+/**
+ * Read an ACT KEY: `jur:act` and nothing more (`pt:civa`, `pt:dl.2023.87`), as a register row and the census name an
+ * act. An act key names an act through all its editions, so it is no reference (LEXPIN-4-01): a string with an edition,
+ * a place, a reading or a digest is refused (`work`), as is one the grammar's two parts do not take.
+ */
+export function parseLegalWork(input: string): LegalWorkParse {
+  if (typeof input !== 'string' || input.length === 0) return { ok: false, error: 'empty', at: '' };
+  if (/[@/!#]/.test(input)) return { ok: false, error: 'work', at: input };
+  const colon = input.indexOf(':');
+  if (colon < 0) return { ok: false, error: 'work', at: input };
+  const jur = input.slice(0, colon);
+  const act = input.slice(colon + 1);
+  if (!JUR.test(jur)) return { ok: false, error: 'jurisdiction', at: jur };
+  if (parseLegalActKey(act) === null) return { ok: false, error: 'act', at: act };
+  return { ok: true, work: { jur, act } };
 }
 
 /** A Greek letter by its name. `ς` is the end form of `σ`; `ϛ ϟ ϡ` are the old numeral letters. */

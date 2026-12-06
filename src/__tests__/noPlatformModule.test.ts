@@ -39,8 +39,12 @@ describe('what each source file loads', () => {
     expect(importsOf('quoteDigest.ts')).toEqual(['node:crypto', './legalRef.js']);
   });
 
-  it('the package has these six source files and no other', () => {
-    expect(fs.readdirSync(SRC).filter((name) => name.endsWith('.ts')).sort()).toEqual(['check.ts', 'cite.ts', 'euOfficialIds.ts', 'index.ts', 'legalRef.ts', 'quoteDigest.ts']);
+  it('the address of a check loads nothing: an entry of its own', () => {
+    expect(importsOf('link.ts')).toEqual([]);
+  });
+
+  it('the package has these seven source files and no other', () => {
+    expect(fs.readdirSync(SRC).filter((name) => name.endsWith('.ts')).sort()).toEqual(['check.ts', 'cite.ts', 'euOfficialIds.ts', 'index.ts', 'legalRef.ts', 'link.ts', 'quoteDigest.ts']);
   });
 
   it('the package states no runtime dependency', () => {
