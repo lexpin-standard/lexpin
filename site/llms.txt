@@ -1,0 +1,44 @@
+# LexPin
+
+> One string pins one place in the law: any act of the EU or of a State, in one dated text, checkable by a machine. `jur:act@edition/path`, for example `eu:dir.2006.112@2025-04-14/art_44`.
+
+The edition is always named: an act's text changes over time, so a string with no edition names no one text.
+
+The page reads a LexPin or a printed citation and looks the place up: whether the register holds the act and its edition, the days that edition was the text in force, and the words of the place where this site may publish the text. Given a day, it also says whether that edition was the text in force then. The text in the official journal always prevails.
+
+## The page
+
+- [LexPin, as Markdown](https://lexpin.org/index.md): what the page says, without its script.
+- [LexPin](https://lexpin.org/): the page itself.
+- The check of one string: `https://lexpin.org/?ref=` and the string, with only `%`, `&`, `#`, `+` and spaces escaped (`https://lexpin.org/?ref=eu:dir.2006.112@2025-04-14/art_2`).
+
+## The fingerprint of a quote
+
+A LexPin can end in `#q=` and 16 characters: the fingerprint of the exact words it means, made by algorithm `lexpin-q1` (Unicode NFC; each run of white space (U+0009 to U+000D, U+0020, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF) to one space U+0020; no space at the start or the end; SHA-256 of the UTF-8 bytes (a lone surrogate, which has no UTF-8 form, as U+FFFD); the first 16 lower-case hexadecimal characters). `#q=` always means `lexpin-q1`: a later algorithm would be `lexpin-q2`, written `#q2=`, so a LexPin written today keeps its meaning. The page makes one, and compares it with a fingerprint or a LexPin that ends in one, in its box «Make the fingerprint of a quote». In code: `quoteFingerprint` and `compareQuote` of `@lexpin-standard/lexpin/fingerprint`, in a browser or in Node.
+
+## The texts this site holds
+
+Each file holds one edition: `parsed.articles`, `parsed.annexes`, `parsed.recitals`, each part with its `content`. The package `@lexpin-standard/lexpin/check` cuts a place from it (`placeTextOf`).
+
+- [Council Directive 2006/112/EC of 28 November 2006 on the common system of value added tax, the text dated 14 April 2025](https://lexpin.org/acts/eu/dir.2006.112@2025-04-14.json): `eu:dir.2006.112@2025-04-14`, its parts and their words (JSON). © European Union, https://eur-lex.europa.eu, CC BY 4.0.
+- [Council Implementing Regulation (EU) No 282/2011 of 15 March 2011 laying down implementing measures for Directive 2006/112/EC on the common system of value added tax (recast), the text dated 14 April 2025](https://lexpin.org/acts/eu/reg-impl.2011.282@2025-04-14.json): `eu:reg-impl.2011.282@2025-04-14`, its parts and their words (JSON). © European Union, https://eur-lex.europa.eu, CC BY 4.0.
+
+## The spec and the registers, as Markdown
+
+- [LexPin v0: the standard for pinning a place in the law](https://lexpin.org/spec/lexpin-v0.md)
+- [LexPin: the evidence the registers cite](https://lexpin.org/spec/evidence.md)
+- [LexPin: the census of the bodies that give out law](https://lexpin.org/spec/lexpin-bodies.md)
+- [LexPin: the state of the register, per jurisdiction](https://lexpin.org/spec/lexpin-register-state.md)
+- [LexPin register: Germany (`de`)](https://lexpin.org/spec/registers/lexpin-register-de.md)
+- [LexPin register: Spain's Autonomous Communities](https://lexpin.org/spec/registers/lexpin-register-es-regions.md)
+- [LexPin register: Spain (`es`)](https://lexpin.org/spec/registers/lexpin-register-es.md)
+- [LexPin register: the European Union (`eu`)](https://lexpin.org/spec/registers/lexpin-register-eu.md)
+- [LexPin register: France (`fr`)](https://lexpin.org/spec/registers/lexpin-register-fr.md)
+- [LexPin register: Ireland (`ie`)](https://lexpin.org/spec/registers/lexpin-register-ie.md)
+- [LexPin register: agreements (`int`)](https://lexpin.org/spec/registers/lexpin-register-int.md)
+- [LexPin register: Malta (`mt`)](https://lexpin.org/spec/registers/lexpin-register-mt.md)
+- [LexPin register: the provinces of the Netherlands](https://lexpin.org/spec/registers/lexpin-register-nl-regions.md)
+- [LexPin register: the Netherlands (`nl`)](https://lexpin.org/spec/registers/lexpin-register-nl.md)
+- [LexPin register: the voivodeships of Poland](https://lexpin.org/spec/registers/lexpin-register-pl-regions.md)
+- [LexPin register: Poland (`pl`)](https://lexpin.org/spec/registers/lexpin-register-pl.md)
+- [LexPin register: Portugal (`pt`, `pt-20`, `pt-30`)](https://lexpin.org/spec/registers/lexpin-register-pt.md)

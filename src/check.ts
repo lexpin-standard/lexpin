@@ -124,8 +124,14 @@ export interface InForcePeriod {
   from: string;
   /** The last day, when a later change or the act's end is known. */
   to?: string;
-  /** For an open period: the day its register last checked that no later change applies (LEXPIN-5-03). */
+  /**
+   * Its check day (LEXPIN-5-03): the day up to which its register's last check of the act's changes reaches, for a
+   * period with a last day or without one. The period is certain up to this day and no further: a last day not after it
+   * is final; a last day after it, or none, can still move. Not set: no check gives one.
+   */
   checkedOn?: string;
+  /** A period that needs no check: a judgment's, whose words no later act changes (LEXPIN-5-03). Certain wholly. */
+  needsNoCheck?: true;
 }
 
 /** What a check may be given besides the reference (LEXPIN-6-05). */
@@ -142,20 +148,31 @@ function isDay(v: string): boolean {
 }
 
 /**
- * Whether an edition with this period was the act's text on a day (LEXPIN-6-05), by its six conditions in their order.
- * Days are `YYYY-MM-DD`, so they compare as strings. A period read from data may lack its first day: a known last day
- * still answers a day after it, and any other day is not known.
+ * Whether an edition with this period was the act's text on a day (LEXPIN-6-05), by its conditions in their order; the
+ * first that holds is the answer:
+ *   1. the edition has no period (`none`: a correction replaced it from its own first day; or its first day comes after
+ *      a last day not after its check day): `edition_not_in_force`;
+ *   2. a last day not after its check day, and the day is after that last day: `edition_not_in_force`;
+ *   3. no period stated, or no first day: `in_force_not_known`;
+ *   4. the day is before the first day: `edition_not_in_force`;
+ *   5. the day is not after its check day, or the period needs no check (a judgment): `in_force`;
+ *   6. else (after the check day, or no check day): `in_force_not_known`.
+ * A last day after the check day decides nothing: a change published after the check can still move it. Days are
+ * `YYYY-MM-DD`, so they compare as strings.
  */
 export function inForceOn(period: InForcePeriod | 'none' | undefined, day: string): 'in_force' | 'edition_not_in_force' | 'in_force_not_known' {
   if (!isDay(day)) throw new TypeError(`not a day: ${day}`);
   if (period === 'none') return 'edition_not_in_force';
   if (period === undefined) return 'in_force_not_known';
-  if (period.to !== undefined && day > period.to) return 'edition_not_in_force';
+  const { to, checkedOn } = period;
   const from: string | undefined = period.from;
+  const finalTo = to !== undefined && checkedOn !== undefined && to <= checkedOn;
+  if (finalTo && from !== undefined && from > to) return 'edition_not_in_force';
+  if (finalTo && day > to) return 'edition_not_in_force';
   if (from === undefined) return 'in_force_not_known';
   if (day < from) return 'edition_not_in_force';
-  if (period.to !== undefined) return 'in_force';
-  return period.checkedOn !== undefined && day <= period.checkedOn ? 'in_force' : 'in_force_not_known';
+  if (period.needsNoCheck === true || (checkedOn !== undefined && day <= checkedOn)) return 'in_force';
+  return 'in_force_not_known';
 }
 
 /** What a resolver knows: the registers and the texts. */

@@ -1,6 +1,6 @@
 {
   "name": "@lexpin-standard/lexpin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "LexPin v0, step 1: one string that names a place in a legal text. The reference reader and writer of the string, the label rule, the act key, the official ids of an act of the EU legislator, the quote digest, and the conformance vectors. No runtime dependencies.",
   "license": "Apache-2.0",
@@ -21,6 +21,10 @@
       "types": "./dist/quoteDigest.d.ts",
       "import": "./dist/quoteDigest.js"
     },
+    "./fingerprint": {
+      "types": "./dist/fingerprint.d.ts",
+      "import": "./dist/fingerprint.js"
+    },
     "./cite": {
       "types": "./dist/cite.d.ts",
       "import": "./dist/cite.js"
@@ -40,6 +44,7 @@
   "files": [
     "dist",
     "src",
+    "!src/__tests__",
     "vectors",
     "README.md"
   ],
@@ -56,6 +61,6 @@
     "vitest": "^4.0.15"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.19.0"
   }
 }

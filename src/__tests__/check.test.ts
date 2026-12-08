@@ -49,7 +49,8 @@ const CIVA: LibraryEdition = {
       },
     }),
   },
-  period: { from: '2026-05-25', to: '2026-12-31' },
+  // A period with a last day, checked after it: final (LEXPIN-5-03).
+  period: { from: '2026-05-25', to: '2026-12-31', checkedOn: '2027-01-15' },
 };
 const WHOLE: LibraryEdition = { id: 'orig', whole: () => 'Artigo 1.º Um texto. Artigo 2.º Outro.', form: { form: 'whole' } };
 const ONE_PLACE: LibraryEdition = { id: '2024-01-01', whole: () => 'Artículo 9, apartado uno.', form: { form: 'whole' }, holdsOnly: 'art_9/par_uno' };
@@ -149,7 +150,7 @@ describe('a quote at its place', () => {
  */
 describe('a check with a day', () => {
   it('in force when the period holds the day, its first and its last day included; the answer states the period it used', () => {
-    expect(place('pt:civa@2026-05-20/art_53/par_2/pnt_b', '2026-05-25')).toMatchObject({ ok: true, inForce: { on: '2026-05-25', period: { from: '2026-05-25', to: '2026-12-31' } } });
+    expect(place('pt:civa@2026-05-20/art_53/par_2/pnt_b', '2026-05-25')).toMatchObject({ ok: true, inForce: { on: '2026-05-25', period: { from: '2026-05-25', to: '2026-12-31', checkedOn: '2027-01-15' } } });
     expect(place('pt:civa@2026-05-20/art_53/par_2/pnt_b', '2026-12-31')).toMatchObject({ ok: true });
     // Without a day the answer says nothing of a period.
     expect(place('pt:civa@2026-05-20/art_53/par_2/pnt_b')).not.toHaveProperty('inForce');
@@ -181,9 +182,31 @@ describe('a check with a day', () => {
   it('a day is a real calendar day, or the check throws: a caller never passes a guess', () => {
     expect(() => place('pt:civa@2026-05-20/art_53', '2026-02-30')).toThrow(/not a day/);
     expect(() => inForceOn({ from: '2026-01-01' }, '20260101')).toThrow(/not a day/);
-    expect(inForceOn({ from: '2026-01-01', to: '2026-06-30' }, '2026-06-30')).toBe('in_force');
+    expect(inForceOn({ from: '2026-01-01', to: '2026-06-30', checkedOn: '2026-07-01' }, '2026-06-30')).toBe('in_force');
     expect(inForceOn('none', '2026-06-30')).toBe('edition_not_in_force');
     expect(inForceOn(undefined, '2026-06-30')).toBe('in_force_not_known');
+  });
+
+  it('a period is certain up to its check day and no further (LEXPIN-5-03): a last day decides only when the check reached it', () => {
+    // A last day and no check day: no day is known, inside the period or after it.
+    expect(inForceOn({ from: '2025-01-01', to: '2025-03-28' }, '2025-02-01')).toBe('in_force_not_known');
+    expect(inForceOn({ from: '2025-01-01', to: '2025-03-28' }, '2025-03-29')).toBe('in_force_not_known');
+    // ... but before the first day it was never in force.
+    expect(inForceOn({ from: '2025-01-01', to: '2025-03-28' }, '2024-12-31')).toBe('edition_not_in_force');
+    // A check day before the last day: in force up to it, not known after it, and the last day decides nothing yet.
+    const early = { from: '2025-01-01', to: '2025-03-28', checkedOn: '2025-02-15' };
+    expect(inForceOn(early, '2025-02-15')).toBe('in_force');
+    expect(inForceOn(early, '2025-02-16')).toBe('in_force_not_known');
+    expect(inForceOn(early, '2025-03-29')).toBe('in_force_not_known');
+    // A last day not after its check day: final.
+    const late = { from: '2025-01-01', to: '2025-03-28', checkedOn: '2025-03-28' };
+    expect(inForceOn(late, '2025-03-28')).toBe('in_force');
+    expect(inForceOn(late, '2025-03-29')).toBe('edition_not_in_force');
+    // A first day after a final last day: the edition never was the act's text in force.
+    expect(inForceOn({ from: '2025-05-01', to: '2025-04-30', checkedOn: '2025-06-01' }, '2025-05-01')).toBe('edition_not_in_force');
+    // A judgment's period needs no check: in force from its first day on.
+    expect(inForceOn({ from: '2025-05-01', needsNoCheck: true }, '2030-01-01')).toBe('in_force');
+    expect(inForceOn({ from: '2025-05-01', needsNoCheck: true }, '2025-04-30')).toBe('edition_not_in_force');
   });
 });
 

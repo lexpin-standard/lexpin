@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SGMIuGZwiZPOxkUI5MDKCgVVJMsVs0JSOhMVm485yL8='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>LexPin register: the provinces of the Netherlands - LexPin</title>
+<meta name="description" content="LexPin register: the provinces of the Netherlands">
+<link rel="canonical" href="https://lexpin.org/spec/registers/lexpin-register-nl-regions">
+<style>:root{--bg:#fbfbf9;--paper:#fff;--line:#e8e8e3;--fg:#18181b;--muted:#5d5d63;--accent:#2f4aa8;--card:#f6f6f3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap;padding-block:8px}
+.brand{font-weight:680;color:var(--fg);text-decoration:none;font-size:17px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:var(--fg)}
+main{padding:28px 0 56px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 18px;letter-spacing:-.01em}
+h2{font-size:22px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px}
+code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto}
+pre code{font-size:.85em}
+blockquote{margin:14px 0;padding:2px 16px;border-left:3px solid var(--line);color:var(--muted)}
+.table{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:60%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:620}
+tr:target{background:#fff6d6}
+a.rid{white-space:nowrap}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:0 0 24px;font-size:15px}
+.toc ol{margin:6px 0 0;padding-left:20px}
+.pages li{margin:6px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:18px 0 32px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">LexPin</a><nav aria-label="LexPin"><a href="/">Check</a><a href="/spec/lexpin-v0">Spec</a><a href="/spec/">Registers</a><a href="/spec/evidence">Evidence</a><a href="https://github.com/lexpin-standard/lexpin">GitHub</a></nav></div></header>
+<main class="wrap">
+<h1>LexPin register: the provinces of the Netherlands</h1>
+
+<p><strong>Version:</strong> v0 working draft, 3 December 2026 · <strong>Status:</strong> public working draft, open for comment · <strong>Editor:</strong> LJ (Tytle)</p>
+<h2 id="the-register-for-the-provinces-of-the-netherlands">The register for the provinces of the Netherlands <a class="self" href="#the-register-for-the-provinces-of-the-netherlands" aria-label="Link to this section">#</a></h2>
+<p><a class="rid" href="/spec/lexpin-v0#LEXPIN-5-07">LEXPIN-5-07</a>: this file is the register of the acts of the twelve provinces of the Netherlands. A province is a region that makes its own acts, so it is a jurisdiction of its own, under its ISO 3166-2 code in lower case (<a class="rid" href="/spec/lexpin-v0#LEXPIN-4-04">LEXPIN-4-04</a>): <code>nl-dr</code> is Drenthe, <code>nl-zh</code> is Zuid-Holland. An act of the State is never under a province's code, and an act of a province is never under <code>nl</code>. The default language is Dutch (<code>nl</code>): a reference writes the labels the Dutch text prints (<a class="rid" href="/spec/lexpin-v0#LEXPIN-4-12">LEXPIN-4-12</a>), and names no <code>lang</code>.</p>
+<p>The law on publication has each province issue its own journal: «Gedeputeerde staten van de provincie geven een provinciaal blad uit.» (Bekendmakingswet, artikel 2, eerste lid). A province's binding rules, its policy rules and its other general decisions are published in it (artikel 6). So a province's kind is that journal, <code>prb</code>, as the State's kinds are its journals (<a href="/spec/registers/lexpin-register-nl"><code>lexpin-register-nl.md</code></a>).</p>
+<div class="table"><table><thead><tr><th scope="col">Kind</th><th scope="col">Journal</th><th scope="col">The key from the State's identifier</th></tr></thead><tbody><tr><td><code>prb</code></td><td>Provinciaal blad</td><td>in each of the twelve provinces (<code>nl-dr</code>, <code>nl-fl</code>, <code>nl-fr</code>, <code>nl-ge</code>, <code>nl-gr</code>, <code>nl-li</code>, <code>nl-nb</code>, <code>nl-nh</code>, <code>nl-ov</code>, <code>nl-ut</code>, <code>nl-ze</code>, <code>nl-zh</code>): the province's code, the kind, the year and the number of the publication; the province is the one its page names: <code>prb-2024-20123</code> of Drenthe → <code>nl-dr:prb.2024.20123</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Jurisdiction</th><th scope="col">Province</th><th scope="col">Kind</th><th scope="col">The key from the State's identifier</th></tr></thead><tbody><tr><td><code>nl-dr</code></td><td>Drenthe</td><td><code>prb</code></td><td><code>prb-2024-20123</code> → <code>nl-dr:prb.2024.20123</code> (the Belastingverordening provincie Drenthe 2025)</td></tr><tr><td><code>nl-fl</code></td><td>Flevoland</td><td><code>prb</code></td><td><code>prb-2025-19618</code> → <code>nl-fl:prb.2025.19618</code> (the Verordening op de heffing van opcenten op de hoofdsom van de motorrijtuigenbelasting Flevoland)</td></tr><tr><td><code>nl-fr</code></td><td>Fryslân</td><td><code>prb</code></td><td><code>prb-2024-19995</code> → <code>nl-fr:prb.2024.19995</code> (the Verordening provinciale opcenten provincie Fryslân)</td></tr><tr><td><code>nl-ge</code></td><td>Gelderland</td><td><code>prb</code></td><td><code>prb-2024-18094</code> → <code>nl-ge:prb.2024.18094</code> (the Heffingsverordening opcenten op de hoofdsom van de Motorrijtuigenbelasting 2025)</td></tr><tr><td><code>nl-gr</code></td><td>Groningen</td><td><code>prb</code></td><td><code>prb-2024-17823</code> → <code>nl-gr:prb.2024.17823</code> (the Legesverordening provincie Groningen 2024)</td></tr><tr><td><code>nl-li</code></td><td>Limburg</td><td><code>prb</code></td><td><code>prb-2024-19419</code> → <code>nl-li:prb.2024.19419</code> (the Grondwaterheffingsverordening Limburg 2025)</td></tr><tr><td><code>nl-nb</code></td><td>Noord-Brabant</td><td><code>prb</code></td><td><code>prb-2024-17045</code> → <code>nl-nb:prb.2024.17045</code> (the Verordening heffing opcenten motorrijtuigenbelasting Noord-Brabant 2025)</td></tr><tr><td><code>nl-nh</code></td><td>Noord-Holland</td><td><code>prb</code></td><td><code>prb-2025-18967</code> → <code>nl-nh:prb.2025.18967</code> (the Verordening op de heffing van Opcenten op de hoofdsom van de motorrijtuigenbelasting)</td></tr><tr><td><code>nl-ov</code></td><td>Overijssel</td><td><code>prb</code></td><td><code>prb-2024-19375</code> → <code>nl-ov:prb.2024.19375</code> (the Belastingverordening Overijssel 2025)</td></tr><tr><td><code>nl-ut</code></td><td>Utrecht</td><td><code>prb</code></td><td><code>prb-2024-18707</code> → <code>nl-ut:prb.2024.18707</code> (the Verordening op de heffing van opcenten op de hoofdsom van de motorrijtuigenbelasting provincie Utrecht)</td></tr><tr><td><code>nl-ze</code></td><td>Zeeland</td><td><code>prb</code></td><td><code>prb-2023-13360</code> → <code>nl-ze:prb.2023.13360</code> (the Verordening Provinciale Opcenten Provincie Zeeland)</td></tr><tr><td><code>nl-zh</code></td><td>Zuid-Holland</td><td><code>prb</code></td><td><code>prb-2024-18666</code> → <code>nl-zh:prb.2024.18666</code> (the Verordening op de heffing van opcenten op de hoofdsom van de motorrijtuigenbelasting)</td></tr></tbody></table></div>
+<p>Each example is one tax regulation of the province (a tax, a surcharge on the road tax, a levy or the fees), whose page the State's journals' site serves, held on disk (<a href="/spec/evidence#e-nl-registers-provinces"><code>nl/registers/provinces/</code></a>).</p>
+<p>The key rule:</p>
+<ul><li>The journals' site numbers the publications of all the provinces in one series a year: number 1000 of 2024 is of Flevoland, 1002 of Limburg and 1003 of Gelderland (1001 has no page). So the number names one act.</li><li>The page of each publication states its identifier (<code>prb-2024-20123</code>, scheme <code>OVERHEIDop.PrbID</code>) and the province that publishes it (<code>DC.creator</code>, scheme <code>OVERHEID.Provincie</code>: «Drenthe»). The key is the province's code, the kind, the year and the number: <code>prb-2024-20123</code> of Drenthe is <code>nl-dr:prb.2024.20123</code>, and that key gives back <code>prb-2024-20123</code>.</li><li>The province is the one the page names, never one read from the title.</li><li>The page names each province by its own name. For eleven, it is the Dutch name of the code in the Unicode list of ISO 3166-2 codes (the release that <a href="/spec/evidence#e-eu-registers-region-codes"><code>eu/registers/region-codes/</code></a> holds). For <code>nl-fr</code> the list writes «Friesland», and the province and its journal write «Fryslân».</li></ul>
+<p>Some things are not reached:</p>
+<ul><li>The acts of the municipalities and of the public bodies of Bonaire, Sint Eustatius and Saba are local (clause 1): they have no key.</li><li>The bodies of a joint arrangement of several provinces issue a journal of their own («geven een publicatieblad uit», artikel 2, vijfde lid; the journals' site holds it as the «Blad gemeenschappelijke regeling»): it has no kind.</li></ul>
+<h2 id="history">History <a class="self" href="#history" aria-label="Link to this section">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead><tbody><tr><td>v0 working draft</td><td>3 December 2026</td><td>Written. Each of the twelve provinces is a jurisdiction under its ISO 3166-2 code, and its kind is its journal, the Provinciaal blad (<code>prb</code>); the key is made from the State's identifier of a publication and the province its page names (<code>nl-dr:prb.2024.20123</code>).</td></tr></tbody></table></div>
+</main>
+<footer><div class="wrap">LexPin. The text is under CC BY 4.0, the code under the Apache License 2.0. Source: <a href="https://github.com/lexpin-standard/lexpin">github.com/lexpin-standard/lexpin</a>.</div></footer>
+</body>
+</html>

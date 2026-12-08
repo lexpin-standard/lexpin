@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SGMIuGZwiZPOxkUI5MDKCgVVJMsVs0JSOhMVm485yL8='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The LexPin spec and its registers</title>
+<meta name="description" content="The LexPin spec, its registers of acts, the evidence and the test vectors.">
+<link rel="canonical" href="https://lexpin.org/spec/">
+<style>:root{--bg:#fbfbf9;--paper:#fff;--line:#e8e8e3;--fg:#18181b;--muted:#5d5d63;--accent:#2f4aa8;--card:#f6f6f3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap;padding-block:8px}
+.brand{font-weight:680;color:var(--fg);text-decoration:none;font-size:17px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover,.top nav a[aria-current]{color:var(--fg)}
+main{padding:28px 0 56px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 18px;letter-spacing:-.01em}
+h2{font-size:22px;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px}
+code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto}
+pre code{font-size:.85em}
+blockquote{margin:14px 0;padding:2px 16px;border-left:3px solid var(--line);color:var(--muted)}
+.table{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:14px;line-height:1.45;min-width:60%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:620}
+tr:target{background:#fff6d6}
+a.rid{white-space:nowrap}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:0 0 24px;font-size:15px}
+.toc ol{margin:6px 0 0;padding-left:20px}
+.pages li{margin:6px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:18px 0 32px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">LexPin</a><nav aria-label="LexPin"><a href="/">Check</a><a href="/spec/lexpin-v0">Spec</a><a href="/spec/" aria-current="page">Registers</a><a href="/spec/evidence">Evidence</a><a href="https://github.com/lexpin-standard/lexpin">GitHub</a></nav></div></header>
+<main class="wrap">
+<h1>The LexPin spec and its registers</h1>
+<p>The spec says what a LexPin is and how a machine checks one. Each register lists one jurisdiction's kinds of act, with the official texts its facts are read from.</p>
+<h2 id="spec">The spec</h2>
+<ul class="pages"><li><a href="/spec/lexpin-v0">LexPin v0: the standard for pinning a place in the law</a> (<a href="/spec/lexpin-v0.md">Markdown</a>)</li><li><a href="/spec/evidence">LexPin: the evidence the registers cite</a> (<a href="/spec/evidence.md">Markdown</a>)</li><li><a href="/spec/lexpin-bodies">LexPin: the census of the bodies that give out law</a> (<a href="/spec/lexpin-bodies.md">Markdown</a>)</li><li><a href="/spec/lexpin-register-state">LexPin: the state of the register, per jurisdiction</a> (<a href="/spec/lexpin-register-state.md">Markdown</a>)</li></ul>
+<h2 id="registers">The registers</h2>
+<ul class="pages"><li><a href="/spec/registers/lexpin-register-de">LexPin register: Germany (<code>de</code>)</a> (<a href="/spec/registers/lexpin-register-de.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-es-regions">LexPin register: Spain's Autonomous Communities</a> (<a href="/spec/registers/lexpin-register-es-regions.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-es">LexPin register: Spain (<code>es</code>)</a> (<a href="/spec/registers/lexpin-register-es.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-eu">LexPin register: the European Union (<code>eu</code>)</a> (<a href="/spec/registers/lexpin-register-eu.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-fr">LexPin register: France (<code>fr</code>)</a> (<a href="/spec/registers/lexpin-register-fr.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-ie">LexPin register: Ireland (<code>ie</code>)</a> (<a href="/spec/registers/lexpin-register-ie.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-int">LexPin register: agreements (<code>int</code>)</a> (<a href="/spec/registers/lexpin-register-int.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-mt">LexPin register: Malta (<code>mt</code>)</a> (<a href="/spec/registers/lexpin-register-mt.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-nl-regions">LexPin register: the provinces of the Netherlands</a> (<a href="/spec/registers/lexpin-register-nl-regions.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-nl">LexPin register: the Netherlands (<code>nl</code>)</a> (<a href="/spec/registers/lexpin-register-nl.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-pl-regions">LexPin register: the voivodeships of Poland</a> (<a href="/spec/registers/lexpin-register-pl-regions.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-pl">LexPin register: Poland (<code>pl</code>)</a> (<a href="/spec/registers/lexpin-register-pl.md">Markdown</a>)</li><li><a href="/spec/registers/lexpin-register-pt">LexPin register: Portugal (<code>pt</code>, <code>pt-20</code>, <code>pt-30</code>)</a> (<a href="/spec/registers/lexpin-register-pt.md">Markdown</a>)</li></ul>
+<h2 id="vectors">The test vectors</h2>
+<ul class="pages"><li><a href="/vectors/legal-reference-vectors.json">legal-reference-vectors.json</a>: the strings a reader takes and refuses</li><li><a href="/vectors/citation-vectors.json">citation-vectors.json</a>: the citations a reader finds in a text</li><li><a href="/vectors/in-force-vectors.json">in-force-vectors.json</a>: the dated text in force on a day</li></ul>
+</main>
+<footer><div class="wrap">LexPin. The text is under CC BY 4.0, the code under the Apache License 2.0. Source: <a href="https://github.com/lexpin-standard/lexpin">github.com/lexpin-standard/lexpin</a>.</div></footer>
+</body>
+</html>

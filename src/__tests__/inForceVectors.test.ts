@@ -30,8 +30,10 @@ describe('LexPin v0, LEXPIN-6-05: the in-force vectors', () => {
       .toEqual(['edition_not_in_force', 'in_force', 'in_force_not_known']);
     expect(VECTORS.cases.some((c) => c.refused === true)).toBe(true);
     const kinds = new Set(VECTORS.cases.map((c) => (c.period === null ? 'null' : c.period === 'none' ? 'none'
-      : c.period.to !== undefined ? 'closed' : c.period.checkedOn !== undefined ? 'checked' : 'unchecked')));
-    expect([...kinds].sort()).toEqual(['checked', 'closed', 'none', 'null', 'unchecked']);
+      : c.period.needsNoCheck === true ? 'needs-no-check'
+        : c.period.to !== undefined ? (c.period.checkedOn !== undefined ? 'closed-checked' : 'closed-unchecked')
+          : c.period.checkedOn !== undefined ? 'checked' : 'unchecked')));
+    expect([...kinds].sort()).toEqual(['checked', 'closed-checked', 'closed-unchecked', 'needs-no-check', 'none', 'null', 'unchecked']);
   });
 
   for (const c of VECTORS.cases) {

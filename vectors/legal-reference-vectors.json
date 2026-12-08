@@ -1,5 +1,5 @@
 {
- "_about": "Test vectors for the legal reference string, jur:act@edition[:lang][/path][!reading][#q=digest]. An implementation reads each valid string to the parts shown and writes the parts back to the same string; it refuses each invalid string with the error shown; it gives each printed label the label shown; and it gives each text the normalised form and the digest shown (the first 16 hexadecimal characters of the SHA-256 of the normalised text in UTF-8). One list needs the registers: with each register's closed list of the kinds of act, a resolver refuses each string of unknown_act_kinds with the error shown, at the kind shown; each of these strings is well formed, so the grammar alone accepts it.",
+ "_about": "Test vectors for the legal reference string, jur:act@edition[:lang][/path][!reading][#q=digest]. An implementation reads each valid string to the parts shown and writes the parts back to the same string; it refuses each invalid string with the error shown; it gives each printed label the label shown; and it gives each text the normalised form and the digest shown, by the algorithm it names (lexpin-q1: the first 16 hexadecimal characters of the SHA-256 of the normalised text in UTF-8; LEXPIN-10-05). One list needs the registers: with each register's closed list of the kinds of act, a resolver refuses each string of unknown_act_kinds with the error shown, at the kind shown; each of these strings is well formed, so the grammar alone accepts it.",
  "format": "legal-reference-vectors/v0",
  "kinds": [
   "art",
@@ -741,7 +741,7 @@
   },
   {
    "ref": "int:dta.1974.ch-pt@orig/art_10/par_2/pnt_a",
-   "note": "A treaty between two States",
+   "note": "A treaty between two States, in its default language (French: LEXPIN-5-07)",
    "parts": {
     "jur": "int",
     "act": "dta.1974.ch-pt",
@@ -758,6 +758,55 @@
      {
       "kind": "pnt",
       "label": "a"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "int:dta.1974.ch-pt@orig/prot_1",
+   "note": "The protocol done with a treaty and part of it; the treaty numbers none of its protocols, so it is counted (LEXPIN-4-13)",
+   "parts": {
+    "jur": "int",
+    "act": "dta.1974.ch-pt",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "prot",
+      "label": "1"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "int:prot.2012.ch-pt.06-25@orig/art_i",
+   "note": "A protocol that amends a treaty, done later by the same parties: the month and day it was done is its extra (LEXPIN-4-08)",
+   "parts": {
+    "jur": "int",
+    "act": "prot.2012.ch-pt.06-25",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "art",
+      "label": "i"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "int:mli@orig/art_7/par_1",
+   "note": "An agreement with more than two parties, cited by a name of the register of agreements",
+   "parts": {
+    "jur": "int",
+    "act": "mli",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "art",
+      "label": "7"
+     },
+     {
+      "kind": "par",
+      "label": "1"
      }
     ]
    }
@@ -1118,6 +1167,11 @@
    "error": "digest"
   },
   {
+   "ref": "pt:civa@2026-05-20/art_6#q2=aa276478c65c8e52",
+   "note": "A later algorithm's marker: a reader of version 0 reads #q= only (LEXPIN-10-05)",
+   "error": "digest"
+  },
+  {
    "ref": "pt:civa@2026-05-20/art_6#aa276478c65c8e52",
    "note": "A digest is written #q=",
    "error": "digest"
@@ -1338,21 +1392,25 @@
   {
    "text": "The place of supply of services to a taxable person",
    "normalised": "The place of supply of services to a taxable person",
+   "algorithm": "lexpin-q1",
    "digest": "49f8bcb1cb1a761c"
   },
   {
    "text": "  The place\n   of supply\tof services to a taxable person  ",
    "normalised": "The place of supply of services to a taxable person",
+   "algorithm": "lexpin-q1",
    "digest": "49f8bcb1cb1a761c"
   },
   {
    "text": "Informação",
    "normalised": "Informação",
+   "algorithm": "lexpin-q1",
    "digest": "20be5de55beb69b7"
   },
   {
    "text": "Informação",
    "normalised": "Informação",
+   "algorithm": "lexpin-q1",
    "digest": "20be5de55beb69b7"
   }
  ],
@@ -1465,6 +1523,16 @@
     "id": "09-08",
     "extra": "ecor2524069a"
    }
+  },
+  {
+   "act": "prot.2012.ch-pt.06-25",
+   "parts": {
+    "form": "numbered",
+    "kind": "prot",
+    "year": 2012,
+    "id": "ch-pt",
+    "extra": "06-25"
+   }
   }
  ],
  "unknown_act_kinds": [
@@ -1521,6 +1589,12 @@
    "note": "the Netherlands' kinds are the State's journals (stb, stcrt, trb), as the State's identifier of a publication names them; the sort of act («wet») is no kind",
    "error": "act_kind_not_in_register",
    "kind": "wet"
+  },
+  {
+   "ref": "int:madeup.2020.ch-pt@orig",
+   "note": "the register of agreements has no such kind",
+   "error": "act_kind_not_in_register",
+   "kind": "madeup"
   }
  ]
 }

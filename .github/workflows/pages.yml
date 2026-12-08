@@ -1,0 +1,51 @@
+name: site
+
+# Publishes lexpin.org with GitHub Pages on each push to main, and by hand. The site is built before it is committed
+# (site/): this workflow adds the spec's Markdown and the vectors beside it, so no file is held twice.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The site, with the spec's Markdown and the vectors
+        run: |
+          cp -R site _site
+          mkdir -p _site/spec/registers _site/vectors
+          cp spec/*.md _site/spec/
+          cp spec/registers/*.md _site/spec/registers/
+          cp vectors/*.json _site/vectors/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: The published site serves its pages and files
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for f in "" llms.txt index.md robots.txt sitemap.xml spec/ spec/lexpin-v0 spec/lexpin-v0.md spec/evidence spec/registers/lexpin-register-pt vectors/legal-reference-vectors.json; do
+            curl -fsS -o /dev/null "${SITE%/}/$f" || { echo "not served: /$f"; exit 1; }
+          done

@@ -1,0 +1,239 @@
+# LexPin register: Spain (`es`)
+
+**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+
+## The register for Spain
+
+LEXPIN-5-07: this file is the register of the acts of Spain. A numbered act's key comes from its official number by
+the rule below; a code cited by a name has a row. The jurisdiction is `es`. The default language is Spanish (`es`):
+a reference writes the labels the Spanish text prints (LEXPIN-4-12), and names no `lang`.
+
+| Kind | Act | The key from its official number |
+| --- | --- | --- |
+| `lo` | Ley orgánica | Ley Orgánica 8/1980 → `es:lo.1980.8` |
+| `l` | Ley | Ley 35/2006 → `es:l.2006.35` |
+| `rdl` | Real decreto-ley | Real Decreto-ley 35/2020 → `es:rdl.2020.35` |
+| `rdlg` | Real decreto legislativo | Real Decreto Legislativo 5/2004 → `es:rdlg.2004.5` |
+| `dl` | Decreto-ley (of the State: the name it printed before «Real Decreto-ley»; the one held is of 1961) | Decreto-ley 19/1961 → `es:dl.1961.19` |
+| `rd` | Real decreto | Real Decreto 439/2007 → `es:rd.2007.439` |
+| `d` | Decreto (of the State: the name it printed before «Real Decreto»; the one held is of 1975) | Decreto 2181/1975 → `es:d.1975.2181` |
+| `o` | Orden (of a ministry, with a number: the ministry's letters are part of it) | Orden HFP/1335/2021 → `es:o.2021.hfp1335` (the ministry's letters and the number, with no slash, in small letters) |
+| `dgt-cv` | Consulta vinculante of the Dirección General de Tributos | the number the ruling prints: V0009-11 → `es:dgt-cv.2011.9` (the letter `V` is the kind's; the four digits are the number, with no zero before it; the two digits are the number's year, written in full) |
+| `dgt-res` | Resolución with a number of the Dirección General de Tributos | Resolución 2/2000 → `es:dgt-res.2000.2` |
+| `bde-cir` | Circular of the Banco de España | Circular 4/2004 → `es:bde-cir.2004.4` |
+| `cnmv-cir` | Circular of the Comisión Nacional del Mercado de Valores | Circular 1/1998 → `es:cnmv-cir.1998.1` |
+| `cnmc-cir` | Circular of the Comisión Nacional de los Mercados y la Competencia | Circular 8/2019 → `es:cnmc-cir.2019.8` |
+| `cne-cir` | Circular of the Comisión Nacional de Energía | Circular 3/2011 → `es:cne-cir.2011.3` |
+| `tc-sentencia` | Sentencia of the Tribunal Constitucional | Sentencia 21/2022 → `es:tc-sentencia.2022.21` |
+| `aeat-ins` | Instrucción of the Dirección General de la Agencia Estatal de Administración Tributaria | Instrucción 1/2008 → `es:aeat-ins.2008.1` |
+| `aeat-gt-res` | Resolución with a number of the Departamento de Gestión Tributaria de la Agencia Estatal de Administración Tributaria | Resolución 1/2004 → `es:aeat-gt-res.2004.1` |
+| `dgt-cir` | Circular of the Dirección General de Tributos | Circular 1/1992 → `es:dgt-cir.1992.1` |
+| `def-om` | Orden Ministerial with a number of the Ministerio de Defensa (its Boletín Oficial de Defensa prints it) | Orden Ministerial 13/2009 → `es:def-om.2009.13` |
+| `aeat-ni-ga` | Nota informativa NI GA of the Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria | NI GA 24/2020 → `es:aeat-ni-ga.2020.24` |
+| `bde-mon-cir` | Circular monetaria of the Banco de España | Circular monetaria 1/1998 → `es:bde-mon-cir.1998.1` |
+| `cgpj-reg` | Reglamento of the Consejo General del Poder Judicial | Reglamento 1/2010 → `es:cgpj-reg.2010.1` |
+
+Each example is an act that a Spanish text held prints by that name; the Reglamento of the judicial council is
+printed so by the State journal's record of the Acuerdo that approves it. The number comes first in the citation and the
+year second; the key has the year second, as every numbered key has.
+
+Seventeen acts are held as the Boletín Oficial del Estado records each: the journal's own record, with the body, the
+rank, the official number and the title ([`es/registers/acts-by-type/`](../evidence.md#e-es-registers-acts-by-type)). The kinds from `dl` down,
+but for `rd`, `o`, `dgt-cv`, `def-om` and `aeat-ni-ga`, are read from them, and one rule gives each record its key. The body
+of an act is the one that its title names right after the day («Circular 3/2011, de 10 de noviembre, de la Comisión
+Nacional de Energía»); when the title names none there, it is the record's department. The department alone is not
+enough: the record of that Circular names a ministry, and so does the record of the Resolución of the Dirección
+General de Tributos.
+
+A Circular's kind names the body, because each body numbers its own. The Banco de España and the Comisión Nacional
+del Mercado de Valores each gave a «Circular 6/2008» on 26 November 2008: `es:bde-cir.2008.6` and
+`es:cnmv-cir.2008.6`. The State's own identifier tells the two apart only with a letter after the number (`6` and
+`6(b)`), so a key with no body would name both. The Dirección General de Tributos numbers its own Circulares too
+(«Circular 1/1992, de 7 de enero»; the rulings cite its «Circular 2/1989»), and each body numbers its own
+Instrucciones in the same way: the tax agency's Dirección General has `aeat-ins`, and its customs department numbers
+its own apart («Instrucción 2/2004, de 8 de octubre, del Departamento de Aduanas e Impuestos Especiales»). A Circular
+or an Instrucción of any other body has no kind until a text cites one. A judgment's number is
+the court's own («Sentencia 21/2022, de 9 de febrero de 2022»); an ECLI is never read for it. The State printed
+«Decreto-ley» and «Decreto» before it printed «Real Decreto-ley» and «Real Decreto»; an Autonomous Community prints
+the same two names today, and its acts get their kind with its own jurisdiction, not here.
+
+The Banco de España gives out two series of Circulares, as its law names them: «Circulares monetarias» and
+«Circulares» (Ley 13/1994, de Autonomía del Banco de España, artículo 3). Each series is numbered by year: «Circular
+monetaria número 1/1998, de 29 de septiembre» and «Circular número 1/1998, de 27 de enero» are two acts. The title
+says which series: the first is `es:bde-mon-cir.1998.1`, the second `es:bde-cir.1998.1`. The State's own identifier
+writes both with the type `cir` and the day (`eli/es/cir/1998/09/29/1`, `eli/es/cir/1998/01/27/1`), so a key with
+the type and no day would name both.
+
+The Consejo General del Poder Judicial, the governing body of the judiciary and no court, numbers its own Reglamentos
+by year, and the law has them printed in the State's journal: «Los Reglamentos aprobados por el Consejo General del
+Poder Judicial se publicarán en el "Boletín Oficial del Estado"» (Ley Orgánica 6/1985, del Poder Judicial, artículo
+635). The journal prints each inside the Acuerdo of the Council's Pleno that approves it. The record of that Acuerdo
+has the rank «Acuerdo» and no official number, so the key is read from its title: «Acuerdo de 25 de febrero de 2010,
+del Pleno del Consejo General del Poder Judicial, por el que se aprueba el Reglamento 1/2010» is
+`es:cgpj-reg.2010.1`, and the Reglamento 2/2005, approved on 23 November 2005, is `es:cgpj-reg.2005.2`. A title
+that names a Reglamento with no number gives no key, and so does an Acuerdo of any other body.
+
+Two bodies publish the documents they number themselves, not in the State's journal. The page of each copy that
+prints its heading is held ([`es/registers/numbered-by-a-body/`](../evidence.md#e-es-registers-numbered-by-a-body)). The Ministerio de Defensa prints
+its Órdenes Ministeriales in its Boletín Oficial de Defensa: «Orden Ministerial 13/2009, de 26 de marzo», in its
+issue of 30 March 2009, is `es:def-om.2009.13`. These are apart from the State's Órdenes with a ministry's letters
+(`o`: «Orden DEF/1194/2009»). The tax agency's customs department publishes its Notas informativas on the agency's
+site, in series of letters: «NI GA 24/2020 DE 8 DE OCTUBRE» is `es:aeat-ni-ga.2020.24`. A ruling calls one an
+«Instrucción NI GA 23/2020»; the series and the number are what the key reads.
+
+Navarra and the 16 other Autonomous Communities each have a jurisdiction of their own (`es-nc`, `es-ct`). Their
+kinds, and the rule for their keys, are in the register of Spain's Autonomous Communities
+(`lexpin-register-es-regions.md`).
+
+Spain's own list of its types of act is the table of types of Spain's ELI, the identifier the State gives each act.
+The table and the technical specification it is part of are held
+([`es/registers/eli-act-types/`](../evidence.md#e-es-registers-eli-act-types); the specification states that the Comisión Sectorial de
+Administración Electrónica approved it on 24/02/2022). A kind takes the value that the table gives the type: a Ley
+is `l`, a Real decreto is `rd`. The specification on the number: «Las normas con rango de ley y de decreto se
+identifican todas con un número secuencial, seguido del año de emisión de la norma». On an Orden: «se considera como
+eli:number el código alfanumérico completo. No obstante, para simplificar la URI se eliminará la barra inclinada que
+separa el elemento alfabético y numérico y se emplearán únicamente letras minúsculas»; its own example writes ORDEN
+EYH/ 671/2016 as `eyh671`. The State began to number its Órdenes after 2000: an Orden with no number («Orden de 18
+de diciembre de 1995») has no key by this rule.
+
+The table has 25 values. Eight are the first eight kinds above. Seven are no numbered act: the Constitution (`c`; it is a code cited by a name, `es:ce`), a reform of it
+(`ref`), an international agreement (`ai`; an agreement between States is keyed under `int`), a Resolución (`res`:
+«Las resoluciones no se numeran ni por el Estado ni por la mayoría de las CCAA»), and three values that name no act
+(`alia`, `dia`, `sum`). Three are numbered types that each body numbers apart (`ins`, `cir`, `reg`): each one that a
+text held cites has its body's kind (an Instrucción of the tax agency's Dirección General, and the Circulares of five
+bodies), and so have the Reglamentos of the Consejo General del Poder Judicial; one of any other body has none. One
+is a numbered type whose number a body gives in its own way, with no kind yet (`a`). Six are types of
+Navarra or of an Autonomous Community (`lf`, `dlf`, `dflg`, `df`, `of`, `dlg`): which of them has a kind, and for
+which Community, is in the register of Spain's Autonomous Communities (`lexpin-register-es-regions.md`).
+
+The second check is a count of every name of a numbered act or document that a Spanish text held cites. It found six
+names that the table does not have. Three have their kind: `dgt-res`, `tc-sentencia` and `dgt-cv`. On `dgt-cv`: the
+Dirección General de Tributos numbers its own binding rulings, and the rulings held print the number (a summary of
+73,712 of them: [`es/registers/dgt-consultas-numbers/`](../evidence.md#e-es-registers-dgt-consultas-numbers)). The two digits of a number are the year
+of the number, not of the ruling's day: 73,697 rulings are dated in that year and one in the next
+(V0091-00, of 26 July 2001, is `es:dgt-cv.2000.91`). A number with no `V` has no rule yet. One of the six had no
+kind: a Norma Foral of a Historical Territory of the Basque Country. It has its kind since 4 December 2026, under the
+Territory's own code, in the register of Spain's regions (`es-bi:nf.2013.11` is the one cited). Two are outside
+version 0: a ruling of the
+Tribunal Económico-Administrativo Central and a judgment of the Tribunal Supremo are decisions in one case (a court's
+decision is outside version 0, and so is a decision of a judicial nature by a body that is no court, as for
+Ireland). Three names more were open. A Resolución with a number of a department of the tax agency has its kind
+since 4 December 2026 (`aeat-gt-res`). One stays open: a Decreto of an Autonomous Community. The Decreto-ley of a
+Community has its kind since 4 December 2026, read from a record of the Community's own journal where the State's
+journal holds none with the State's identifier, in the register of Spain's regions (`es-an:dl.2010.4` is the one
+cited); the Statutes of seven Communities give them no Decreto-ley.
+
+The count of 3 December 2026 read every folder and format under [`es`](../evidence.md#e-es), its 36 PDFs and 83,203 more
+Spanish texts on disk, in parts (articles of laws, rulings and the tax agency's published answers). It found eight names more, each cited only by the rulings of the Dirección
+General de Tributos (each cite copied with its ruling: [`es/registers/cited-names/`](../evidence.md#e-es-registers-cited-names)): the Órdenes
+Ministeriales that the Ministerio de Defensa numbers itself, a Resolución and an Orden of a department of the
+Generalitat de Catalunya, an Orden of a department of another Autonomous Community, a report of Aragón's advisory
+board on public contracts, a numbered note of the tax agency's customs department, and a Decreto Foral and a Decreto
+Normativo de Urgencia Fiscal of a Diputación Foral of the Basque Country. It found two more decisions outside version
+0: a judgment of the Audiencia Nacional and a court's decree. Two of the eight have their kind since 4 December
+2026, each read from a copy that its body publishes: the Órdenes Ministeriales of the Ministerio de Defensa
+(`def-om`) and the notes of the customs department (`aeat-ni-ga`). Two more have the kind of their Historical
+Territory, in the register of Spain's regions: the Decreto Foral of a Diputación Foral (`es-bi:df.2014.47`) and
+Álava's Decreto Normativo de Urgencia Fiscal (`es-vi:dnuf.1999.1`). Two more have Catalonia's kind there since 4
+December 2026: the Resolución of a department of the Generalitat (`es-ct:res.2006.uni53`) and its Orden, read from Catalonia's own journal (`es-ct:o.2009.ecf183`). The one Circular of another body that the rulings
+cite is a «Carta Circular» of the Dirección General del Tesoro y Política Financiera and the Comisión Nacional del
+Mercado de Valores: another name, and open. The acts of the European Union and of other States
+that the texts cite belong to their own registers. Each open type and name is in `../lexpin-register-state.md` with
+a cite, its body and the text to get.
+
+Codes cited by a name:
+
+A code has a row when its articles are numbered on their own, apart from the act that approves it: a Reglamento or a
+texto refundido that a Real Decreto or a Real Decreto Legislativo approves in one article («Artículo único»). A law
+that is its own text has none: the law of the personal income tax is `es:l.2006.35`, and the law of the value added
+tax (Ley 37/1992) is `es:l.1992.37`. Each title is the one the
+approving act prints. Each key is the short name that the tax administration's own texts print for the code. An act
+with no official number has a row by its name: the Constitution is `es:ce`, under the title its own text prints.
+The text held is the consolidated text of the Boletín Oficial del Estado, which prints the day of its last change,
+20 May 2026: its edition is `2026-05-20`.
+
+| Key | Code | Approved by |
+| --- | --- | --- |
+| `es:rirpf` | Reglamento del Impuesto sobre la Renta de las Personas Físicas | Real Decreto 439/2007 (`es:rd.2007.439`) |
+| `es:trlirnr` | texto refundido de la Ley del Impuesto sobre la Renta de no Residentes | Real Decreto Legislativo 5/2004 (`es:rdlg.2004.5`) |
+| `es:rirnr` | Reglamento del Impuesto sobre la Renta de no Residentes | Real Decreto 1776/2004 (`es:rd.2004.1776`) |
+| `es:riva` | Reglamento del Impuesto sobre el Valor Añadido | Real Decreto 1624/1992 (`es:rd.1992.1624`) |
+| `es:trlitpajd` | Texto refundido de la Ley del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados | Real Decreto Legislativo 1/1993 (`es:rdlg.1993.1`) |
+| `es:ritpajd` | Reglamento del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados | Real Decreto 828/1995 (`es:rd.1995.828`) |
+| `es:risd` | Reglamento del Impuesto sobre Sucesiones y Donaciones | Real Decreto 1629/1991 (`es:rd.1991.1629`) |
+| `es:riiee` | Reglamento de los Impuestos Especiales | Real Decreto 1165/1995 (`es:rd.1995.1165`) |
+| `es:trlis` | texto refundido de la Ley del Impuesto sobre Sociedades | Real Decreto Legislativo 4/2004 (`es:rdlg.2004.4`) |
+| `es:trlirpf` | texto refundido de la Ley del Impuesto sobre la Renta de las Personas Físicas | Real Decreto Legislativo 3/2004 (`es:rdlg.2004.3`) |
+| `es:trlrhl` | texto refundido de la Ley Reguladora de las Haciendas Locales | Real Decreto Legislativo 2/2004 (`es:rdlg.2004.2`) |
+| `es:rgat` | Reglamento general de las actuaciones y los procedimientos de gestión e inspección tributaria y de desarrollo de las normas comunes de los procedimientos de aplicación de los tributos | Real Decreto 1065/2007 (`es:rd.2007.1065`) |
+| `es:ce` | Constitución Española | no act: it has no official number |
+
+Nine of the codes have their row since 4 December 2026, from the short forms the tax administration prints beside
+an act's number (below). For each, the journal's copy of its act is read and three passages are held: the act's
+heading, the article that approves the code under its title, and the code's own first article
+([`es/registers/codes-cited-by-name/`](../evidence.md#e-es-registers-codes-cited-by-name)). The texto refundido of the personal income tax law of 2004
+was repealed in 2007, before the State consolidated it: its copy is the issue of the journal that published it.
+
+Short forms. The tax administration cites a law or a code by a short form more often than by its title. Each
+binding ruling of the Dirección General de Tributos prints, in its field «NORMATIVA», the short form beside the act's
+number («LIVA, Ley 37/1992»), so the count of all 73,712 rulings on disk gives the act each form names
+([`es/registers/short-forms/`](../evidence.md#e-es-registers-short-forms): in how many rulings, one ruling each). The table lists the forms
+printed in 50 rulings or more that name one act in four of five of them or more. «RIRPF» names the Reglamento of
+2007 in 5,401 rulings and the one of 2004 that it replaced (Real Decreto 1775/2004) in 854: the key names the
+one of 2007. Not listed: «IRPF», the tax's name, printed with the law and with its Reglamento; «RIS», printed with two
+Reglamentos of the corporate income tax in turn (Real Decreto 1777/2004 and Real Decreto 634/2015); «IAE» and
+«TAINSIAE», the Tarifas and the Instrucción of the business activity tax (Real Decreto Legislativo 1175/1990), whose
+parts are «reglas» and «epígrafes», not articles, and which have no row yet.
+
+| Short form | The act the rulings print beside it | Key |
+| --- | --- | --- |
+| LIRPF | Ley 35/2006, of the personal income tax | `es:l.2006.35` |
+| RIRPF | Real Decreto 439/2007, its Reglamento | `es:rirpf` |
+| LIS | Ley 27/2014, of the corporate income tax | `es:l.2014.27` |
+| TRLIS | Real Decreto Legislativo 4/2004, the texto refundido it replaced | `es:trlis` |
+| TRLITPAJD | Real Decreto Legislativo 1/1993, the transfer and stamp tax | `es:trlitpajd` |
+| TRLIRPF | Real Decreto Legislativo 3/2004, the texto refundido of the personal income tax | `es:trlirpf` |
+| LIVA | Ley 37/1992, of the value added tax | `es:l.1992.37` |
+| RIVA | Real Decreto 1624/1992, its Reglamento | `es:riva` |
+| RITPAJD | Real Decreto 828/1995, the Reglamento of the transfer and stamp tax | `es:ritpajd` |
+| TRLRHL | Real Decreto Legislativo 2/2004, local finances | `es:trlrhl` |
+| RISD | Real Decreto 1629/1991, the Reglamento of the inheritance and gift tax | `es:risd` |
+| RIIEE | Real Decreto 1165/1995, the Reglamento of the excise duties | `es:riiee` |
+| TRLIRNR | Real Decreto Legislativo 5/2004, the non-residents' income tax | `es:trlirnr` |
+| LISD | Ley 29/1987, of the inheritance and gift tax | `es:l.1987.29` |
+| RGAT | Real Decreto 1065/2007, the Reglamento of tax management and inspection | `es:rgat` |
+| LGT | Ley 58/2003, General Tributaria | `es:l.2003.58` |
+| LIP | Ley 19/1991, of the wealth tax | `es:l.1991.19` |
+
+Worked examples:
+
+| Citation | LexPin |
+| --- | --- |
+| Ley 35/2006, artículo 7, letra e) | `es:l.2006.35@2026-03-04/art_7/pnt_e` |
+| Reglamento del Impuesto sobre la Renta de las Personas Físicas, artículo 1 | `es:rirpf@2026-02-28/art_1` |
+| texto refundido de la Ley del Impuesto sobre la Renta de no Residentes, artículo 13, apartado 1, letra a) | `es:trlirnr@2023-05-25/art_13/par_1/pnt_a` |
+| Orden HFP/1335/2021, artículo 1, apartado 1 | `es:o.2021.hfp1335@2023-04-25/art_1/par_1` |
+| Ley 37/1992, artículo 84, apartado uno, número 2.º, letra a), the text in force from 1 January 2023 | `es:l.1992.37@2023-01-01/art_84/par_uno/pnt_2/pnt_a` |
+| Constitución Española, artículo 31, apartado 1, the text of 20 May 2026 | `es:ce@2026-05-20/art_31/par_1` |
+
+## History
+
+| Version | Date | Change |
+| --- | --- | --- |
+| v0 working draft | 30 November 2026 | First text. Six kinds of the State's acts, each named by the value of Spain's own table of the types of act (the table of Spain's ELI) and each from an act that a text held prints; the rule for an Orden's number from Spain's specification; three codes cited by a name; the types of the table and the cited names that have no kind yet. |
+| v0 working draft | 30 November 2026 | A seventh kind, `dgt-cv`: a Consulta vinculante of the Dirección General de Tributos, keyed from the number the ruling prints (V0009-11 is `es:dgt-cv.2011.9`; the year is the number's). The law of the value added tax is named by its number, `es:l.1992.37`, with a worked example. |
+| v0 working draft | 1 December 2026 | An act with no official number has a row by its name: the Constitution is `es:ce`. Its text is held (the consolidated text of the Boletín Oficial del Estado, edition `2026-05-20`), with a worked example. |
+| v0 working draft | 1 December 2026 | Eight kinds, each read from an act as the Boletín Oficial del Estado records it: `dl` and `d` (the State's Decreto-ley and Decreto), `dgt-res` (a Resolución with a number of the Dirección General de Tributos), four kinds of a Circular, one for each body that numbers its own (`bde-cir`, `cnmv-cir`, `cnmc-cir`, `cne-cir`), and `tc-sentencia` (a judgment of the Tribunal Constitucional). One rule gives each record its key. |
+| v0 working draft | 1 December 2026 | Navarra has two kinds under its own jurisdiction, `es-nc`: `lf` (Ley foral) and `dlf` (Decreto-ley foral), each read from the Boletín Oficial del Estado's own record of one act. The number is Navarra's own, by year: Ley Foral 12/1993 is `es-nc:lf.1993.12`, as the State's identifier of it has it (`eli/es-nc/lf/1993/11/15/12`). Of the table's types, eight stay with no kind (three of them Navarra's). A worked example. |
+| v0 working draft | 1 December 2026 | Navarra has a third kind, `dflg` (Decreto foral legislativo), read from the Boletín Oficial del Estado's own record of one: Decreto Foral Legislativo 1/2017 is `es-nc:dflg.2017.1`. Of the table's types, seven stay with no kind (two of them Navarra's). |
+| v0 working draft | 2 December 2026 | The kinds of Navarra leave this file: Navarra and the 16 other Autonomous Communities have a register of their own, `lexpin-register-es-regions.md`. This file holds the State's acts only. The paragraph on the table's 25 values no longer counts the regions' kinds. |
+| v0 working draft | 4 December 2026 | The count read every text held for Spain, in every format, the PDFs too: eight names more are open, each cite copied with its ruling; the rulings of the Tribunal Económico-Administrativo Central, the judgments of the Tribunal Supremo and of the Audiencia Nacional and a court's decree are outside version 0. |
+| v0 working draft | 4 December 2026 | Nine codes cited by a name have their rows, each keyed by the short name the tax administration prints beside its act and read from the journal's copy of that act (`es:riva`, `es:trlitpajd`, `es:ritpajd`, `es:risd`, `es:riiee`, `es:trlis`, `es:trlirpf`, `es:trlrhl`, `es:rgat`); a table of the short forms the rulings print, and the act each names. |
+| v0 working draft | 4 December 2026 | Five kinds of bodies that number their own documents: `aeat-ins` (an Instrucción of the tax agency's Dirección General), `aeat-gt-res` (a Resolución with a number of its Departamento de Gestión Tributaria) and `dgt-cir` (a Circular of the Dirección General de Tributos), each read from the journal's own record of one; `def-om` (the Ministerio de Defensa's Orden Ministerial) and `aeat-ni-ga` (the customs department's Nota informativa), each read from the copy its body publishes. The types `ins` and `cir` are no longer open: each one that a text cites has its body's kind. The «Carta Circular» of the Dirección General del Tesoro is open. |
+| v0 working draft | 4 December 2026 | `bde-mon-cir`: the Banco de España's Circular monetaria, a series of its own that its law names apart from its Circulares. Before, a «Circular monetaria número 1/1998» and a «Circular número 1/1998» would have had one key; the title now says which series. Fifteen records of the State's journal are held. |
+| v0 working draft | 4 December 2026 | The Norma Foral, a Diputación Foral's Decreto Foral and Álava's Decreto Normativo de Urgencia Fiscal have their kinds, each under its Historical Territory's own code in the register of Spain's regions (`es-vi`, `es-bi`, `es-ss`). Spain has 12 open names. |
+| v0 working draft | 4 December 2026 | The Decreto-ley of an Autonomous Community leaves the open names: a Community's own journal is a source for its own acts, so Andalucía of the cite (`es-an:dl.2010.4`), Castilla y León and the Región de Murcia have the kind `dl` in the register of Spain's regions, and the Statutes of seven Communities give them no Decreto-ley. |
+| v0 working draft | 4 December 2026 | `cgpj-reg`: the Reglamentos of the Consejo General del Poder Judicial, numbered by year, each printed inside the Acuerdo that approves it; the key's year and number are read from that Acuerdo's title, as the State journal's record of it prints it (two records held: the Reglamentos 2/2005 and 1/2010). The table's type `reg` is now a type that each body numbers apart, not open. |
+| v0 working draft | 4 December 2026 | The Resolución of a department of the Generalitat de Catalunya leaves the open names: Catalonia has the kind `res` in the register of Spain's regions, from the State journal's record of one with the State's identifier, so the cite is `es-ct:res.2006.uni53`. |
+| v0 working draft | 4 December 2026 | The Orden of a department of the Generalitat de Catalunya leaves the open names: Catalonia has the kind `o` in the register of Spain's regions, read from Catalonia's own journal, which gives the cited Orden its identifier (`eli/es-ct/o/2009/04/08/ecf183/dof`), so the cite is `es-ct:o.2009.ecf183`. |
+| v0 working draft | 5 December 2026 | Every worked example names its edition (LexPin v0, LEXPIN-4-01): the day the BOE's consolidated text of each act states (Ley 35/2006 `@2026-03-04`, the RIRPF `@2026-02-28`, the TRLIRNR `@2023-05-25`, Orden HFP/1335/2021 `@2023-04-25`). |

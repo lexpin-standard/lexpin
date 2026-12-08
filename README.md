@@ -11,6 +11,13 @@ eu:dir.2006.112@2025-04-14/art_54/par_1/sub_2    Directive 2006/112/EC, Article 
 ie:act.2010.31@2026-01-01/anx_2/par_9            Ireland's Act number 31 of 2010, Schedule 2, paragraph 9, revised to 1 January 2026
 ```
 
+The spec, its registers of acts and the list of the evidence they cite are in this repository (`spec/`) and on
+https://lexpin.org/spec/ ; https://lexpin.org checks one string. The text is under CC BY 4.0
+(`LICENSE-CC-BY-4.0`), the code and the vectors under the Apache License 2.0 (`LICENSE`).
+
+The package is not on npm. Install it from a tag of this repository: `npm install github:lexpin-standard/lexpin#v0.3.0`
+(npm builds it on install). It needs Node 20.19 or later.
+
 This package is the reference implementation of **step 1 of LexPin v0**: the string itself. It reads a string into
 its parts, writes the parts back to the one string, and refuses a string that is not well formed, with the name of
 the error. It does not know which acts exist. That is step 2, the registers.
@@ -23,7 +30,8 @@ It has no runtime dependency.
 |---|---|
 | `@lexpin-standard/lexpin` | `parseLegalRef`, `formatLegalRef`, `parseLegalWork` (an act key alone, `pt:civa`: it names an act, and is no reference), `parseLegalActKey`, `formatLegalActKey`, `legalRefLabel` (a printed label to its one written form), `legalRefWork`, `normaliseQuoteText`, `countQuote`, and the closed lists (`LEGAL_REF_KINDS`, `LEGAL_REF_ERRORS`, `LEGAL_REF_READINGS`). It loads no platform module, so it runs in a browser. |
 | `@lexpin-standard/lexpin/eu-official-ids` | `eliOf` and `celexOf`: the ELI and the CELEX number of a Directive, a Regulation or a Decision of the European Union, from its key. |
-| `@lexpin-standard/lexpin/quote-digest` | `quoteDigest`: the 16 characters after `#q=`. It needs the platform's SHA-256, so it is an entry of its own. |
+| `@lexpin-standard/lexpin/quote-digest` | `quoteDigest`: the 16 characters after `#q=`. It needs Node's SHA-256 (`node:crypto`), so it is an entry of its own. |
+| `@lexpin-standard/lexpin/fingerprint` | `quoteFingerprint`: the same 16 characters in a browser or in Node, with the words as hashed, `#q=` and the digest, and the id of the algorithm that made them (`QUOTE_DIGEST_ALGORITHM`, `lexpin-q1`: the one `#q=` names, in every version of LexPin, with its steps). `isQuoteDigest`: is a string the 16 characters after `#q=`? `compareQuote`: are these the words a fingerprint (`49f8bcb1cb1a761c`, `#q=49f8bcb1cb1a761c`) or a LexPin that ends in one was made from? Where there is none to compare with, `QUOTE_COMPARE_ERRORS` names the fault where it lies: `no_fingerprint` (a LexPin with no `#q=`), `not_a_lexpin` (with the reader's error and where it is), `not_a_fingerprint`. A match says the words are the same; whether they are at the place is the check's (clause 6.3). A later algorithm takes the next number, `lexpin-q2`, written `#q2=`; this version reads `#q=` only. It uses the Web Crypto API (`crypto.subtle`), which a browser gives a secure page only (https, or a page of your own machine) and Node from version 19; with none it throws `NoWebCryptoError` (in an older Node, `quoteDigest` makes the same digest). It loads no platform module. |
 | `@lexpin-standard/lexpin/cite` | `readCitations`: a text in, each citation it prints out, with its LexPin references or the reason it gives none (`CITATION_REASONS`). It reads the Portuguese and the English forms of a citation, in either order, and the Spanish, Irish, Polish, German, Maltese, Dutch, Italian and French ones («art. 53.º, n.º 2, do CIVA», «a alínea a) do n.º 2 do artigo 53.º», «point (a) of Article 2(1) of Directive 2006/112/EC», «au a du 1° du II de l'article 1517 du code général des impôts»), whatever the case, the full stops, the ordinal marks and the spaces. The caller passes the names and the kinds of act as data: the reader does not know which acts exist, and it never guesses (a year of two digits is refused unless the kind's data says how to read it). The words of a citation never say which text they mean, so the caller names the edition (`editionOf`, the edition in force on its document's day); with none, a citation gives the places it read (`edition_needed`, `places`) and no reference. Not read yet: the other languages' forms, an article inside an annex, a número and an alínea after commas with no word. It loads no platform module. |
 | `@lexpin-standard/lexpin/check` | `placeTextOf` and `quoteAtPlace`: the check of LexPin v0, clause 6. A reference in, the words of the place it names out (or the reason there are none, `PLACE_TEXT_ERRORS`, in the order the check refuses), and how often a quote is there. Given a day (`{ on: '2026-06-01' }`), it also says whether the edition was the act's text in force that day, by the edition's in-force period (`inForceOn`; `edition_not_in_force`, `in_force_not_known`), and names the period it used. The caller passes a library (`PlaceLibrary`): the kinds of act of each jurisdiction, the editions of each act and their texts, in one of three forms (`eu_articles`, `pt_civa_entries`, `whole`). The form `pt_civa_entries` is informative: it is the first resolver's own parse of Portugal's VAT Code (keys such as `art53.n2.a`, `art9.27`, `lista_I.2.27`), which no specification defines; another resolver binds `whole` or `eu_articles`. It reads no file and loads no platform module. |
 | `@lexpin-standard/lexpin/link` | `linkOf`, `refParamOf` and `LEXPIN_CHECK_ORIGIN`: the address of the LexPin site's check of one string (`https://lexpin.org/?ref=eu:dir.2006.112@2025-04-14/art_2`), and the string an address names. Only `%`, `&`, `#`, `+` and white space are escaped. Not part of the string's grammar. |
@@ -56,7 +64,10 @@ One list of the file, `unknown_act_kinds`, needs the registers of step 2: each o
 resolver that holds the registers refuses it.
 
 `vectors/in-force-vectors.json` holds the check with a day: an edition's in-force period and a day in, one of
-`in_force`, `edition_not_in_force` and `in_force_not_known` out, or the day refused when it is no calendar day.
+`in_force`, `edition_not_in_force` and `in_force_not_known` out, or the day refused when it is no calendar day. A
+period is certain up to its check day (`checkedOn`, LEXPIN-5-03) and no further: a last day not after it is final, a
+last day after it, or no check day, leaves a later day `in_force_not_known`; a judgment's period needs no check
+(`needsNoCheck`).
 
 ## Build and test
 
