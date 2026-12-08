@@ -256,21 +256,11 @@ export function parseLegalRef(input: string): LegalRefParse {
     lang = langText;
   }
 
-  const path: LegalRefSegment[] = [];
+  let path: LegalRefSegment[] = [];
   if (pathText !== null) {
-    if (pathText === '') return bad('path', pathText);
-    for (const part of pathText.split('/')) {
-      const under = part.indexOf('_');
-      if (under <= 0) return bad('path', part);
-      const kind = part.slice(0, under);
-      if (!isLegalRefKind(kind)) return bad('kind', kind);
-      const labels = part.slice(under + 1).split('..');
-      if (labels.length > 2) return bad('range', part);
-      if (!labels.every((l) => LABEL.test(l))) return bad('label', part);
-      if (COUNTED_LEGAL_REF_KINDS.has(kind) && !labels.every((l) => COUNT.test(l))) return bad('label', part);
-      if (labels.length === 2 && labels[0] === labels[1]) return bad('range', part);
-      path.push({ kind, label: labels[0]!, ...(labels.length === 2 ? { to: labels[1]! } : {}) });
-    }
+    const read = parseLegalPath(pathText);
+    if (!read.ok) return read;
+    path = read.path;
   }
   return {
     ok: true,
@@ -282,6 +272,32 @@ export function parseLegalRef(input: string): LegalRefParse {
       ...(quoteDigest !== undefined ? { quoteDigest } : {}),
     },
   };
+}
+
+export type LegalPathParse =
+  | { ok: true; path: LegalRefSegment[] }
+  | { ok: false; error: LegalRefError; at: string };
+
+/**
+ * Read the path part of a reference alone (`art_256/par_ii/pnt_3`, without the `/` that starts it): clause 4's
+ * segments, the same rules and errors as `parseLegalRef`. For a resolver that keys a text by its places.
+ */
+export function parseLegalPath(pathText: string): LegalPathParse {
+  if (pathText === '') return { ok: false, error: 'path', at: pathText };
+  const path: LegalRefSegment[] = [];
+  for (const part of pathText.split('/')) {
+    const under = part.indexOf('_');
+    if (under <= 0) return { ok: false, error: 'path', at: part };
+    const kind = part.slice(0, under);
+    if (!isLegalRefKind(kind)) return { ok: false, error: 'kind', at: kind };
+    const labels = part.slice(under + 1).split('..');
+    if (labels.length > 2) return { ok: false, error: 'range', at: part };
+    if (!labels.every((l) => LABEL.test(l))) return { ok: false, error: 'label', at: part };
+    if (COUNTED_LEGAL_REF_KINDS.has(kind) && !labels.every((l) => COUNT.test(l))) return { ok: false, error: 'label', at: part };
+    if (labels.length === 2 && labels[0] === labels[1]) return { ok: false, error: 'range', at: part };
+    path.push({ kind, label: labels[0]!, ...(labels.length === 2 ? { to: labels[1]! } : {}) });
+  }
+  return { ok: true, path };
 }
 
 /** Write a reference as its one string. Throws on a reference that the grammar does not take: a writer never emits one. */

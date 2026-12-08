@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import {
   COUNTED_LEGAL_REF_KINDS, LEGAL_REF_ERRORS, LEGAL_REF_KINDS, LEGAL_REF_READINGS, formatLegalRef, legalRefLabel, normaliseQuoteText,
-  parseLegalActKey, parseLegalRef, type LegalActKey, type LegalRef,
+  parseLegalActKey, parseLegalPath, parseLegalRef, type LegalActKey, type LegalRef,
 } from '../index.js';
 import { quoteDigest } from '../quoteDigest.js';
 
@@ -37,6 +37,24 @@ describe('LexPin v0, step 1: the conformance vectors', () => {
   it.each(vectors.valid.map((v) => [v.ref, v] as const))('reads and writes back: %s', (_ref, v) => {
     expect(parseLegalRef(v.ref)).toEqual({ ok: true, ref: v.parts });
     expect(formatLegalRef(v.parts)).toBe(v.ref);
+  });
+
+  it('a path read alone (`parseLegalPath`) is the path of the reference, and refused by the same error', () => {
+    const pathOf = (ref: string): string | null => {
+      const head = ref.split('#')[0]!.split('!')[0]!;
+      const slash = head.indexOf('/');
+      return slash < 0 ? null : head.slice(slash + 1);
+    };
+    for (const v of vectors.valid) {
+      const p = pathOf(v.ref);
+      if (p !== null) expect(parseLegalPath(p), v.ref).toEqual({ ok: true, path: v.parts.path });
+    }
+    const pathErrors = new Set(['path', 'kind', 'label', 'range']);
+    for (const v of vectors.invalid.filter((i) => pathErrors.has(i.error))) {
+      const p = pathOf(v.ref);
+      const whole = parseLegalRef(v.ref);
+      if (p !== null && !whole.ok) expect(parseLegalPath(p), v.ref).toEqual(whole);
+    }
   });
 
   it.each(vectors.invalid.map((v) => [v.ref === '' ? '(the empty string)' : v.ref, v] as const))('refuses: %s', (_ref, v) => {

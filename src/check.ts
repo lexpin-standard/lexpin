@@ -25,15 +25,26 @@
  *   - `pt_civa_entries` (entries keyed by article, número, alínea and sub-alínea, and by an item of a list or an
  *     annex): to the deepest of those the reference names. INFORMATIVE: this is the first resolver's own parse of
  *     Portugal's VAT Code (`art53.n2.a`, `art9.27`, `lista_I.2.27`), and no specification defines its keys. Another
- *     resolver binds `whole` or `eu_articles`. When a second act needs entries, the key grammar is written down and
- *     the form gets a name of no one act.
+ *     resolver binds `whole`, `eu_articles` or `path_entries`.
+ *   - `path_entries` (the entries form of no one act): each entry is keyed by its place, written as a LexPin path
+ *     (`art_256`, `art_256/par_ii/pnt_3`), so the key grammar is LexPin's own. Down the path while there are entries
+ *     at or under the place named so far (a place with no entry of its own and entries under it is passed through).
+ *     A segment of a kind that no entry at that level has (a container before an article, a sentence, the words
+ *     before a list) stops the narrowing, so the text stays at the last place found; a segment of a kind the entries
+ *     have there, with a label none of them has, is not in the text, except under a place whose parts the binder could
+ *     not all key (`partsNotAllKeyed`): there it stops the narrowing too.
  *   - `whole` (an act kept as one text): the whole text, `narrowedBy` 0. The place is not checked: never a false
  *     "not in text". An edition that holds only one place of an act (`holdsOnly`) answers for that place and refuses
  *     any other.
+ * A COPY OF SOME PLACES. An edition whose text holds only some places of the act, each whole (`holdsOnlyPlaces`: the
+ * articles a parse kept), refuses a path that is not one of them nor inside one (the act as a whole, a place that
+ * holds one of them, a range) as `place_not_on_disk`, never as `place_not_in_text`: the place may be in the law and
+ * not in the copy. A container the held places do not write (LEXPIN-4-14: an article numbered across the act may be
+ * written with its chapter) is left out of the path for this; the container is not checked (`narrowedBy` 0).
  * A place that the form reaches and does not have is an ERROR (`place_not_in_text`). A deeper segment the form does
  * not reach (a sentence, a sub-paragraph) is not an error: the text stays at the last place found.
  */
-import { countQuote, legalRefWork, parseLegalActKey, type LegalQuote, type LegalRef, type LegalRefSegment } from './legalRef.js';
+import { countQuote, legalRefWork, parseLegalActKey, parseLegalPath, type LegalQuote, type LegalRef, type LegalRefSegment } from './legalRef.js';
 
 /** Why a place has no text. A closed list, in the order the check refuses. */
 export const PLACE_TEXT_ERRORS = Object.freeze([
@@ -43,7 +54,7 @@ export const PLACE_TEXT_ERRORS = Object.freeze([
   'act_not_in_register',
   /** The reference names an edition the register does not hold. */
   'edition_not_in_register',
-  /** The edition holds only one place of the act, and the reference names another. */
+  /** The edition holds only one place of the act, or only some places, and the path is not one of them nor inside one. */
   'place_not_on_disk',
   /** The parsed text reaches this depth and has no such place. */
   'place_not_in_text',
@@ -96,10 +107,43 @@ export function isCivaEntriesText(v: unknown): v is CivaEntriesText {
   return isRecord(v) && isParts(v.entries);
 }
 
+/**
+ * The form `path_entries`: `{ entries: { 'art_256': ..., 'art_256/par_ii': ..., 'art_256/par_ii/pnt_3': ... } }`. Each
+ * key is a place written as a LexPin path (clause 4's segments, no range); an entry holds its own words only (its
+ * parts are entries of their own).
+ *
+ * WHAT A BINDER MUST KEEP. The entries are read in the order their keys are written, and a binder writes them in the
+ * act's order (a JSON reader that does not keep the order of an object's keys cannot bind this form). Where some
+ * parts of a kind are entries under a place, the check takes every part of that kind under it to be one: a label
+ * none of them has is `place_not_in_text`. A part the binder could not key (a mark of no sort, a range or a list of
+ * marks, two parts under one place that print the same label: neither of the two is keyed, as the label does not tell
+ * them apart) has its words kept under a place that has a key; that place is then listed in `partsNotAllKeyed`, and
+ * a label not found under it stops the narrowing there, never refused.
+ */
+export interface PathEntriesText {
+  entries: Readonly<Record<string, ParsedPart>>;
+  /** The places (`''` for the top) under which not every part is an entry of its own. */
+  partsNotAllKeyed?: readonly string[];
+}
+
+/** A key of `path_entries`, or a held place (`holdsOnlyPlaces`): a path of clause 4, with no range. */
+function isPathKey(key: string): boolean {
+  const read = parseLegalPath(key);
+  return read.ok && read.path.every((s) => s.to === undefined);
+}
+
+/** A parsed text of the form `path_entries`, as the check reads it: every key a path. */
+export function isPathEntriesText(v: unknown): v is PathEntriesText {
+  return isRecord(v) && isParts(v.entries) && Object.keys(v.entries).every(isPathKey)
+    && (v.partsNotAllKeyed === undefined
+      || (Array.isArray(v.partsNotAllKeyed) && v.partsNotAllKeyed.every((p) => typeof p === 'string' && (p === '' || isPathKey(p)))));
+}
+
 /** The text of an edition, in the form the check narrows. Each is read only when it is needed. */
 export type EditionForm =
   | { form: 'eu_articles'; parsed: () => EuArticlesText; annexesWithPoints?: readonly string[] }
   | { form: 'pt_civa_entries'; parsed: () => CivaEntriesText }
+  | { form: 'path_entries'; parsed: () => PathEntriesText }
   | { form: 'whole' };
 
 /** One edition of an act, as a library gives it. */
@@ -111,6 +155,15 @@ export interface LibraryEdition {
   form: EditionForm;
   /** Set when the edition holds only one place of the act: that place's path (`art_9/par_1`). */
   holdsOnly?: string;
+  /**
+   * Set when the edition's text holds only some places of the act, each whole: their paths (`art_256`, `art_l112-2`).
+   * A path that is not one of them nor inside one (the act as a whole, a place that holds one of them, a range) is not
+   * on disk (`place_not_on_disk`); a path inside one is read by the form (a container the held places do not write is
+   * left out first, LEXPIN-4-14). At least one place, each a path with no range, and not with `holdsOnly`: the check
+   * throws a `TypeError` otherwise (a fault of the library, not an answer). Each is a place the form reaches: a held
+   * place the text lacks is answered `place_not_in_text`, so the library keeps the list and the text together.
+   */
+  holdsOnlyPlaces?: readonly string[];
   /**
    * The days its words were the act's text in force (LEXPIN-5-03). `none`: a correction replaced it from its own first
    * day. Not set: the library states no period, so a check with a day answers `in_force_not_known`.
@@ -281,6 +334,72 @@ function narrowCivaEntries(parsedOf: () => CivaEntriesText, segments: readonly L
 }
 
 /**
+ * `path_entries`: down the path while entries are keyed at or under the place so far. At each level, the kinds of the
+ * entries there say what the form reaches: a segment of another kind (or a range) stops the narrowing, and a segment
+ * of a kind they have, with a label none of them has, is not in the text (under a place of `partsNotAllKeyed`, it
+ * stops the narrowing).
+ */
+function narrowPathEntries(parsedOf: () => PathEntriesText, segments: readonly LegalRefSegment[], whole: () => string): Narrowed {
+  if (segments.length === 0) return { text: whole(), narrowedBy: 0 };
+  const { entries, partsNotAllKeyed = [] } = parsedOf();
+  const keys = Object.keys(entries);
+  /** The segments right under a place ('' for the top), as `kind_label`. */
+  const childrenOf = (key: string): string[] => {
+    const prefix = key === '' ? '' : `${key}/`;
+    const depth = key === '' ? 0 : key.split('/').length;
+    return [...new Set(keys.filter((k) => k.startsWith(prefix) && k.split('/').length > depth).map((k) => k.split('/')[depth]!))];
+  };
+  let key = '';
+  let narrowedBy = 0;
+  for (const segment of segments) {
+    const children = childrenOf(key);
+    if (segment.to !== undefined || !children.some((c) => c.startsWith(`${segment.kind}_`))) break;
+    const next = `${segment.kind}_${segment.label}`;
+    if (!children.includes(next)) {
+      if (partsNotAllKeyed.includes(key)) break;
+      return { error: 'place_not_in_text', at: segmentText(segment) };
+    }
+    key = key === '' ? next : `${key}/${next}`;
+    narrowedBy++;
+  }
+  if (narrowedBy === 0) return { text: whole(), narrowedBy: 0 };
+  const text = keys.filter((k) => k === key || k.startsWith(`${key}/`)).map((k) => entries[k]!.content).join('\n');
+  return { text, narrowedBy };
+}
+
+/** The kinds of a container (LEXPIN-4-14). */
+const CONTAINER_KINDS: ReadonlySet<string> = new Set(['part', 'tit', 'cpt', 'sct', 'ssct']);
+const isContainer = (segment: string): boolean => CONTAINER_KINDS.has(segment.slice(0, segment.indexOf('_')));
+
+/**
+ * A path's segments as a held place writes them: its leading containers left out, unless the held place starts with
+ * one (LEXPIN-4-14: an article numbered across the act is written without its chapter, and with it the reference is
+ * still valid).
+ */
+function asHeldPlacesWrite(named: readonly string[], held: readonly string[]): readonly string[] {
+  if (held.length > 0 && isContainer(held[0]!)) return named;
+  const first = named.findIndex((s) => !isContainer(s));
+  return first < 0 ? [] : named.slice(first);
+}
+
+/** Whether a path is a held place or a place under one (`holdsOnlyPlaces`), and whether a container was left out. */
+function underAHeldPlace(path: readonly LegalRefSegment[], held: readonly string[]): { under: boolean; containerLeftOut: boolean } {
+  const named = path.map(segmentText);
+  let containerLeftOut = false;
+  const under = held.some((place) => {
+    const parts = place.split('/');
+    const read = asHeldPlacesWrite(named, parts);
+    const hit = read.length >= parts.length && parts.every((p, i) => read[i] === p);
+    if (hit && read.length < named.length) containerLeftOut = true;
+    return hit;
+  });
+  return { under, containerLeftOut };
+}
+
+/** The held-place lists already read (a library keeps one list per edition; each is read once). */
+const HELD_LISTS_READ = new WeakSet<readonly string[]>();
+
+/**
  * The kind of a numbered act key when its jurisdiction has a closed list of kinds and the kind is not in it; null
  * otherwise (a code cited by a name, a kind of the list, a jurisdiction with no list of kinds).
  */
@@ -301,18 +420,37 @@ export function placeTextOf(ref: LegalRef, library: PlaceLibrary, options: Place
   if (edition === 'act_not_in_register') return { ok: false, error: 'act_not_in_register', at: work };
   if (edition === 'edition_not_in_register') return { ok: false, error: 'edition_not_in_register', at: ref.edition };
 
+  if (edition.holdsOnlyPlaces !== undefined) {
+    if (edition.holdsOnly !== undefined) throw new TypeError(`${work}@${edition.id}: holdsOnly and holdsOnlyPlaces are both set`);
+    if (!HELD_LISTS_READ.has(edition.holdsOnlyPlaces)) {
+      if (edition.holdsOnlyPlaces.length === 0) throw new TypeError(`${work}@${edition.id}: holdsOnlyPlaces is empty`);
+      const wrong = edition.holdsOnlyPlaces.find((p) => !isPathKey(p));
+      if (wrong !== undefined) throw new TypeError(`${work}@${edition.id}: a held place is not a path with no range: "${wrong}"`);
+      HELD_LISTS_READ.add(edition.holdsOnlyPlaces);
+    }
+  }
+  const held = edition.holdsOnlyPlaces === undefined ? null : underAHeldPlace(ref.path, edition.holdsOnlyPlaces);
   let narrowed: Narrowed;
   if (edition.holdsOnly !== undefined) {
-    const held = edition.holdsOnly.split('/');
-    const named = ref.path.slice(0, held.length).map(segmentText);
-    if (named.length < held.length || named.some((s, i) => s !== held[i])) {
-      return { ok: false, error: 'place_not_on_disk', at: ref.path.map(segmentText).join('/') };
+    const place = edition.holdsOnly.split('/');
+    const named = ref.path.map(segmentText);
+    const read = asHeldPlacesWrite(named, place);
+    if (read.length < place.length || place.some((p, i) => read[i] !== p)) {
+      return { ok: false, error: 'place_not_on_disk', at: named.join('/') };
     }
-    narrowed = { text: edition.whole(), narrowedBy: held.length };
+    // A container left out is not checked: the place is then not narrowed (LEXPIN-4-14).
+    narrowed = { text: edition.whole(), narrowedBy: read.length < named.length ? 0 : place.length };
+  } else if (held !== null && !held.under) {
+    return { ok: false, error: 'place_not_on_disk', at: ref.path.map(segmentText).join('/') };
+  } else if (held !== null && held.containerLeftOut) {
+    // A container left out is not checked: the place is then not narrowed (LEXPIN-4-14).
+    narrowed = { text: edition.whole(), narrowedBy: 0 };
   } else if (edition.form.form === 'eu_articles') {
     narrowed = narrowEuArticles(edition.form.parsed, ref.path, edition.whole, edition.form.annexesWithPoints ?? []);
   } else if (edition.form.form === 'pt_civa_entries') {
     narrowed = narrowCivaEntries(edition.form.parsed, ref.path, edition.whole);
+  } else if (edition.form.form === 'path_entries') {
+    narrowed = narrowPathEntries(edition.form.parsed, ref.path, edition.whole);
   } else {
     narrowed = { text: edition.whole(), narrowedBy: 0 };
   }

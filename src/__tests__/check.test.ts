@@ -8,7 +8,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  PLACE_TEXT_ERRORS, actKindNotInRegister, annexPointsOf, inForceOn, isCivaEntriesText, isEuArticlesText, placeTextOf, quoteAtPlace,
+  PLACE_TEXT_ERRORS, actKindNotInRegister, annexPointsOf, inForceOn, isCivaEntriesText, isEuArticlesText, isPathEntriesText, placeTextOf, quoteAtPlace,
   type LibraryEdition, type PlaceLibrary,
 } from '../check.js';
 import { parseLegalRef, type LegalRef } from '../legalRef.js';
@@ -54,6 +54,79 @@ const CIVA: LibraryEdition = {
 };
 const WHOLE: LibraryEdition = { id: 'orig', whole: () => 'Artigo 1.º Um texto. Artigo 2.º Outro.', form: { form: 'whole' } };
 const ONE_PLACE: LibraryEdition = { id: '2024-01-01', whole: () => 'Artículo 9, apartado uno.', form: { form: 'whole' }, holdsOnly: 'art_9/par_uno' };
+/** A code kept as entries keyed by their places (`path_entries`), as a parse of the whole act. */
+const WHOLE_CODE: LibraryEdition = {
+  id: '2026-12-07',
+  whole: () => 'the two articles kept',
+  form: {
+    form: 'path_entries',
+    parsed: () => ({
+      entries: {
+        art_256: { content: 'Article 256' },
+        'art_256/par_i': { content: 'I. Sont soumises à la taxe les livraisons.' },
+        'art_256/par_ii': { content: 'II. Est assimilé à une livraison :' },
+        'art_256/par_ii/pnt_1': { content: '1° Le transfert.' },
+        'art_256/par_ii/pnt_3': { content: '3° La remise.' },
+        'art_l112-2': { content: "L'entreprise s'entend de l'entité." },
+      },
+    }),
+  },
+};
+/** The same entries, as a parse that kept only those two articles of the code: another article is not on disk. */
+const CODE: LibraryEdition = { ...WHOLE_CODE, id: '2027-01-01', holdsOnlyPlaces: ['art_256', 'art_l112-2'] };
+/**
+ * A parse that could not key one part of article 257 (a mark printed «1 ter», of no sort): its words are kept in the
+ * article, which is listed as a place whose parts are not all keyed.
+ */
+const FOLDED_CODE: LibraryEdition = {
+  id: '2025-01-01',
+  whole: () => 'article 257',
+  form: {
+    form: 'path_entries',
+    parsed: () => ({
+      entries: {
+        art_257: { content: 'Article 257\n1 ter Une partie sans sorte.' },
+        'art_257/par_1': { content: '1. Premier.' },
+        'art_257/par_2': { content: '2. Deuxième.' },
+        'art_257/par_2/pnt_a': { content: 'a) Un point.' },
+      },
+      partsNotAllKeyed: ['art_257'],
+    }),
+  },
+};
+/** A parse that could not key an article (its number gives no label): the top is a place whose parts are not all keyed. */
+const TOP_FOLDED: LibraryEdition = {
+  id: '2025-01-02',
+  whole: () => 'Article 1\nArticle sans numéro',
+  form: { form: 'path_entries', parsed: () => ({ entries: { art_1: { content: 'Article 1' } }, partsNotAllKeyed: [''] }) },
+};
+/**
+ * Two parts of article 300 print the same mark «2°» (and the second has a «b)»): neither is keyed, as the label does
+ * not tell them apart, so their words are kept in the article.
+ */
+const TWINS: LibraryEdition = {
+  id: '2025-01-03',
+  whole: () => 'article 300',
+  form: {
+    form: 'path_entries',
+    parsed: () => ({
+      entries: {
+        art_300: { content: 'Article 300\n2° Le premier deuxième.\n2° Le second deuxième.\nb) Son point b.' },
+        'art_300/pnt_1': { content: '1° Le premier.' },
+        'art_300/pnt_3': { content: '3° Le troisième.' },
+      },
+      partsNotAllKeyed: ['art_300'],
+    }),
+  },
+};
+/** Copies that hold two articles next to each other, and one paragraphe of an article. */
+const NEXT_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2027-01-02', holdsOnlyPlaces: ['art_256', 'art_257'] };
+const PART_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2027-01-03', holdsOnlyPlaces: ['art_256/par_ii'] };
+/** A library edition that is not well made: each throws, as a fault of the library. */
+const BOTH_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2020-01-01', holdsOnly: 'art_256', holdsOnlyPlaces: ['art_256'] };
+const NONE_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2020-01-02', holdsOnlyPlaces: [] };
+const BAD_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2020-01-03', holdsOnlyPlaces: ['art_L256'] };
+const RANGE_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2020-01-04', holdsOnlyPlaces: ['art_256..257'] };
 /** A text that a rectification replaced from its own first day: it has no period. */
 const RECTIFIED: LibraryEdition = { ...WHOLE, period: 'none' };
 
@@ -62,6 +135,7 @@ const LIBRARY: PlaceLibrary = {
   editionOf: (work, edition) => {
     const editions: Record<string, LibraryEdition[]> = {
       'eu:dir.2006.112': [DIRECTIVE], 'pt:civa': [CIVA], 'pt:dl.2008.102': [WHOLE], 'es:l.1992.37': [ONE_PLACE],
+      'fr:cibs': [CODE, WHOLE_CODE, FOLDED_CODE, TOP_FOLDED, TWINS, NEXT_HELD, PART_HELD, BOTH_HELD, NONE_HELD, BAD_HELD, RANGE_HELD],
       'pt:lei.2020.1': [RECTIFIED, { ...WHOLE, id: '2021-01-01', period: { from: '2021-01-06' } }],
     };
     const all = editions[work];
@@ -127,6 +201,95 @@ describe('how far a place is narrowed', () => {
 
   it('an edition that holds one place answers for that place', () => {
     expect(place('es:l.1992.37@2024-01-01/art_9/par_uno/pnt_1')).toMatchObject({ ok: true, narrowedBy: 2 });
+  });
+
+  it('entries keyed by their places (`path_entries`): to the deepest place that has an entry, its parts with it', () => {
+    expect(place('fr:cibs@2026-12-07/art_256')).toMatchObject({
+      ok: true, narrowedBy: 1,
+      text: 'Article 256\nI. Sont soumises à la taxe les livraisons.\nII. Est assimilé à une livraison :\n1° Le transfert.\n3° La remise.',
+    });
+    expect(place('fr:cibs@2026-12-07/art_256/par_ii')).toMatchObject({ ok: true, narrowedBy: 2, text: 'II. Est assimilé à une livraison :\n1° Le transfert.\n3° La remise.' });
+    expect(place('fr:cibs@2026-12-07/art_256/par_ii/pnt_3')).toMatchObject({ ok: true, narrowedBy: 3, text: '3° La remise.' });
+  });
+
+  it('`path_entries`: a label the entries do not have at a level they reach is not in the text', () => {
+    expect(place('fr:cibs@2026-12-07/art_256/par_ii/pnt_2')).toEqual({ ok: false, error: 'place_not_in_text', at: 'pnt_2' });
+    expect(place('fr:cibs@2026-12-07/art_256/par_iii')).toEqual({ ok: false, error: 'place_not_in_text', at: 'par_iii' });
+    expect(place('fr:cibs@2026-12-07/art_257')).toEqual({ ok: false, error: 'place_not_in_text', at: 'art_257' });
+  });
+
+  it('`path_entries`: a kind no entry has at that level, or a range, is not reached: the text stays at the last place found', () => {
+    // The article has entries of kind `par` only: the words before them (`int`) are not cut out.
+    expect(place('fr:cibs@2026-12-07/art_256/int_1')).toMatchObject({ ok: true, narrowedBy: 1 });
+    // An article kept as one entry: its paragraph is not cut out, and never "not in text".
+    expect(place('fr:cibs@2026-12-07/art_l112-2/par_1')).toMatchObject({ ok: true, narrowedBy: 1, text: "L'entreprise s'entend de l'entité." });
+    expect(place('fr:cibs@2026-12-07/art_256/par_i..ii')).toMatchObject({ ok: true, narrowedBy: 1 });
+  });
+
+  it('a copy of some places (`holdsOnlyPlaces`): a path under none of them is not on disk, never "not in text"', () => {
+    expect(place('fr:cibs@2027-01-01/art_256/par_ii/pnt_1')).toMatchObject({ ok: true, narrowedBy: 3, text: '1° Le transfert.' });
+    expect(place('fr:cibs@2027-01-01/art_257')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'art_257' });
+    // The act as a whole is not on disk either: the copy holds two of its articles.
+    expect(place('fr:cibs@2027-01-01')).toEqual({ ok: false, error: 'place_not_on_disk', at: '' });
+    // Under a held place, the form decides: a label it reaches and does not have is not in the text.
+    expect(place('fr:cibs@2027-01-01/art_256/par_ii/pnt_2')).toEqual({ ok: false, error: 'place_not_in_text', at: 'pnt_2' });
+  });
+
+  it('a held place is held whole: a range over held places and a place that holds one are not on disk', () => {
+    // Both articles are held, each whole: a range over them is still not a held place.
+    expect(place('fr:cibs@2027-01-02/art_256')).toMatchObject({ ok: true, narrowedBy: 1 });
+    expect(place('fr:cibs@2027-01-02/art_256..257')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'art_256..257' });
+    // Only a paragraphe of article 256 is held: the article that holds it is not on disk, a point under it is read.
+    expect(place('fr:cibs@2027-01-03/art_256')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'art_256' });
+    expect(place('fr:cibs@2027-01-03/art_256/par_i')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'art_256/par_i' });
+    expect(place('fr:cibs@2027-01-03/art_256/par_ii/pnt_1')).toMatchObject({ ok: true, narrowedBy: 3, text: '1° Le transfert.' });
+    // `art_25` is no prefix of `art_256`: segments are compared whole.
+    expect(place('fr:cibs@2027-01-01/art_25')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'art_25' });
+  });
+
+  it('a container the held places do not write is left out (LEXPIN-4-14): the reference is valid, the container not checked', () => {
+    expect(place('fr:cibs@2027-01-01/cpt_2/art_256')).toEqual({ ok: true, text: 'the two articles kept', edition: '2027-01-01', narrowedBy: 0 });
+    expect(place('fr:cibs@2027-01-01/tit_1/cpt_2/art_256/par_ii')).toMatchObject({ ok: true, narrowedBy: 0 });
+    // The article under the container is still one the copy holds, or not on disk; a container alone holds the act's places.
+    expect(place('fr:cibs@2027-01-01/cpt_2/art_257')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'cpt_2/art_257' });
+    expect(place('fr:cibs@2027-01-01/cpt_2')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'cpt_2' });
+    // The same for an edition that holds one place only.
+    expect(place('es:l.1992.37@2024-01-01/tit_1/art_9/par_uno')).toMatchObject({ ok: true, narrowedBy: 0 });
+    expect(place('es:l.1992.37@2024-01-01/tit_1/art_10')).toEqual({ ok: false, error: 'place_not_on_disk', at: 'tit_1/art_10' });
+  });
+
+  it('a library that states its held places wrongly is a fault, not an answer: the check throws', () => {
+    expect(() => place('fr:cibs@2020-01-01/art_256')).toThrow(/holdsOnly and holdsOnlyPlaces are both set/);
+    expect(() => place('fr:cibs@2020-01-02/art_256')).toThrow(/holdsOnlyPlaces is empty/);
+    expect(() => place('fr:cibs@2020-01-03/art_256')).toThrow(/a held place is not a path with no range: "art_L256"/);
+    expect(() => place('fr:cibs@2020-01-04/art_256')).toThrow(/a held place is not a path with no range: "art_256..257"/);
+    // A fault is a TypeError, every time it is asked (the list is not taken as read after a throw).
+    expect(() => place('fr:cibs@2020-01-03/art_256')).toThrow(TypeError);
+  });
+
+  it('`path_entries`: under a place whose parts are not all keyed, a label not found stops the narrowing, never refused', () => {
+    // «1 ter» could not be keyed: its words are in the article, so a path to it is answered at the article.
+    expect(place('fr:cibs@2025-01-01/art_257/par_1-ter')).toMatchObject({ ok: true, narrowedBy: 1 });
+    expect((place('fr:cibs@2025-01-01/art_257/par_1-ter') as { text: string }).text).toContain('1 ter Une partie sans sorte.');
+    // The parts that were keyed are still cut out, and the listed place covers itself only, not its parts.
+    expect(place('fr:cibs@2025-01-01/art_257/par_2')).toMatchObject({ ok: true, narrowedBy: 2, text: '2. Deuxième.\na) Un point.' });
+    expect(place('fr:cibs@2025-01-01/art_257/par_2/pnt_b')).toEqual({ ok: false, error: 'place_not_in_text', at: 'pnt_b' });
+    expect(place('fr:cibs@2025-01-01/art_258')).toEqual({ ok: false, error: 'place_not_in_text', at: 'art_258' });
+  });
+
+  it('`path_entries`: the top listed (an article not keyed): an article not found is answered by the whole text', () => {
+    expect(place('fr:cibs@2025-01-02/art_2')).toEqual({ ok: true, text: 'Article 1\nArticle sans numéro', edition: '2025-01-02', narrowedBy: 0 });
+    expect(place('fr:cibs@2025-01-02/art_1')).toMatchObject({ ok: true, narrowedBy: 1, text: 'Article 1' });
+  });
+
+  it('`path_entries`: two parts that print one label are neither keyed: a path to either, or under either, is answered at their place', () => {
+    const second = place('fr:cibs@2025-01-03/art_300/pnt_2');
+    expect(second).toMatchObject({ ok: true, narrowedBy: 1 });
+    expect((second as { text: string }).text).toContain('2° Le premier deuxième.');
+    expect((second as { text: string }).text).toContain('2° Le second deuxième.');
+    expect(place('fr:cibs@2025-01-03/art_300/pnt_2/pnt_b')).toMatchObject({ ok: true, narrowedBy: 1 });
+    expect(quoteAtPlace(ref('fr:cibs@2025-01-03/art_300/pnt_2'), { exact: 'Le second deuxième.' }, LIBRARY)).toMatchObject({ ok: true, count: 1, narrowedBy: 1 });
+    expect(place('fr:cibs@2025-01-03/art_300/pnt_3')).toMatchObject({ ok: true, narrowedBy: 2, text: '3° Le troisième.' });
   });
 });
 
@@ -217,6 +380,20 @@ describe('the shapes of the parsed texts', () => {
     expect(isEuArticlesText({ annexes: {} })).toBe(false);
     expect(isCivaEntriesText({ entries: { 'art1.n1': { content: 'x' } } })).toBe(true);
     expect(isCivaEntriesText({ entries: [] })).toBe(false);
+    expect(isPathEntriesText({ entries: { art_256: { content: 'x' }, 'art_256/par_ii/pnt_3': { content: 'y' }, 'anx_ii/pnt_1': { content: 'z' } } })).toBe(true);
+    // Every key a path: kinds of LexPin, each with a label, no range.
+    expect(isPathEntriesText({ entries: { art256: { content: 'x' } } })).toBe(false);
+    expect(isPathEntriesText({ entries: { xyz_1: { content: 'x' } } })).toBe(false);
+    expect(isPathEntriesText({ entries: { 'art_1/par_': { content: 'x' } } })).toBe(false);
+    expect(isPathEntriesText({ entries: { 'art_1..3': { content: 'x' } } })).toBe(false);
+    // A label is clause 4's: lower case, no space, no `_`; a counted kind's label is a number.
+    expect(isPathEntriesText({ entries: { 'art_L112-2': { content: 'x' } } })).toBe(false);
+    expect(isPathEntriesText({ entries: { 'art_1 bis': { content: 'x' } } })).toBe(false);
+    expect(isPathEntriesText({ entries: { 'art_1/sub_a': { content: 'x' } } })).toBe(false);
+    // The places whose parts are not all keyed: '' (the top) or paths.
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x' } }, partsNotAllKeyed: ['', 'art_1'] })).toBe(true);
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x' } }, partsNotAllKeyed: ['art_X'] })).toBe(false);
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x' } }, partsNotAllKeyed: 'art_1' })).toBe(false);
   });
 
   it('an annex\'s points end where a number repeats (the footnotes) and at a ruled line', () => {

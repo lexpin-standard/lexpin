@@ -100,6 +100,28 @@ is on disk.
 | `fr:cmf` | Code monétaire et financier |
 | `fr:css` | Code de la sécurité sociale |
 
+An article's parts. LexPin's convention for France, read from the State's drafting guides (the copies and the words:
+[`fr/registers/article-parts/SOURCES.md`](../evidence.md#e-fr-registers-article-parts-sources-md)). The mark of a part gives its sort. The National
+Assembly's guide sets apart the structures that are not part of an enumeration announced by a «chapeau», marked I. –,
+A. –, 1., a., and the terms of such an enumeration, marked 1°, a), then dashes. So a mark with a full stop is a
+structure, and a mark with `°` or a bracket is a term. The sort is read from the mark alone: a list that a «chapeau»
+announces but that the code prints «a.», «b.» (the Code général des impôts, article 279) is written by its marks. The
+place of a part gives its kind (Table 1: `par` is the article's own division, `pnt` a labelled item at any depth): a
+structure right under the article is `par`; a term, and any part under another part, is `pnt`. The Senate's ladder
+also has two levels under the article («Article / Paragraphe (I, II...) / A, 1°, a / Alinéa / Phrase»). So a
+reference needs the printed mark of a part right under the article (as its label does, Annex A), and nothing more. A
+part put in later keeps the code's Latin word and letters, and the label rule (Annex A) writes them: «II bis.» is
+`par_ii-bis`, «1° bis» is `pnt_1-bis`, «1 bis A bis.» is `par_1-bis-a-bis`. The law cites a part from the inside out
+(«le 2° du II de l'article 14»); a reference writes it from the outside in (`art_14/par_ii/pnt_2`). An «alinéa» is,
+in the words of the Guide de légistique's fiche on the division of a text, every line, whether a mark, a dash or
+nothing starts it, and it is «rattaché au niveau de subdivision le plus précis dont on est certain qu'il fait partie»:
+the alinéa that follows the last term «2o» of a I is «le dernier alinéa du I», not «le second alinéa du 2o». A
+reference counts it so, as `sub`, and a sentence (a «phrase») as `snt` (LEXPIN-4-13). Until 2000 the regulatory texts
+counted a new alinéa only at a new line after a full stop, both counts still stand in texts of either time, and the
+fiche names the Code général des impôts among the texts too large to revise: in such a text a count by alinéa holds
+only in the text it was counted in. A range or a list of marks («1° à 3°») and two marks printed as one («4.1°») give
+no label: a reference names each part by its own mark.
+
 Worked examples:
 
 | The French text | LexPin |
@@ -111,6 +133,9 @@ Worked examples:
 | «l'article 293 B du code général des impôts» | `fr:cgi@2026-07-29/art_293-b` |
 | «l'article 57 de l'annexe II au code général des impôts» (cited in annexe IV) | `fr:cgi-annexe-2@2026-07-29/art_57` |
 | «l'article L221-9 du code des relations entre le public et l'administration» | `fr:crpa@2026-05-28/art_l221-9` |
+| «le 1° du II de l'article 150 U du code général des impôts» (Conseil d'État, 15 December 2025, n° 496235; the reference names the edition the register holds) | `fr:cgi@2026-07-29/art_150-u/par_ii/pnt_1` |
+| «au A du I bis de l'article 293 B» (the Code général des impôts, article 293 D) | `fr:cgi@2026-07-29/art_293-b/par_i-bis/pnt_a` |
+| «du a de l'article 279 du code général des impôts» (annexe IV, article 30; article 279 announces its list with a «chapeau» and prints «a.») | `fr:cgi@2026-07-29/art_279/par_a` |
 
 ## History
 
@@ -119,3 +144,4 @@ Worked examples:
 | v0 working draft | 2 December 2026 | Written: seven kinds, each a sort of the State's legal database, held against article L221-9 of the Code des relations entre le public et l'administration; the key rule for a numbered act and for an act with no number (LEXPIN-4-08); the other administrative acts open; thirteen codes cited by a name, the Code général des impôts and its four annexes among them; French as the default language. The facts: [`fr/registers/act-kinds/`](../evidence.md#e-fr-registers-act-kinds). |
 | v0 working draft | 4 December 2026 | Two kinds of a body that numbers its own documents and publishes them itself: `anc-reglement` and `anc-avis`, the regulations and the opinions of the Autorité des normes comptables, each keyed by the number the body prints («Règlement N° 2025-03 du 4 avril 2025» is `fr:anc-reglement.2025.3`), read from the copies on the body's own site. |
 | v0 working draft | 5 December 2026 | Every worked example names its edition (LexPin v0, LEXPIN-4-01): the day of the last change that Légifrance prints for each text, or `@orig` for the arrêté of 8 September 2025. |
+| v0 working draft | 8 December 2026 | An article's parts, LexPin's convention read from the State's drafting guides: the mark gives the sort (the National Assembly's guide: a structure I. –, A. –, 1., a.; a term of an enumeration announced by a «chapeau» 1°, a)), read from the mark alone, and the place gives the kind (Table 1): a structure right under the article is `par`, a term and any part under another part is `pnt`; the Senate's ladder also has two levels. Latin words and letters of parts put in later by the label rule; an «alinéa» is every line, tied to the most precise part it is certain to be part of (the fiche's words and example), and the Code général des impôts's older count named; a range, a list or two marks in one give no label. Three worked examples: «le 1° du II de l'article 150 U», «au A du I bis de l'article 293 B» and «du a de l'article 279». The facts: [`fr/registers/article-parts/`](../evidence.md#e-fr-registers-article-parts). |
