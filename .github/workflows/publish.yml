@@ -50,7 +50,11 @@ jobs:
               echo "$name@$version is on npm already, built from commit $built, not from this tag's commit $GITHUB_SHA." >&2
               exit 1
             fi
-            echo "$name@$version is on npm already${built:+, built from this tag's commit}: nothing to publish."
+            if [ -n "$built" ]; then
+              echo "$name@$version is on npm already, built from this tag's commit: nothing to publish."
+            else
+              echo "$name@$version is on npm already: nothing to publish."
+            fi
             echo "publish=no" >> "$GITHUB_OUTPUT"
           else
             echo "publish=yes" >> "$GITHUB_OUTPUT"
