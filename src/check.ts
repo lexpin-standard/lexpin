@@ -32,7 +32,9 @@
  *     A segment of a kind that no entry at that level has (a container before an article, a sentence, the words
  *     before a list) stops the narrowing, so the text stays at the last place found; a segment of a kind the entries
  *     have there, with a label none of them has, is not in the text, except under a place whose parts the binder could
- *     not all key (`partsNotAllKeyed`): there it stops the narrowing too.
+ *     not all key (`partsNotAllKeyed`): there it stops the narrowing too. A place's text is its own words, then each
+ *     of its parts' texts (after the place's words printed just before that part, `before`), the parts in the order
+ *     of their first keys, then the words that follow its parts and belong to it (`after`).
  *   - `whole` (an act kept as one text): the whole text, `narrowedBy` 0. The place is not checked: never a false
  *     "not in text". An edition that holds only one place of an act (`holdsOnly`) answers for that place and refuses
  *     any other.
@@ -108,20 +110,39 @@ export function isCivaEntriesText(v: unknown): v is CivaEntriesText {
 }
 
 /**
+ * An entry of `path_entries`: its own words; the words after its parts that are its own; and the words of the place
+ * above printed just before it, which are that place's and not its own (each absent when none).
+ */
+export interface PathEntry {
+  content: string;
+  after?: string;
+  before?: string;
+}
+
+/**
  * The form `path_entries`: `{ entries: { 'art_256': ..., 'art_256/par_ii': ..., 'art_256/par_ii/pnt_3': ... } }`. Each
  * key is a place written as a LexPin path (clause 4's segments, no range); an entry holds its own words only (its
- * parts are entries of their own).
+ * parts are entries of their own). Words that follow its parts and belong to it, not to its last part (the alinéas
+ * after the last term of a list that France's drafting guide ties to the place above, fiche 3.2.2), are its `after`.
+ * So the text of a place is its own words, then each of its parts' texts, the parts in the order of their first keys,
+ * then its `after`, joined by a line end (with keys written in the act's order, that is the act's order). Words of a place printed between two of its parts (a part the binder could not key,
+ * below) are the `before` of the part that follows them: they are the place's words, so they are in its text, just
+ * before that part's, and never in that part's own text. A `before` is held by the entry of the part that follows: a
+ * part that has no entry of its own (a place passed through, its parts' entries only) is given one, with empty words
+ * (`content: ''`), to hold it; on the first entry under that part it would be that entry's place's, not this one's.
  *
  * WHAT A BINDER MUST KEEP. The entries are read in the order their keys are written, and a binder writes them in the
  * act's order (a JSON reader that does not keep the order of an object's keys cannot bind this form). Where some
  * parts of a kind are entries under a place, the check takes every part of that kind under it to be one: a label
  * none of them has is `place_not_in_text`. A part the binder could not key (a mark of no sort, a range or a list of
  * marks, two parts under one place that print the same label: neither of the two is keyed, as the label does not tell
- * them apart) has its words kept under a place that has a key; that place is then listed in `partsNotAllKeyed`, and
- * a label not found under it stops the narrowing there, never refused.
+ * them apart) has its words kept under a place that has a key, where the act prints them: with the place's own words
+ * when no keyed part comes before it, as the `before` of the next keyed part, or else in the place's `after`, ahead of
+ * the words that follow its parts. That place is then listed in `partsNotAllKeyed`, and a label not found under it
+ * stops the narrowing there, never refused.
  */
 export interface PathEntriesText {
-  entries: Readonly<Record<string, ParsedPart>>;
+  entries: Readonly<Record<string, PathEntry>>;
   /** The places (`''` for the top) under which not every part is an entry of its own. */
   partsNotAllKeyed?: readonly string[];
 }
@@ -132,9 +153,14 @@ function isPathKey(key: string): boolean {
   return read.ok && read.path.every((s) => s.to === undefined);
 }
 
+/** The entries of `path_entries`: each its own words, and its `after` and `before` when it has them, as text. */
+const isPathParts = (v: unknown): v is Record<string, PathEntry> =>
+  isRecord(v) && Object.values(v).every((p) => isRecord(p) && typeof p.content === 'string'
+    && (p.after === undefined || typeof p.after === 'string') && (p.before === undefined || typeof p.before === 'string'));
+
 /** A parsed text of the form `path_entries`, as the check reads it: every key a path. */
 export function isPathEntriesText(v: unknown): v is PathEntriesText {
-  return isRecord(v) && isParts(v.entries) && Object.keys(v.entries).every(isPathKey)
+  return isRecord(v) && isPathParts(v.entries) && Object.keys(v.entries).every(isPathKey)
     && (v.partsNotAllKeyed === undefined
       || (Array.isArray(v.partsNotAllKeyed) && v.partsNotAllKeyed.every((p) => typeof p === 'string' && (p === '' || isPathKey(p)))));
 }
@@ -363,8 +389,27 @@ function narrowPathEntries(parsedOf: () => PathEntriesText, segments: readonly L
     narrowedBy++;
   }
   if (narrowedBy === 0) return { text: whole(), narrowedBy: 0 };
-  const text = keys.filter((k) => k === key || k.startsWith(`${key}/`)).map((k) => entries[k]!.content).join('\n');
-  return { text, narrowedBy };
+  return { text: placeTextIn(entries, keys.filter((k) => k === key || k.startsWith(`${key}/`)), key), narrowedBy };
+}
+
+/**
+ * The text of a place of `path_entries` from the keys at and under it (in the order they are written): its own words
+ * (a place with no entry of its own has none), each part's text in the order of its first key (after that part's
+ * `before`, which is this place's), then its `after`.
+ */
+function placeTextIn(entries: Readonly<Record<string, PathEntry>>, under: readonly string[], at: string): string {
+  const own = Object.prototype.hasOwnProperty.call(entries, at) ? entries[at]! : undefined;
+  const depth = at.split('/').length;
+  const parts = [...new Set(under.filter((k) => k.split('/').length > depth).map((k) => k.split('/')[depth]!))];
+  const pieces = own === undefined ? [] : [own.content];
+  for (const part of parts) {
+    const next = `${at}/${part}`;
+    const before = Object.prototype.hasOwnProperty.call(entries, next) ? entries[next]!.before : undefined;
+    if (before !== undefined && before !== '') pieces.push(before);
+    pieces.push(placeTextIn(entries, under.filter((k) => k === next || k.startsWith(`${next}/`)), next));
+  }
+  if (own?.after !== undefined && own.after !== '') pieces.push(own.after);
+  return pieces.join('\n');
 }
 
 /** The kinds of a container (LEXPIN-4-14). */

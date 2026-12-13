@@ -75,8 +75,9 @@ const WHOLE_CODE: LibraryEdition = {
 /** The same entries, as a parse that kept only those two articles of the code: another article is not on disk. */
 const CODE: LibraryEdition = { ...WHOLE_CODE, id: '2027-01-01', holdsOnlyPlaces: ['art_256', 'art_l112-2'] };
 /**
- * A parse that could not key one part of article 257 (a mark printed «1 ter», of no sort): its words are kept in the
- * article, which is listed as a place whose parts are not all keyed.
+ * A parse that could not key one part of article 257 (a mark printed «1 ter», of no sort, between «1.» and «2.»): its
+ * words are the article's, kept where the act prints them (the `before` of «2.»), and the article is listed as a place
+ * whose parts are not all keyed.
  */
 const FOLDED_CODE: LibraryEdition = {
   id: '2025-01-01',
@@ -85,9 +86,9 @@ const FOLDED_CODE: LibraryEdition = {
     form: 'path_entries',
     parsed: () => ({
       entries: {
-        art_257: { content: 'Article 257\n1 ter Une partie sans sorte.' },
+        art_257: { content: 'Article 257' },
         'art_257/par_1': { content: '1. Premier.' },
-        'art_257/par_2': { content: '2. Deuxième.' },
+        'art_257/par_2': { content: '2. Deuxième.', before: '1 ter Une partie sans sorte.' },
         'art_257/par_2/pnt_a': { content: 'a) Un point.' },
       },
       partsNotAllKeyed: ['art_257'],
@@ -102,7 +103,8 @@ const TOP_FOLDED: LibraryEdition = {
 };
 /**
  * Two parts of article 300 print the same mark «2°» (and the second has a «b)»): neither is keyed, as the label does
- * not tell them apart, so their words are kept in the article.
+ * not tell them apart, so their words are the article's, kept where the act prints them (between «1°» and «3°»: the
+ * `before` of «3°»).
  */
 const TWINS: LibraryEdition = {
   id: '2025-01-03',
@@ -111,15 +113,82 @@ const TWINS: LibraryEdition = {
     form: 'path_entries',
     parsed: () => ({
       entries: {
-        art_300: { content: 'Article 300\n2° Le premier deuxième.\n2° Le second deuxième.\nb) Son point b.' },
+        art_300: { content: 'Article 300' },
         'art_300/pnt_1': { content: '1° Le premier.' },
-        'art_300/pnt_3': { content: '3° Le troisième.' },
+        'art_300/pnt_3': { content: '3° Le troisième.', before: '2° Le premier deuxième.\n2° Le second deuxième.\nb) Son point b.' },
       },
       partsNotAllKeyed: ['art_300'],
     }),
   },
 };
+/**
+ * Article 301 ends its list with an alinéa that is not its last term's (fiche 3.2.2): the parse keeps it as the
+ * article's `after`, and «II.» ends its own list the same way. Article 303 prints between its 2° and its 4° a part
+ * the binder could not key («3°, 3° bis (Abrogés)», a list of marks): its words are the `before` of the 4°, and a
+ * last part with no key (also unkeyed) is the article's `after`, ahead of its own words after its parts.
+ */
+const AFTER: LibraryEdition = {
+  id: '2025-01-04',
+  whole: () => 'article 301',
+  form: {
+    form: 'path_entries',
+    parsed: () => ({
+      entries: {
+        art_301: { content: 'Article 301 : sont visés :', after: "Un décret fixe les conditions de l'article." },
+        'art_301/pnt_1': { content: '1° Le premier ;' },
+        'art_301/pnt_2': { content: '2° Le second :' },
+        'art_301/pnt_2/pnt_a': { content: 'a) Son point a.' },
+        art_302: { content: 'Article 302' },
+        'art_302/par_ii': { content: 'II. Sont exonérés :', after: 'Ces exonérations ne valent que pour un an.' },
+        'art_302/par_ii/pnt_1': { content: '1° Les uns ;' },
+        'art_302/par_ii/pnt_2': { content: '2° Les autres.' },
+        art_303: { content: 'Article 303 : sont exonérés :', after: '5°, 5° bis (Abrogés).\nLe présent article vaut pour tous.' },
+        'art_303/pnt_1': { content: '1° Les uns ;' },
+        'art_303/pnt_2': { content: '2° Les autres ;' },
+        'art_303/pnt_4': { content: '4° Les derniers.', before: '3°, 3° bis (Abrogés) ;' },
+      },
+      partsNotAllKeyed: ['art_303'],
+    }),
+  },
+};
 /** Copies that hold two articles next to each other, and one paragraphe of an article. */
+/**
+ * A `before` one level down, and one on a part that has parts of its own: article 400's «I bis» (not keyed) is printed
+ * between «I.» and «II.», and the «2°, 2° bis (Abrogés)» of «II.» between its «1°» and «3°».
+ */
+const DEEP_BEFORE: LibraryEdition = {
+  id: '2025-01-05',
+  whole: () => 'article 400',
+  form: {
+    form: 'path_entries',
+    parsed: () => ({
+      entries: {
+        art_400: { content: 'Article 400' },
+        'art_400/par_1': { content: 'I. Premier.' },
+        'art_400/par_2': { content: 'II. Sont visés :', before: 'I bis. Une partie sans clé.' },
+        'art_400/par_2/pnt_1': { content: '1° Le un ;' },
+        'art_400/par_2/pnt_3': { content: '3° Le trois.', before: '2°, 2° bis (Abrogés) ;' },
+      },
+      partsNotAllKeyed: ['art_400', 'art_400/par_2'],
+    }),
+  },
+};
+/** Keys not written in the act's order: a place's own words come first, then each part with all of its keys, the parts in the order of their first keys. */
+const KEYS_OUT_OF_ORDER: LibraryEdition = {
+  id: '2025-01-06',
+  whole: () => 'article 1',
+  form: {
+    form: 'path_entries',
+    parsed: () => ({
+      entries: {
+        'art_1/pnt_1': { content: 'p1' },
+        art_1: { content: 'A1' },
+        'art_1/pnt_2': { content: 'p2' },
+        'art_1/pnt_1/pnt_a': { content: 'p1a' },
+      },
+    }),
+  },
+};
 const NEXT_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2027-01-02', holdsOnlyPlaces: ['art_256', 'art_257'] };
 const PART_HELD: LibraryEdition = { ...WHOLE_CODE, id: '2027-01-03', holdsOnlyPlaces: ['art_256/par_ii'] };
 /** A library edition that is not well made: each throws, as a fault of the library. */
@@ -135,7 +204,7 @@ const LIBRARY: PlaceLibrary = {
   editionOf: (work, edition) => {
     const editions: Record<string, LibraryEdition[]> = {
       'eu:dir.2006.112': [DIRECTIVE], 'pt:civa': [CIVA], 'pt:dl.2008.102': [WHOLE], 'es:l.1992.37': [ONE_PLACE],
-      'fr:cibs': [CODE, WHOLE_CODE, FOLDED_CODE, TOP_FOLDED, TWINS, NEXT_HELD, PART_HELD, BOTH_HELD, NONE_HELD, BAD_HELD, RANGE_HELD],
+      'fr:cibs': [CODE, WHOLE_CODE, FOLDED_CODE, TOP_FOLDED, TWINS, AFTER, DEEP_BEFORE, KEYS_OUT_OF_ORDER, NEXT_HELD, PART_HELD, BOTH_HELD, NONE_HELD, BAD_HELD, RANGE_HELD],
       'pt:lei.2020.1': [RECTIFIED, { ...WHOLE, id: '2021-01-01', period: { from: '2021-01-06' } }],
     };
     const all = editions[work];
@@ -271,6 +340,8 @@ describe('how far a place is narrowed', () => {
     // «1 ter» could not be keyed: its words are in the article, so a path to it is answered at the article.
     expect(place('fr:cibs@2025-01-01/art_257/par_1-ter')).toMatchObject({ ok: true, narrowedBy: 1 });
     expect((place('fr:cibs@2025-01-01/art_257/par_1-ter') as { text: string }).text).toContain('1 ter Une partie sans sorte.');
+    // Where the act prints it: between «1.» and «2.», in the article's text, and in neither part's.
+    expect(place('fr:cibs@2025-01-01/art_257')).toMatchObject({ ok: true, text: 'Article 257\n1. Premier.\n1 ter Une partie sans sorte.\n2. Deuxième.\na) Un point.' });
     // The parts that were keyed are still cut out, and the listed place covers itself only, not its parts.
     expect(place('fr:cibs@2025-01-01/art_257/par_2')).toMatchObject({ ok: true, narrowedBy: 2, text: '2. Deuxième.\na) Un point.' });
     expect(place('fr:cibs@2025-01-01/art_257/par_2/pnt_b')).toEqual({ ok: false, error: 'place_not_in_text', at: 'pnt_b' });
@@ -290,6 +361,53 @@ describe('how far a place is narrowed', () => {
     expect(place('fr:cibs@2025-01-03/art_300/pnt_2/pnt_b')).toMatchObject({ ok: true, narrowedBy: 1 });
     expect(quoteAtPlace(ref('fr:cibs@2025-01-03/art_300/pnt_2'), { exact: 'Le second deuxième.' }, LIBRARY)).toMatchObject({ ok: true, count: 1, narrowedBy: 1 });
     expect(place('fr:cibs@2025-01-03/art_300/pnt_3')).toMatchObject({ ok: true, narrowedBy: 2, text: '3° Le troisième.' });
+    expect(place('fr:cibs@2025-01-03/art_300')).toMatchObject({
+      ok: true, text: 'Article 300\n1° Le premier.\n2° Le premier deuxième.\n2° Le second deuxième.\nb) Son point b.\n3° Le troisième.',
+    });
+  });
+
+  it('`path_entries`: the words after a place\'s parts (`after`) end its text, and are in none of its parts', () => {
+    expect(place('fr:cibs@2025-01-04/art_301')).toMatchObject({
+      ok: true, narrowedBy: 1,
+      text: "Article 301 : sont visés :\n1° Le premier ;\n2° Le second :\na) Son point a.\nUn décret fixe les conditions de l'article.",
+    });
+    expect(place('fr:cibs@2025-01-04/art_301/pnt_2')).toMatchObject({ ok: true, narrowedBy: 2, text: '2° Le second :\na) Son point a.' });
+    expect(quoteAtPlace(ref('fr:cibs@2025-01-04/art_301/pnt_2'), { exact: 'Un décret fixe' }, LIBRARY)).toMatchObject({ ok: true, count: 0 });
+    expect(quoteAtPlace(ref('fr:cibs@2025-01-04/art_301'), { exact: "a) Son point a.\nUn décret fixe les conditions de l'article." }, LIBRARY)).toMatchObject({ ok: true, count: 1 });
+    // A paragraphe's `after` is in its text, after its parts, and in the article's, before the next article.
+    expect(place('fr:cibs@2025-01-04/art_302/par_ii')).toMatchObject({ ok: true, narrowedBy: 2, text: 'II. Sont exonérés :\n1° Les uns ;\n2° Les autres.\nCes exonérations ne valent que pour un an.' });
+    expect(place('fr:cibs@2025-01-04/art_302')).toMatchObject({ ok: true, narrowedBy: 1, text: 'Article 302\nII. Sont exonérés :\n1° Les uns ;\n2° Les autres.\nCes exonérations ne valent que pour un an.' });
+    expect(place('fr:cibs@2025-01-04/art_302/par_ii/pnt_2')).toMatchObject({ ok: true, narrowedBy: 3, text: '2° Les autres.' });
+  });
+
+  it('`path_entries`: words printed between two parts (`before`) are in the place\'s text where the act prints them, and in neither part', () => {
+    expect(place('fr:cibs@2025-01-04/art_303')).toMatchObject({
+      ok: true, narrowedBy: 1,
+      text: 'Article 303 : sont exonérés :\n1° Les uns ;\n2° Les autres ;\n3°, 3° bis (Abrogés) ;\n4° Les derniers.\n5°, 5° bis (Abrogés).\nLe présent article vaut pour tous.',
+    });
+    expect(place('fr:cibs@2025-01-04/art_303/pnt_4')).toMatchObject({ ok: true, narrowedBy: 2, text: '4° Les derniers.' });
+    expect(place('fr:cibs@2025-01-04/art_303/pnt_2')).toMatchObject({ ok: true, narrowedBy: 2, text: '2° Les autres ;' });
+    expect(quoteAtPlace(ref('fr:cibs@2025-01-04/art_303'), { exact: '2° Les autres ;\n3°, 3° bis (Abrogés) ;\n4° Les derniers.' }, LIBRARY)).toMatchObject({ ok: true, count: 1 });
+    expect(quoteAtPlace(ref('fr:cibs@2025-01-04/art_303/pnt_4'), { exact: '3° bis' }, LIBRARY)).toMatchObject({ ok: true, count: 0 });
+    // The part with no key: its label stops the narrowing at the article, never refused.
+    expect(place('fr:cibs@2025-01-04/art_303/pnt_3')).toMatchObject({ ok: true, narrowedBy: 1 });
+  });
+
+  it('`path_entries`: a `before` one level down, or on a part that has parts, is its place\'s and never the part\'s', () => {
+    expect(place('fr:cibs@2025-01-05/art_400')).toMatchObject({
+      ok: true, narrowedBy: 1,
+      text: 'Article 400\nI. Premier.\nI bis. Une partie sans clé.\nII. Sont visés :\n1° Le un ;\n2°, 2° bis (Abrogés) ;\n3° Le trois.',
+    });
+    // «II.»'s text holds the words printed between its own parts, and not the article's words printed before it.
+    expect(place('fr:cibs@2025-01-05/art_400/par_2')).toMatchObject({ ok: true, narrowedBy: 2, text: 'II. Sont visés :\n1° Le un ;\n2°, 2° bis (Abrogés) ;\n3° Le trois.' });
+    expect(place('fr:cibs@2025-01-05/art_400/par_2/pnt_3')).toMatchObject({ ok: true, narrowedBy: 3, text: '3° Le trois.' });
+    expect(quoteAtPlace(ref('fr:cibs@2025-01-05/art_400/par_2'), { exact: 'I bis' }, LIBRARY)).toMatchObject({ ok: true, count: 0 });
+    expect(quoteAtPlace(ref('fr:cibs@2025-01-05/art_400'), { exact: 'I bis' }, LIBRARY)).toMatchObject({ ok: true, count: 1 });
+  });
+
+  it('`path_entries`: keys out of the act\'s order give the place\'s own words, then each part whole, in the order of their first keys', () => {
+    expect(place('fr:cibs@2025-01-06/art_1')).toMatchObject({ ok: true, narrowedBy: 1, text: 'A1\np1\np1a\np2' });
+    expect(place('fr:cibs@2025-01-06/art_1/pnt_1')).toMatchObject({ ok: true, narrowedBy: 2, text: 'p1\np1a' });
   });
 });
 
@@ -386,6 +504,13 @@ describe('the shapes of the parsed texts', () => {
     expect(isPathEntriesText({ entries: { xyz_1: { content: 'x' } } })).toBe(false);
     expect(isPathEntriesText({ entries: { 'art_1/par_': { content: 'x' } } })).toBe(false);
     expect(isPathEntriesText({ entries: { 'art_1..3': { content: 'x' } } })).toBe(false);
+    // An entry's `after`, when it has one, is text.
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x', after: 'y' } } })).toBe(true);
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x', after: 3 } } })).toBe(false);
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x', after: null } } })).toBe(false);
+    // And its `before`.
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x' }, 'art_1/pnt_2': { content: 'y', before: 'z' } } })).toBe(true);
+    expect(isPathEntriesText({ entries: { art_1: { content: 'x', before: 3 } } })).toBe(false);
     // A label is clause 4's: lower case, no space, no `_`; a counted kind's label is a number.
     expect(isPathEntriesText({ entries: { 'art_L112-2': { content: 'x' } } })).toBe(false);
     expect(isPathEntriesText({ entries: { 'art_1 bis': { content: 'x' } } })).toBe(false);

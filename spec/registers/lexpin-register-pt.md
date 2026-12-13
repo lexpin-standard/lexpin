@@ -1,6 +1,6 @@
 # LexPin register: Portugal (`pt`, `pt-20`, `pt-30`)
 
-**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 12 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Portugal
 
@@ -66,7 +66,7 @@ the series after their number (`Portaria n.º 480-A/2025/1`, `Declaração de Re
 
 The kind says who gave the act out, where the number alone does not: the Banco de Portugal numbers its own Avisos
 (`Aviso do Banco de Portugal n.º 1/2022`), apart from the Avisos the Diário da República numbers
-(`Aviso n.º 8254/2015`). A body that publishes its rules as an act of another kind has no kind of its own: the statute of the Ordem dos Contabilistas Certificados is annex I of Lei n.º 139/2015 (`pt:lei.2015.139`), and as its articles are numbered on their own it is a code cited by a name, `pt:eocc` (below).
+(`Aviso n.º 8254/2015`). A body whose statute another body enacts has no kind for it: the Assembleia da República enacts the statute of the Ordem dos Contabilistas Certificados as annex I of Lei n.º 139/2015 (`pt:lei.2015.139`), and as its articles are numbered on their own it is a code cited by a name, `pt:eocc` (below). So is the statute of the Ordem dos Advogados, the annex of Lei n.º 145/2015 (`pt:lei.2015.145`): `pt:eoa`.
 
 A Regimento is a body's rules of procedure. Lei n.º 74/98, artigo 3.º n.º 2 g), publishes those of the Assembleia
 da República, the Conselho de Estado and the two Regions' Legislative Assemblies in the 1.ª Série, and its list of
@@ -150,7 +150,7 @@ annex, with articles of its own, is such a code: the RITI, the CIMI and the CIMT
 through the annex of the act that approves it. Each title is the one the code's own text
 prints (the Regime Geral das Infracções Tributárias keeps the spelling of 2001).
 
-The text of a code is held for the rows down to `pt:crp`, and for `pt:eocc`. For the others, from `pt:cpc` on, the
+The text of a code is held for the rows down to `pt:eoa`, and for `pt:eocc`. For the others, from `pt:cpc` on, the
 texts on disk cite their articles but the code's text is not held: the row rests on the act that approves it, read
 from the official PDF of the Diário da República, the article that approves the code word for word and the code's
 heading after it ([`pt/registers/codes-cited-by-name/`](../evidence.md#e-pt-registers-codes-cited-by-name): an extract of each act, its address and
@@ -160,6 +160,14 @@ is the one of the article that approves it. The Azores' Regimento keeps the name
 da Assembleia Legislativa Regional dos Açores», from before the revision of 2004 named the Assembly «da Região
 Autónoma dos Açores». Not yet a row: the Código Comercial of 1888, whose official text is
 printed in the spelling of 1888.
+
+The text held for `pt:eoa@2024-01-19` is the Diário da República's consolidation, and it does not hold all of Lei n.º
+6/2024. It still prints the words of 2015 of artigos 192.º, 194.º, 195.º and 196.º, which that law changed: artigo
+195.º, n.º 2, reads «a duração máxima de 18 meses», where the law reads «O estágio tem a duração máxima de 12 meses». In
+artigo 3.º, n.º 1, it prints a second alínea «j)», the line of 2015 that the law moved to k) with new words. Two
+official texts can print different words (LEXPIN-5-02), and a check reads the text its edition names: a reference to one
+of those places finds the words of 2015, not those of the law in force from 1 April 2024. The law's words are those of
+Lei n.º 6/2024 (`pt:lei.2024.6`), whose text is held beside the page ([`pt/legal-code/eoa/`](../evidence.md#e-pt-legal-code-eoa)).
 
 | Key | Code |
 | --- | --- |
@@ -186,6 +194,7 @@ printed in the spelling of 1888.
 | `pt:crpredial` | Código do Registo Predial |
 | `pt:cn` | Código do Notariado |
 | `pt:crp` | Constituição da República Portuguesa |
+| `pt:eoa` | Estatuto da Ordem dos Advogados |
 | `pt:cpc` | Código de Processo Civil |
 | `pt:cfi` | Código Fiscal do Investimento |
 | `pt:ciec` | Código dos Impostos Especiais de Consumo |
@@ -294,7 +303,7 @@ The rule:
 | --- | --- |
 | `pt:iss-pf-trabalhadores-independentes` | Perguntas Frequentes – Novo regime dos Trabalhadores Independentes |
 
-Short forms. The official texts cite a code by a short form more often than by its title: the acts and the
+Short forms. The official texts often cite a code by a short form, not by its title: the acts and the
 doctrine on disk print «Código do IVA» and «CIVA» more than 4,000 times in a cite of an article (the count
 of each form: [`pt/registers/short-forms/short-forms.json`](../evidence.md#e-pt-registers-short-forms-short-forms-json)). A short form
 names its code only in a cite of an article («artigo 53.º do Código do IVA»); elsewhere «CC» or «CE» name other
@@ -368,3 +377,5 @@ Worked examples:
 | v0 working draft | 4 December 2026 | The Social Security Institute's numbered Guias Práticos are named by a rule from the institute's own number (`pt:iss-gp-1009`), and the register holds the institute's list of them (130); its Perguntas Frequentes, which print no number, are a code cited by a name (`pt:iss-pf-trabalhadores-independentes`). |
 | v0 working draft | 4 December 2026 | The securities regulator's Regulamentos and Instruções have their kinds, `cmvm-regulamento` and `cmvm-instrucao`: the CMVM numbers both by the year it approves them, each read from its official copy. |
 | v0 working draft | 5 December 2026 | Every worked example names its edition (LexPin v0, LEXPIN-4-01): the regime of the waiver `@2013-12-31`, NCRF 27 `@2015-07-29`, the Ofício-Circulado `@orig`. The count of «Código do IVA» and «CIVA» is given as more than 4,000, not as two exact numbers: the count grows with each official text that lands, and its file holds the exact numbers. |
+| v0 working draft | 10 December 2026 | The Estatuto da Ordem dos Advogados has its row, `pt:eoa`: the annex of Lei n.º 145/2015, its articles numbered on their own. Its text is held, as the Diário da República consolidates it (edition `2024-01-19`, Lei n.º 6/2024). |
+| v0 working draft | 12 December 2026 | The register says where the text of `pt:eoa@2024-01-19` is not the law: the Diário da República's consolidation still prints the words of 2015 of artigos 192.º, 194.º, 195.º and 196.º, which Lei n.º 6/2024 changed, and a second alínea «j)» in artigo 3.º, n.º 1. A statute of a professional order is enacted by the Assembleia da República, not published by the order: the sentence on `pt:eocc` and `pt:eoa` says so. |

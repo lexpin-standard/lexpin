@@ -1,6 +1,6 @@
 # LexPin register: Poland (`pl`)
 
-**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 12 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Poland
 
@@ -65,10 +65,14 @@ act, the type: «Ustawa», «Rozporządzenie», «Obwieszczenie». A key has the
 | `wytyczne` | Wytyczne | M.P. 1971 nr 16 poz. 119 → `pl:wytyczne.1971.119.mp` |
 | `zarzadzenie` | Zarządzenie | M.P. 2026 poz. 669 → `pl:zarzadzenie.2026.669.mp` |
 | `zawiadomienie` | Zawiadomienie | M.P. 2001 nr 24 poz. 421 → `pl:zawiadomienie.2001.421.mp` |
+| `aneks` | Aneks | `KOMENDA_GLOWNA_STRAZY_GRANICZNEJ/2026/40` → `pl:aneks.2026.40.komenda-glowna-strazy-granicznej` |
+| `zarzadzenie-wewnetrzne` | Zarządzenie wewnętrzne | `URZAD_KOMUNIKACJI_ELEKTRONICZNEJ/2020/2` → `pl:zarzadzenie-wewnetrzne.2020.2.urzad-komunikacji-elektronicznej` |
 
 Each example is the place that the service prints for an act whose record is held
-([`pl/registers/eli-act-types/`](../evidence.md#e-pl-registers-eli-act-types)). A kind's name is the type in small letters, each Polish letter as
-its plain letter and a space as `-`: «Uchwała» is `uchwala`, «Umowa międzynarodowa» is `umowa-miedzynarodowa`.
+([`pl/registers/eli-act-types/`](../evidence.md#e-pl-registers-eli-act-types)). The last two rows give the identifier of an act of another journal
+instead, from that journal's own record ([`pl/registers/journals-eli/`](../evidence.md#e-pl-registers-journals-eli)). A kind's name is the type
+in small letters, each Polish letter as its plain letter and a space as `-`: «Uchwała» is `uchwala`, «Umowa
+międzynarodowa» is `umowa-miedzynarodowa`.
 
 The key rule:
 
@@ -92,6 +96,14 @@ The official journals whose acts have a key are a closed list:
 | Dziennik Ustaw | `DU` | none |
 | Monitor Polski | `MP` | `mp` |
 | Dziennik Urzędowy Komisji Nadzoru Finansowego | `DU_KNF` | `du-knf` |
+| Dziennik Urzędowy Ministra Zdrowia | `DUM_MZ` | `dum-mz` |
+| Dziennik Urzędowy Ministra Spraw Wewnętrznych i Administracji | `MINISTRA_SPRAW_WEWNETRZNYCH_I_ADMINISTRACJI` | `ministra-spraw-wewnetrznych-i-administracji` |
+| Dziennik Urzędowy Ministra Rolnictwa i Rozwoju Wsi | `MINISTRA_ROLNICTWA_I_ROZWOJU_WSI` | `ministra-rolnictwa-i-rozwoju-wsi` |
+| Dziennik Urzędowy Centralnego Biura Antykorupcyjnego | `CENTRALNE_BIURO_ANTYKORUPCYJNEGO` | `centralne-biuro-antykorupcyjnego` |
+| Dziennik Urzędowy Generalnej Dyrekcji Dróg Krajowych i Autostrad | `DU_GDDKIA` | `du-gddkia` |
+| Dziennik Urzędowy Komendy Głównej Policji | `DU_KGP` | `du-kgp` |
+| Dziennik Urzędowy Komendy Głównej Straży Granicznej | `KOMENDA_GLOWNA_STRAZY_GRANICZNEJ` | `komenda-glowna-strazy-granicznej` |
+| Dziennik Urzędowy Urzędu Komunikacji Elektronicznej | `URZAD_KOMUNIKACJI_ELEKTRONICZNEJ` | `urzad-komunikacji-elektronicznej` |
 
 The fourth part of a key is the journal's code in small letters, with `-` for `_`. The Sejm's service holds the
 Dziennik Ustaw and the Monitor Polski. The journal of the Komisja Nadzoru Finansowego is on its own site, which gives
@@ -102,6 +114,21 @@ record prints the type «Ogłoszenie» and the place «Dz. Urz. KNF z 2024 r. po
 gap. The Komisja issues a recommendation by a resolution in its journal: «Uchwała nr 60/2024 Komisji Nadzoru
 Finansowego z dnia 26 lutego 2024 r. w sprawie wydania Rekomendacji G» is `DU_KNF/2024/5`, so
 `pl:uchwala.2024.5.du-knf`. Evidence: [`pl/registers/journal-knf/`](../evidence.md#e-pl-registers-journal-knf).
+
+The eight journals after it are of three ministers and five central offices. Each is on its own site, which serves
+the same interface with the journal's code, and each is on the government legislation centre's list of the official
+journals with that site. `DU_KGP/2026/130` is position 130 of 2026 of the journal of the Komenda Główna Policji, and
+its record prints the type «Zarządzenie». So it is `pl:zarzadzenie.2026.130.du-kgp`. Position 130 of 2026 of the
+Dziennik Ustaw is another act. On 11 December 2026 the eight sites held 9,181 acts, of 13 types. A record's printed
+place does not always name its journal («DZ. URZ. 2026.130»), so a key comes from the record's journal, year and
+position. The positions of each year run from 1, but for two years: the Centralne Biuro Antykorupcyjne's list of 2007
+starts at 2, and the Urząd Komunikacji Elektronicznej's list of 2021 has no position 16. Up to 2012 some of these
+journals print an issue number too; a key has none, as for the Dziennik Ustaw. Evidence:
+[`pl/registers/journals-eli/`](../evidence.md#e-pl-registers-journals-eli).
+
+Eleven of the 13 types are kinds of the Sejm's service. Two are not: «Aneks» and «Zarządzenie wewnętrzne». Each is a
+kind by the rule for every kind, because the journal's record of one act of it is held. They are the last two rows of
+the table of kinds.
 
 A position is of one journal. Position 535 of 2004 is the law of the value added tax in the Dziennik Ustaw
 (`pl:ustawa.2004.535`) and a resolution of the Sejm in the Monitor Polski (`pl:uchwala.2004.535.mp`). The key and the
@@ -130,24 +157,29 @@ A place is printed in more than one way, and each way gives the same journal, ye
   the year of the cited act's own day. The rule that says when a cite leaves the year out is not held, so the
   register states none: the journal's record says the year.
 
-The service's list has 51 types. 46 are the kinds above: the service's record of an act of each is held. Five have no
-kind: «Interpretacja», «Karta», «Raport», «Rozkaz» and «Zalecenie». The service holds no act of them; its empty
-answer for each is held.
+The service's list has 51 types. 46 of them are kinds of the table above: the service's record of an act of each is
+held. The table's two other kinds come from the records of other journals (above). Five types have no kind:
+«Interpretacja», «Karta», «Raport», «Rozkaz» and «Zalecenie». The service holds no act of them; its empty answer for
+each is held.
 
-Four official journals have no code yet, so an act of one of them has no key. Three are of the law's own list
-(art. 8): the journals of the ministers («dzienniki urzędowe ministrów kierujących działami administracji
-rządowej»), the journals of the central offices («dzienniki urzędowe urzędów centralnych»), and the journals of three
+Four groups of official journals have no code yet, so an act of a journal of one of them has no key. Three groups are
+of the law's own list (art. 8): the journals of the ministers («dzienniki urzędowe ministrów kierujących działami
+administracji rządowej») whose sites serve no code, 23 of the 26 that the government legislation centre lists; the
+journals of the central offices («dzienniki urzędowe urzędów centralnych») whose sites serve none, 13 of the 18
+central offices it lists, among them the Urząd Lotnictwa Cywilnego's, which the law of the value added tax names and
+whose site answered no request on 4 December 2026 and again on 11 December 2026; and the journals of three
 voivodeships («wojewódzkie dzienniki urzędowe»: kujawsko-pomorskie, lubelskie, wielkopolskie), whose sites did not
 answer; the 13 others are in the register of Poland's voivodeships (`lexpin-register-pl-regions.md`), each under the
-voivodeship's code. One is outside that list: the
-«Dziennik Urzędowy Narodowego Banku Polskiego», which the law on the central bank sets up. Each comes in with the
-State's own print of one of its acts. The second check is a count of every place of an official journal that a
-Polish text held cites in brackets. It read eleven texts: the law of the value added tax, the Constitution and nine
-laws of the census of bodies. Every place it read is of the Dziennik Ustaw or of the Official Journal of the
-European Union. Some are not reached, and no text held cites one by a number: a document that a body numbers itself
-and that is in no official journal (a judgment of a court by its file number, an interpretation of the tax
-administration), the «rozporządzenia z mocą ustawy» of the President, and a judgment of the Trybunał Stanu. A new
-Polish text can show a journal with no code.
+voivodeship's code. The centre's list of the offices' journals names two more, which are no central office: the
+Komisja Nadzoru Finansowego's, which has its code (above), and the Narodowy Bank Polski's. The fourth group is that
+one journal, outside the law's list: the «Dziennik Urzędowy Narodowego Banku Polskiego», which the law on the central
+bank sets up. Each journal comes in with the State's own print of one of its acts. The second check is a count of
+every place of an official journal that a Polish text held cites in brackets. It read eleven texts: the law of the
+value added tax, the Constitution and nine laws of the census of bodies. Every place it read is of the Dziennik Ustaw
+or of the Official Journal of the European Union. Some are not reached, and no text held cites one by a number: a
+document that a body numbers itself and that is in no official journal (a judgment of a court by its file number, an
+interpretation of the tax administration), the «rozporządzenia z mocą ustawy» of the President, and a judgment of the
+Trybunał Stanu. A new Polish text can show a journal with no code.
 
 Codes cited by a name:
 
@@ -186,3 +218,5 @@ reader names the edition (LEXPIN-4-01).
 | v0 working draft | 4 December 2026 | The Dziennik Urzędowy Komisji Nadzoru Finansowego has its code, `du-knf`, from its own site's identifier of its acts (`DU_KNF/2024/1` is `pl:ogloszenie.2024.1.du-knf`). The fourth part of a key is the journal's code in small letters, with `-` for `_`. Four journals have no code. |
 | v0 working draft | 4 December 2026 | The acts of the voivode and of the organs of 13 voivodeships move to the register of Poland's voivodeships, `lexpin-register-pl-regions.md`, each under the voivodeship's code. The journals of kujawsko-pomorskie, lubelskie and wielkopolskie stay without a code. |
 | v0 working draft | 5 December 2026 | Every worked example of a place names its edition (LexPin v0, LEXPIN-4-01). A unified text of the Chancellery of the Sejm is an edition by the day it prints on each page (`@2026-08-03`, `@2015-01-07`); the announcement of 1 September 2026 is read as first published (`@orig`). The two rows that cite a whole act give its key, which is no reference. |
+| v0 working draft | 11 December 2026 | Eight journals of ministers and of central offices have their code, each from its own site's identifier of its acts, as the Komisja Nadzoru Finansowego's: the Ministers of Health (`dum-mz`), of the Interior and Administration (`ministra-spraw-wewnetrznych-i-administracji`) and of Agriculture and Rural Development (`ministra-rolnictwa-i-rozwoju-wsi`), the Centralne Biuro Antykorupcyjne (`centralne-biuro-antykorupcyjnego`), the Generalna Dyrekcja Dróg Krajowych i Autostrad (`du-gddkia`), the Komenda Główna Policji (`du-kgp`: `DU_KGP/2026/130` is `pl:zarzadzenie.2026.130.du-kgp`), the Komenda Główna Straży Granicznej (`komenda-glowna-strazy-granicznej`) and the Urząd Komunikacji Elektronicznej (`urzad-komunikacji-elektronicznej`). Two kinds come in from their records: `aneks` and `zarzadzenie-wewnetrzne`. The journals of the other ministers and central offices stay without a code, among them the Urząd Lotnictwa Cywilnego's, whose site answered no request. |
+| v0 working draft | 12 December 2026 | The journals with no code are four groups, not four journals. The central offices whose journals have no code are 13 of 18: the government legislation centre's list of the offices' journals names the Komisja Nadzoru Finansowego and the Narodowy Bank Polski too, which are no central office, so the Narodowy Bank Polski's journal was counted twice. |

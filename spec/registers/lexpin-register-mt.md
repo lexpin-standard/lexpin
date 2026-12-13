@@ -1,18 +1,19 @@
 # LexPin register: Malta (`mt`)
 
-**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 12 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Malta
 
 LEXPIN-5-07: this file is the register of the acts of Malta. A numbered act's key comes from the State's own
 identifier of the act by the rule below; an act of a series with no year has a name, made by a rule from that
-identifier. The jurisdiction is `mt`.
+identifier; a code cited by a name has a row. The jurisdiction is `mt`.
 
 The default language is Maltese (`mt`): the Constitution, article 74, enacts every law in Maltese and English and
 lets the Maltese text prevail in a conflict. Its words: «every law shall be enacted in both the Maltese and English
 languages and, if there is any conflict between the Maltese and the English texts of any law, the Maltese text shall
 prevail.» A reference writes the labels the Maltese text prints (LEXPIN-4-12), and names no `lang`. A reference to
-the English text names it with `:en`.
+the English text names it with `:en`. The Rules of a regulator have the default language English (the codes of the
+regulators, below).
 
 Malta gives each act an identifier (ELI) on its own site of legislation, and that site lists every identifier in one
 file. The page of an act carries the act's type. So Malta states the sort of act for every act. The list has 21 714
@@ -93,6 +94,31 @@ Some of the acts that the rule names, each with the title that the State's page 
 | `mt:sl-406-12` | Value Added Tax (Adjustments relating to Input Tax on Capital Goods) Regulations |
 | `mt:sl-601-2` | Auditor General (Revision of Salary) Order |
 | `mt:sl-16` | Civil Code as at 31st December 2010 |
+
+## The codes of the regulators
+
+A regulator's rules are no act of the State's list. The Malta Financial Services Authority Act lets the Authority
+issue and publish Rules (article 16(2)(a)), and each Rule says so: «This Rule is being issued in terms of Article
+16(2)(a) of the Act». Neither Rule held prints a number of a Legal Notice or an identifier of the State's list for
+itself. So each is a code cited by a name, as Ireland's regulators' codes are. The two Rules held number themselves
+with no year: «RULE 3 OF THE MFSA ACT», «RULE 4 OF THE MFSA ACT». A number with no year is a name here, as a
+Chapter's is. So the key is `mfsa-rule-` and the number, under the title the Rule prints
+([`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes)).
+
+Each Rule held is in English, and no Maltese text of either is held. No text of a Rule prevails over another, so its
+default language is the language of the text held, English (LEXPIN-5-07). A reference to a Rule writes the labels
+the English text prints, and names no `lang`.
+
+| LexPin | Code | Default language |
+| --- | --- | --- |
+| `mt:mfsa-rule-3` | Rule 3 of the MFSA Act, MFSA FinTech Regulatory Sandbox | English (`en`) |
+| `mt:mfsa-rule-4` | Rule 4 of the MFSA Act, Authorisations | English (`en`) |
+
+Each print lists its versions in a revisions log, each with a day, and its edition is the newest day it lists
+(LEXPIN-4-09). Rule 4 as held lists «1.00 30 June 2021 RULE 4 OF THE MFSA ACT ISSUED» and «1.01 02 July 2021
+CORRECTED TYPOGRAPHICAL ERRORS»: it is `mt:mfsa-rule-4@2021-07-02`. Rule 3 as held lists «1.00 22 JULY 2020 RULE 3
+OF THE MFSA ACT ISSUED» and «2.00 13 MARCH 2023 UPDATED WITH VARIOUS CHANGES»: it is `mt:mfsa-rule-3@2023-03-13`.
+The text of each Rule as first issued is `@orig`, and neither is held.
 
 ## How a text prints a cite
 
@@ -182,3 +208,5 @@ reader names the edition (LEXPIN-4-01).
 | v0 working draft | 2 December 2026 | The acts of towns and other local authorities are outside version 0 of LexPin (LexPin v0, clause 1). A bye-law of a local council is outside version 0, not open: the register gives its identifiers no key, and the list on disk keeps them. Two things have no key yet: the identifier with a year of two digits, and one cited Chapter that the State's list does not have. |
 | v0 working draft | 4 December 2026 | A Chapter that a text cites and that the State's list holds no more is read by the Act that made it, from the State's own data: «Cap. 341.», the Expenditure Levy Act, is `mt:act.1990.22` (Act XXII of 1990). `mt:cap-341` stays refused. Malta has no open name. |
 | v0 working draft | 5 December 2026 | Every worked example of a place names its edition (LexPin v0, LEXPIN-4-01): the Value Added Tax Act as amended by its last act, Legal Notice 86 of 2026, whose title prints «01.04.2026» (`@2026-04-01`; its record: [`mt/tax-code/vat-act-cap-406/source/ln-2026-86.meta.txt`](../evidence.md#e-mt-tax-code-vat-act-cap-406-source-ln-2026-86-meta-txt)); article 74 of the Constitution as first published (`@orig`: the print marks no amendment of it). The seven rows that cite a whole act give its key, which is no reference. |
+| v0 working draft | 10 December 2026 | The codes of the regulators: the Rules that the Malta Financial Services Authority issues under its Act, numbered with no year, are codes cited by a name, `mt:mfsa-rule-3` and `mt:mfsa-rule-4` ([`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes)). |
+| v0 working draft | 12 December 2026 | Rule 3 of the MFSA Act as held is `mt:mfsa-rule-3@2023-03-13`, not `@2020-07-22`: its revisions log lists a second version, «2.00 13 MARCH 2023», and the edition is the newest day it lists. The default language of the two Rules is English (`en`), the language of the texts held: no Maltese text of them is held. The opening says that a code cited by a name has a row. |

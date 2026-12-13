@@ -66,9 +66,9 @@ And **Other**: any further body whose documents a text on disk cites. Not needed
 | `lv` Latvia | 9 of 9 | 14 | 7 | 1 | 0 | 5 | 1 | 0 | no |
 | `lt` Lithuania | 7 of 9 | 17 | 5 | 4 | 0 | 7 | 1 | 0 | no |
 | `lu` Luxembourg | 9 of 9 | 34 | 21 | 0 | 0 | 12 | 1 | 0 | no |
-| `mt` Malta | 9 of 9 | 23 | 4 | 0 | 0 | 8 | 7 | 4 | no |
+| `mt` Malta | 9 of 9 | 23 | 3 | 0 | 1 | 8 | 7 | 4 | no |
 | `nl` Netherlands | 9 of 9 | 44 | 0 | 0 | 0 | 6 | 2 | 36 | **yes** |
-| `pl` Poland | 9 of 9 | 77 | 17 | 0 | 9 | 6 | 1 | 44 | no |
+| `pl` Poland | 9 of 9 | 77 | 16 | 0 | 10 | 6 | 1 | 44 | no |
 | `pt` Portugal | 9 of 9 | 33 | 0 | 0 | 0 | 5 | 2 | 26 | **yes** |
 | `ro` Romania | 8 of 9 | 20 | 11 | 0 | 0 | 8 | 1 | 0 | no |
 | `sk` Slovakia | 9 of 9 | 31 | 26 | 0 | 0 | 4 | 1 | 0 | no |
@@ -629,11 +629,11 @@ The closed lists:
 
 | Area | Body | In English | Gives out | Status |
 | --- | --- | --- | --- | --- |
-| National | Bundestag | the Federal Parliament | Bundesgesetz (`bgbl-1`); Bundesgesetz zu einem Vertrag (Gesetz zu dem Vertrag) (`bgbl-2`); Geschäftsordnung (no kind) | kind for some |
+| National | Bundestag | the Federal Parliament | Bundesgesetz (`bgbl-1`); Bundesgesetz zu einem Vertrag (Gesetz zu dem Vertrag) (`bgbl-2`); Bundesgesetz (before 1951, in the gazette with no Part) (`bgbl`); Geschäftsordnung (no kind) | kind for some |
 | National | Bundesrat | the Federal Council, through which the Länder take part in federal law-making | Geschäftsordnung (no kind) | listed |
 | National | Gemeinsamer Ausschuß | the Joint Committee of the Bundestag and the Bundesrat. It makes laws only in a state of defence, when the Bundestag cannot meet (Art. 115e) | Gesetz des Gemeinsamen Ausschusses (no kind) | listed |
 | National | Bundespräsident | the Federal President. The Federal President also signs every federal law into force (Art. 82) | Anordnung (no kind); Verfügung (no kind) | listed |
-| National | Bundesregierung | the Federal Government, with the Federal Chancellor and each Federal Minister. A Federal Minister gives out Rechtsverordnungen too (Art. 80); the Federal Ministry of Finance has its own row under Tax | Rechtsverordnung (`bgbl-1`); allgemeine Verwaltungsvorschriften (no kind); Geschäftsordnung (no kind); amtliche Bekanntmachung (no kind) | kind for some |
+| National | Bundesregierung | the Federal Government, with the Federal Chancellor and each Federal Minister. A Federal Minister gives out Rechtsverordnungen too (Art. 80); the Federal Ministry of Finance has its own row under Tax | Rechtsverordnung (`bgbl-1`); Rechtsverordnung (in the Bundesanzeiger, before 2012) (`banz`); Rechtsverordnung (in the official part of the Bundesanzeiger, from 2012) (`banz-at`); allgemeine Verwaltungsvorschriften (no kind); Geschäftsordnung (no kind); amtliche Bekanntmachung (no kind) | kind for some |
 | Regional | die Volksvertretung des Landes Baden-Württemberg (`de-bw`) | the parliament of Baden-Württemberg. The Grundgesetz names the Land in its preamble and asks for its parliament in general words; the Land's own constitution gives the parliament its name (Landtag, Bürgerschaft, Abgeordnetenhaus) | Landesgesetz (no kind) | listed |
 | Regional | die Landesregierung (Baden-Württemberg) (`de-bw`) | the government of Baden-Württemberg. The Grundgesetz names the Land in its preamble and its government in general words; the Land's own constitution gives the government its name (Landesregierung, Staatsregierung, Senat) | Rechtsverordnung (no kind) | listed |
 | Regional | die Volksvertretung des Landes Bayern (`de-by`) | the parliament of Bayern. The Grundgesetz names the Land in its preamble and asks for its parliament in general words; the Land's own constitution gives the parliament its name (Landtag, Bürgerschaft, Abgeordnetenhaus) | Landesgesetz (no kind) | listed |
@@ -705,6 +705,10 @@ The closed lists:
 | Accounting | Privates Rechnungslegungsgremium | the private accounting standards body that the Federal Ministry of Justice recognises by contract. The law names it only in general words, as a private body the ministry recognises; it does not name the body recognised today (the DRSC) | Empfehlungen zur Anwendung der Grundsätze über die Konzernrechnungslegung (no kind); Interpretationen der internationalen Rechnungslegungsstandards (no kind) | listed |
 | Accounting | Rechnungslegungsbeirat | the accounting advisory board at the Federal Ministry of Justice. It is formed only when the ministry recognises no private body (§ 342r Absatz 9) | Empfehlungen (no kind) | listed |
 | Local | die Gemeinden und die Gemeindeverbände | the municipalities and the associations of municipalities (the districts among them): one row for all of them | not named by a text on disk yet | outside version 0 |
+
+Kinds of the register that no body gives out (no body is named for them, so none is counted):
+
+- an act that the State does not identify by a place of a federal journal (`hist`): The series `hist` of the State's identifier holds 174 acts, of 1871 to 1990; 171 are of 1949 or before, such as the Einführungsgesetz zum Handelsgesetzbuch of 1897 and acts of the Länder of 1946 to 1949. Their makers are bodies of before the Grundgesetz, which the census of today's bodies does not list, and no one body gave out the series. ([`de/registers/eli-series/records.json`](evidence.md#e-de-registers-eli-series-records-json)).
 
 ## `gr` Greece
 
@@ -1059,7 +1063,7 @@ The closed lists:
 | Courts | Court of Magistrates (Gozo) | the Court of Magistrates for the Islands of Gozo and Comino, in civil and in criminal matters | Judgment (no kind) | left to ECLI |
 | Tax | Commissioner for Tax and Customs | the Commissioner for Tax and Customs, head of the Malta Tax and Customs Administration. The office was called the Commissioner for Revenue; the Act now reads every reference to it as one to the Commissioner for Tax and Customs | Guidelines (no kind) | listed |
 | Central bank | Central Bank of Malta | the Central Bank of Malta | Directive (no kind) | listed |
-| Securities | Malta Financial Services Authority | the Malta Financial Services Authority, the supervisor of the financial markets, securities among them | Rules (no kind); Guidelines (no kind) | listed |
+| Securities | Malta Financial Services Authority | the Malta Financial Services Authority, the supervisor of the financial markets, securities among them | Rules (`mt:mfsa-rule-4`, a code cited by a name); Guidelines (no kind) | kind for some |
 | Accounting | Accountancy Board | the Accountancy Board. It recommends; the Minister makes the regulations that define the accounting standards (article 8) | Directives (no kind) | listed |
 | Local | Regional Council of the Northern Region | the Regional Council of the Northern Region. The Local Government Act, article 37A(3), makes the Regional Council "another level of Local Government" (the file prints the sentence around a note of the margin), with a power to make bye-laws: so it is local, and its acts are outside LexPin version 0. Malta's ISO 3166-2 codes are for its Local Councils and none is for a region, so the row keeps the code of the State | Bye-laws (no kind) | outside version 0 |
 | Local | Regional Council of the Eastern Region | the Regional Council of the Eastern Region. The Local Government Act, article 37A(3), makes the Regional Council "another level of Local Government" (the file prints the sentence around a note of the margin), with a power to make bye-laws: so it is local, and its acts are outside LexPin version 0. Malta's ISO 3166-2 codes are for its Local Councils and none is for a region, so the row keeps the code of the State | Bye-laws (no kind) | outside version 0 |
@@ -1162,11 +1166,11 @@ The closed lists:
 | National | Prezydent Rzeczypospolitej Polskiej | the President of the Republic | Rozporządzenie z mocą ustawy (no kind); Rozporządzenie (`rozporzadzenie`); Zarządzenie (`zarzadzenie`); Postanowienie (`postanowienie`) | kind for some |
 | National | Rada Ministrów | the Council of Ministers (the government) | Rozporządzenie (no kind); Uchwała Rady Ministrów (`uchwala`); Stanowisko (`stanowisko`) | kind for some |
 | National | Prezes Rady Ministrów | the Prime Minister (the President of the Council of Ministers) | Rozporządzenie (no kind); Zarządzenie Prezesa Rady Ministrów (`zarzadzenie`); Pismo okólne (`pismo-okolne`) | kind for some |
-| National | ministrowie kierujący działami administracji rządowej | the ministers, each heading a branch of the government administration: one row, as the Constitution names them | Rozporządzenie (`rozporzadzenie`); Obwieszczenie (`obwieszczenie`); Komunikat (`komunikat`); Zawiadomienie (`zawiadomienie`); Okólnik (`okolnik`); Instrukcja (`instrukcja`); Przepisy (`przepisy`); Przepisy wykonawcze (`przepisy-wykonawcze`); Sprostowanie (`sprostowanie`); Wyjaśnienie (`wyjasnienie`); Zarządzenie (no kind) | kind for some |
+| National | ministrowie kierujący działami administracji rządowej | the ministers, each heading a branch of the government administration: one row, as the Constitution names them | Rozporządzenie (`rozporzadzenie`); Obwieszczenie (`obwieszczenie`); Komunikat (`komunikat`); Zawiadomienie (`zawiadomienie`); Okólnik (`okolnik`); Instrukcja (`instrukcja`); Przepisy (`przepisy`); Przepisy wykonawcze (`przepisy-wykonawcze`); Sprostowanie (`sprostowanie`); Wyjaśnienie (`wyjasnienie`); Zarządzenie (no kind); Zarządzenie (in a journal with a code) (`zarzadzenie`); Decyzja (in a journal with a code) (`decyzja`); Postanowienie (in a journal with a code) (`postanowienie`); Ogłoszenie (in a journal with a code) (`ogloszenie`); Informacja (in a journal with a code) (`informacja`) | kind for some |
 | National | przewodniczący określonych w ustawach komitetów | the chairs of the committees that a statute sets up, when they sit in the Council of Ministers | Rozporządzenie (no kind) | listed |
 | National | Krajowa Rada Radiofonii i Telewizji | the National Broadcasting Council | Rozporządzenie (no kind); Uchwała (no kind); Ogłoszenie (of its chair) (`ogloszenie`) | kind for some |
 | National | Państwowa Komisja Wyborcza | the National Electoral Commission | Uchwała (no kind); Obwieszczenie (no kind); Informacja (`informacja`) | kind for some |
-| National | urzędy centralne | the central offices of the government administration, each with its own official journal: one row, as the law names them | Akt normatywny (no kind) | listed |
+| National | urzędy centralne | the central offices of the government administration, each with its own official journal: one row, as the law names them | Akt normatywny (no kind); Zarządzenie (in a journal with a code) (`zarzadzenie`); Decyzja (in a journal with a code) (`decyzja`); Wytyczne (in a journal with a code) (`wytyczne`); Obwieszczenie (in a journal with a code) (`obwieszczenie`); Porozumienie (in a journal with a code) (`porozumienie`); Aneks (in a journal with a code) (`aneks`); Regulamin (in a journal with a code) (`regulamin`); Komunikat (in a journal with a code) (`komunikat`); Wykaz (in a journal with a code) (`wykaz`); Informacja (in a journal with a code) (`informacja`); Zarządzenie wewnętrzne (in a journal with a code) (`zarzadzenie-wewnetrzne`) | kind for some |
 | Regional | Sejmik Województwa Dolnośląskiego (`pl-02`) | the regional assembly (sejmik) of the dolnośląskie voivodeship. It makes local law that binds in the voivodeship (akty prawa miejscowego), not statutes: Poland is a unitary State. Its journal prints each of the three as an «Uchwała» | Akt prawa miejscowego (`uchwala`); Statut województwa (`uchwala`); Uchwała budżetowa (`uchwala`) | **done** |
 | Regional | Zarząd Województwa Dolnośląskiego (`pl-02`) | the executive board of the dolnośląskie voivodeship. It carries out the assembly's resolutions; no law on disk names a rule it makes, and its journal prints the acts it gives out | Aneks (`aneks`); Komunikat (`komunikat`); Porozumienie (`porozumienie`) | **done** |
 | Regional | Wojewoda Dolnośląski (`pl-02`) | the voivode of the dolnośląskie voivodeship (the representative of the Council of Ministers there). A body of the State, not of the voivodeship's self-government; its acts are printed in the voivodeship's journal, and keyed under the voivodeship's code. Its journal prints its local law as a «Rozporządzenie» | Akt prawa miejscowego (`rozporzadzenie`); Obwieszczenie (`obwieszczenie`); Ogłoszenie (`ogloszenie`); Porozumienie (`porozumienie`); Rozstrzygnięcie nadzorcze (`rozstrzygniecie-nadzorcze`); Zarządzenie (`zarzadzenie`) | **done** |
@@ -1236,7 +1240,7 @@ The closed lists:
 
 Kinds of the register that no body gives out (no body is named for them, so none is counted):
 
-- Umowa międzynarodowa (`umowa-miedzynarodowa`); Konwencja (`konwencja`); Traktat (`traktat`); Układ (`uklad`); Protokół (`protokol`); Porozumienie (`porozumienie`); Akt (`akt`); Deklaracja (`deklaracja`); Statut (`statut`); Rezolucja (`rezolucja`); Decyzja (`decyzja`); Dokument wypowiedzenia (`dokument-wypowiedzenia`); Oświadczenie (`oswiadczenie`); Oświadczenie rządowe (`oswiadczenie-rzadowe`); Sprawozdanie (`sprawozdanie`); Regulamin (`regulamin`); Umowa (`umowa`); Umowa zbiorowa (`umowa-zbiorowa`); Wypis (`wypis`); Lista (`lista`); Wykaz (`wykaz`): The record of each act of these kinds in the Dziennik Ustaw or the Monitor Polski names no body that gave it out: the international agreements and the acts about them, the government's statements, and acts of before 1957. An international agreement is made by States together; the Constitution says who concludes it (the Council of Ministers, art. 146) and who ratifies it (the President, art. 133) ([`pl/registers/eli-act-types/act-types.json`](evidence.md#e-pl-registers-eli-act-types-act-types-json)).
+- Umowa międzynarodowa (`umowa-miedzynarodowa`); Konwencja (`konwencja`); Traktat (`traktat`); Układ (`uklad`); Protokół (`protokol`); Akt (`akt`); Deklaracja (`deklaracja`); Statut (`statut`); Rezolucja (`rezolucja`); Dokument wypowiedzenia (`dokument-wypowiedzenia`); Oświadczenie (`oswiadczenie`); Oświadczenie rządowe (`oswiadczenie-rzadowe`); Sprawozdanie (`sprawozdanie`); Umowa (`umowa`); Umowa zbiorowa (`umowa-zbiorowa`); Wypis (`wypis`); Lista (`lista`): The record of each act of these kinds in the Dziennik Ustaw or the Monitor Polski names no body that gave it out: the international agreements and the acts about them, the government's statements, and acts of before 1957. An international agreement is made by States together; the Constitution says who concludes it (the Council of Ministers, art. 146) and who ratifies it (the President, art. 133) ([`pl/registers/eli-act-types/act-types.json`](evidence.md#e-pl-registers-eli-act-types-act-types-json)).
 
 ## `pt` Portugal
 
@@ -1457,19 +1461,19 @@ The closed lists:
 | Regional | Parlamento de Andalucía (`es-an`) | the Parliament of Andalusia | Ley (`l`) | **done** |
 | Regional | Consejo de Gobierno (Junta de Andalucía) (`es-an`) | the Government of Andalusia | Decreto-ley (`dl`); Decreto legislativo (`dlg`) | **done** |
 | Regional | Cortes de Aragón (`es-ar`) | the Parliament of Aragon | Ley (`l`) | **done** |
-| Regional | Gobierno de Aragón (o Diputación General) (`es-ar`) | the Government of Aragon | Decreto-ley (`dl`); Decreto legislativo (`dlg`) | **done** |
+| Regional | Gobierno de Aragón (o Diputación General) (`es-ar`) | the Government of Aragon | Decreto-ley (`dl`); Decreto legislativo (`dlg`); Informe (of its advisory board on public contracts, the Junta de Contratación Pública) (`jcca-inf`) | **done** |
 | Regional | Junta General del Principado de Asturias (`es-as`) | the Parliament of Asturias | Ley (`l`) | **done** |
 | Regional | Consejo de Gobierno (Principado de Asturias) (`es-as`) | the Government of Asturias | Decreto legislativo (`dlg`) | **done** |
 | Regional | Parlamento de Canarias (`es-cn`) | the Parliament of the Canary Islands | Ley (`l`) | **done** |
 | Regional | Gobierno de Canarias (`es-cn`) | the Government of the Canary Islands | Decreto-ley (`dl`); Decreto legislativo (`dlg`) | **done** |
 | Regional | Parlamento de Cantabria (`es-cb`) | the Parliament of Cantabria | Ley (`l`) | **done** |
-| Regional | Gobierno de Cantabria (`es-cb`) | the Government of Cantabria | Decreto Legislativo (`dlg`) | **done** |
+| Regional | Gobierno de Cantabria (`es-cb`) | the Government of Cantabria | Decreto Legislativo (`dlg`); Orden (of a department) (`o`) | **done** |
 | Regional | Cortes de Castilla y León (`es-cl`) | the Parliament of Castile and León | Ley (`l`) | **done** |
-| Regional | Junta de Castilla y León (`es-cl`) | the Government of Castile and León | Decreto-ley (`dl`); Decreto Legislativo (`dlg`); Acuerdo (`a`) | **done** |
+| Regional | Junta de Castilla y León (`es-cl`) | the Government of Castile and León | Decreto-ley (`dl`); Decreto Legislativo (`dlg`); Acuerdo (of the Junta; its President numbers the President's own apart) (`a`) | **done** |
 | Regional | Cortes de Castilla-La Mancha (`es-cm`) | the Parliament of Castile-La Mancha | Ley (`l`) | **done** |
-| Regional | Consejo de Gobierno (Junta de Comunidades de Castilla-La Mancha) (`es-cm`) | the Government of Castile-La Mancha | Decreto Legislativo (`dlg`) | **done** |
+| Regional | Consejo de Gobierno (Junta de Comunidades de Castilla-La Mancha) (`es-cm`) | the Government of Castile-La Mancha | Decreto Legislativo (`dlg`); Decreto (of the Consejo de Gobierno or of the President: one series by year) (`d`) | **done** |
 | Regional | Parlamento de Cataluña (`es-ct`) | the Parliament of Catalonia | Ley (`l`) | **done** |
-| Regional | Gobierno de la Generalitat (`es-ct`) | the Government of Catalonia | Decreto-ley (`dl`); Decreto Legislativo (`dlg`); Acuerdo (no kind); Resolución (of a department) (`res`); Orden (of a department) (`o`) | kind for some |
+| Regional | Gobierno de la Generalitat (`es-ct`) | the Government of Catalonia | Decreto-ley (`dl`); Decreto Legislativo (`dlg`); Acuerdo (`a`); Resolución (of a department) (`res`); Orden (of a department) (`o`) | **done** |
 | Regional | Asamblea de Extremadura (`es-ex`) | the Assembly of Extremadura | Ley (`l`) | **done** |
 | Regional | Junta de Extremadura (`es-ex`) | the Government of Extremadura | Decreto-ley (`dl`); Decreto legislativo (`dlg`) | **done** |
 | Regional | Parlamento de Galicia (`es-ga`) | the Parliament of Galicia | Ley (`l`) | **done** |
@@ -1483,7 +1487,7 @@ The closed lists:
 | Regional | Asamblea Regional (Región de Murcia) (`es-mc`) | the Regional Assembly of Murcia | Ley (`l`) | **done** |
 | Regional | Consejo de Gobierno (Región de Murcia) (`es-mc`) | the Government of the Region of Murcia | Decreto-ley (`dl`); Decreto Legislativo (`dlg`) | **done** |
 | Regional | Parlamento o Cortes de Navarra (`es-nc`) | the Parliament of Navarre. By its foral regime, Navarra's tax activity is ruled by its Convenio Económico with the State (artículo 45) | Ley Foral (`lf`) | **done** |
-| Regional | Gobierno de Navarra o Diputación Foral (`es-nc`) | the Government of Navarre. By its foral regime, Navarra's tax activity is ruled by its Convenio Económico with the State (artículo 45) | Decreto-ley Foral (`dlf`); Decreto Foral Legislativo (`dflg`) | **done** |
+| Regional | Gobierno de Navarra o Diputación Foral (`es-nc`) | the Government of Navarre. By its foral regime, Navarra's tax activity is ruled by its Convenio Económico with the State (artículo 45) | Decreto-ley Foral (`dlf`); Decreto Foral Legislativo (`dflg`); Decreto Foral (of the Government; its President numbers the President's own apart) (`df`); Orden Foral (of a Consejero; each department numbers its own) (no kind) | kind for some |
 | Regional | Parlamento Vasco (`es-pv`) | the Basque Parliament | Ley (`l`) | **done** |
 | Regional | Gobierno Vasco (`es-pv`) | the Basque Government | Decreto Legislativo (`dlg`) | **done** |
 | Regional | Corts Valencianes (`es-vc`) | the Parliament of the Valencian Community | Ley (`l`) | **done** |
@@ -1518,7 +1522,7 @@ The closed lists:
 | Social security | Tesorería General de la Seguridad Social | the General Treasury of Social Security (enrolment, contributions, collection) | not named by a text on disk yet | listed |
 | Social security | Instituto Social de la Marina | the Social Institute of the Navy (the special scheme for sea workers) | not named by a text on disk yet | listed |
 | Central bank | Banco de España | the Bank of Spain | Circular monetaria (`bde-mon-cir`); Circular (`bde-cir`) | **done** |
-| Securities | Comisión Nacional del Mercado de Valores (CNMV) | the National Securities Market Commission | Circular (`cnmv-cir`); Guía técnica (no kind) | kind for some |
+| Securities | Comisión Nacional del Mercado de Valores (CNMV) | the National Securities Market Commission | Circular (`cnmv-cir`); Carta Circular (`cnmv-cc`); Guía técnica (no kind) | kind for some |
 | Accounting | Instituto de Contabilidad y Auditoría de Cuentas (ICAC) | the Institute of Accounting and Auditing. The Government approves the Plan General de Contabilidad by Real Decreto; the ICAC approves the binding rules that develop it | Norma de obligado cumplimiento (no kind) | listed |
 | Local | las Entidades Locales (el Municipio, la Provincia, la Isla) | the local authorities (municipalities, provinces, islands and their groupings): one row for all of them | Ordenanza (no kind); Bando (no kind); Ordenanza fiscal (no kind) | outside version 0 |
 | Other | Jefatura del Estado | the Head of State, as the record of a Decreto-ley of 1961 names the body. The record of Decreto-ley 19/1961 names it as the department. The State prints «Real Decreto-ley» today, which is the Gobierno's row | Decreto-ley (`dl`) | **done** |

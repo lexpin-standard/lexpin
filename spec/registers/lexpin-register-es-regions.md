@@ -1,6 +1,6 @@
 # LexPin register: Spain's Autonomous Communities
 
-**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 12 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Spain's Autonomous Communities
 
@@ -12,20 +12,35 @@ act of a Community is never under `es`. A numbered act's key comes from the Stat
 rule below. The default language is Spanish (`es`), the language of the text that the State's journal holds: a
 reference writes the labels that text prints (LEXPIN-4-12), and names no `lang`.
 
-Navarra has its own jurisdiction, `es-nc`, and three kinds: a Ley Foral is `lf`, a Decreto-ley Foral is `dlf`, and
-a Decreto Foral Legislativo is `dflg` (the «Decreto Foral Legislativo 1/2017, de 26 de julio» is
-`es-nc:dflg.2017.1`). The Boletín Oficial del Estado prints Navarra's acts with the rank of a law too, and its own
-record of one act of each is held ([`es/registers/acts-of-navarra/`](../evidence.md#e-es-registers-acts-of-navarra)). The record of the «Ley Foral 12/1993, de 15 de noviembre»
+Navarra has its own jurisdiction, `es-nc`, and four kinds: a Ley Foral is `lf`, a Decreto-ley Foral is `dlf`, a
+Decreto Foral Legislativo is `dflg` (the «Decreto Foral Legislativo 1/2017, de 26 de julio» is
+`es-nc:dflg.2017.1`), and a Decreto Foral of its Government is `df`. The Boletín Oficial del Estado prints Navarra's
+acts too, and its own record of one act of each kind is held, with one Decreto Foral of the President
+([`es/registers/acts-of-navarra/`](../evidence.md#e-es-registers-acts-of-navarra)). The record of the «Ley Foral 12/1993, de 15 de noviembre»
 prints where the act is from («Autonómico»), the body («Comunidad Foral de Navarra») and the rank («Ley Foral»). The
 State's identifier of that act has Navarra's code and the table's value of the type: `eli/es-nc/lf/1993/11/15/12`.
 The number is Navarra's own, by year, so the key is made as the State's is: `es-nc:lf.1993.12`. The year is the
 number's: the State's journal printed that law on 12 January 1994. A foral rank on a record that is not Navarra's
 gives no key.
 
-Each of the 16 other Communities has a kind only when the Boletín Oficial del Estado's collection holds one act of
-that Community and that rank, with the State's own identifier or as a record of the Community's own journal: a
-Community's own journal is a source for its own acts. The journal's own data of one such act for each Community and
-rank is held ([`es/registers/acts-of-the-communities/`](../evidence.md#e-es-registers-acts-of-the-communities)). The data of the «Decreto-ley 1/2009, de 22 de
+Navarra's Ley Foral 14/2004 gives the form of Decreto Foral to its Government (artículo 12.3) and the name «Decretos
+Forales del Presidente» to its President's (artículo 32.2). Navarra's own journal, the Boletín Oficial de Navarra,
+prints each with its name: «DECRETO FORAL 35/2019, de 27 de marzo» and «DECRETO FORAL DE LA PRESIDENTA DE LA
+COMUNIDAD FORAL DE NAVARRA 7/2019, de 1 de abril». It numbers each by year apart: of 2019 it prints the Government's
+from 1 to 337, each number once, and 17 of the President's, 7 and 22 to 37, each a number of the Government's too
+([`es/registers/bon-decretos-forales/`](../evidence.md#e-es-registers-bon-decretos-forales)). The State's journal prints both with the rank «Decreto
+Foral» and the type `df` in its identifier, and the title of the President's names the President after its day.
+So `df` is the Government's series, as it is the Diputación's in Bizkaia: the «Decreto Foral 35/2019, de 27 de
+marzo» is `eli/es-nc/df/2019/03/27/35` and `es-nc:df.2019.35`, and a Decreto Foral of the President has no kind.
+
+Each of the 16 other Communities has a kind only when an official source holds one numbered act of that Community
+and that rank or type. The first source is the Boletín Oficial del Estado's collection of consolidated texts, which
+holds an act with the State's own identifier or as a record of the Community's own journal: a Community's own journal
+is a source for its own acts. Five kinds are read from other official sources, each named below: the State journal's
+search of its legislation (Catalonia's Acuerdo, Castilla-La Mancha's Decreto), Catalonia's own journal (its Orden),
+the list of its Informes that Aragón's advisory board on public contracts keeps, and the State's database of grants
+(Cantabria's Orden). The State journal's own data of one act for each Community and rank of law is held
+([`es/registers/acts-of-the-communities/`](../evidence.md#e-es-registers-acts-of-the-communities)). The data of the «Decreto-ley 1/2009, de 22 de
 diciembre» of Cataluña says where the act is from («Autonómico»), the body («Comunidad Autónoma de Cataluña») and the
 rank («Decreto-ley»), and the State's identifier of that act is `eli/es-ct/dl/2009/12/22/1`.
 
@@ -47,7 +62,16 @@ The key rule:
   Oficial de la Junta de Andalucía, is `es-an:dl.2012.5`.
 - Two types of the table that are no rank of law have a kind where a Community numbers them and the collection
   holds one with the State's identifier. The Junta de Castilla y León numbers its Acuerdos by year: «Acuerdo 111/2020,
-  de 30 de diciembre» is `eli/es-cl/a/2020/12/30/111` and `es-cl:a.2020.111`. A department of Cataluña numbers its
+  de 30 de diciembre, de la Junta de Castilla y León» is `eli/es-cl/a/2020/12/30/111` and `es-cl:a.2020.111`. Its
+  President gives Acuerdos too (Ley 3/2001 of Castilla y León, artículo 70.2), and numbers them apart. In 2004 the
+  Community's own journal lists the Junta's numbered 1 to 160, none twice, with no 154 (its search of that number
+  finds none), and the President's 1 to 13: «Acuerdo 6/2004» is the Junta's of 8 January and the President's of 30
+  April. So `es-cl:a` is the Junta's series, and the title says whose an Acuerdo is. Each of the Junta's 155 titles of
+  2004 in the regular form names «de la Junta de Castilla y León» right after the day; of the President's 13, eleven
+  name «del Presidente de la Junta de Castilla y León» there and two name no body. An Acuerdo has the key `es-cl:a`
+  only when its title names the Junta right after its day; a President's Acuerdo has no kind yet. The «Acuerdo
+  103/2004» that a ruling cites with no Community named is the Junta's: its point 6 is the ruling's quote word for
+  word, and it is `es-cl:a.2004.103`. A department of Cataluña numbers its
   Resoluciones with its letters: «Resolución INT/2836/2013, de 20 de diciembre» is `eli/es-ct/res/2013/12/20/int2836`,
   and the key writes the letters and the number as the identifier does, in small letters with no slash:
   `es-ct:res.2013.int2836`. The Resoluciones of the País Vasco that the collection holds have no number, so they have
@@ -57,6 +81,41 @@ The key rule:
   letters before the number: «Orden ECF/183/2009, de 8 de abril» is `eli/es-ct/o/2009/04/08/ecf183/dof`, and
   `es-ct:o.2009.ecf183`. The journal writes its own number with zeros before it («ECF/0183/2009»); the key writes the
   number as the identifier does. The journal gives its Acuerdos no identifier, so they have no kind by this rule.
+- The State's journal holds more acts of the Communities than its collection of consolidated texts: its search of its
+  legislation lists them by rank and by body. It lists 22 Acuerdos of Cataluña. It prints an Acuerdo of the
+  Government with the State's identifier, with the Government's letters before the number: «Acuerdo GOV/99/2010, de
+  25 de mayo» is `eli/es-ct/a/2010/05/25/gov99`, and `es-ct:a.2010.gov99`. Its own record of that act is held. The
+  first act the search lists, an Acuerdo of 1991, has no number, and gives no key.
+- The search lists 15 Decretos of Castilla-La Mancha. A Decreto there is its President's or its Government's: its Ley
+  11/2003 gives both the form of a Decreto (artículo 37.1 b) and c)). The Community's own journal numbers the two in
+  one series by year: of 2021 it prints 118 Decretos, numbers from 1 to 129, none twice, and the President's are 1, 3,
+  4, 16 and 22. The President gave each of those five as the authority that the State's state of alarm delegated
+  («como autoridad delegada dispuesta por el Real Decreto 926/2020»); no Decreto that the President gives under
+  artículo 37.1 b) is held. So a year and a number name one act: «Decreto 31/1987, de 13 de abril» is
+  `eli/es-cm/d/1987/04/13/31` and `es-cm:d.1987.31`, and the «Decreto 108/2021, de 19 de octubre» that the tax
+  agency's published answers cite is `es-cm:d.2021.108`. Navarra numbers its President's Decretos Forales apart from
+  its Government's, so its kind `df` is the Government's series (above), and a Decreto of another Community has no
+  kind yet.
+- A body of a Community that numbers its own documents has a kind named after it, as a body of the State has in
+  Spain's register. Aragón's advisory board on public contracts numbers its Informes by year and lists them on the
+  Government of Aragón's site: 305 from 2006 to 2026, none twice in a year. Its Ley 11/2023 (artículo 97) names it
+  «Junta de Contratación Pública de la Comunidad Autónoma de Aragón»; its Informes still print the name it had before,
+  «Junta Consultiva de Contratación Administrativa de la Comunidad Autónoma de Aragón», and the numbers of 2023 go on
+  in one series under three names. So its kind is `jcca-inf`, under Aragón's code, and the key is read from the
+  heading that the board prints (the document's name, the number, the year, then the board): the «Informe 13/2018,
+  de 30 de mayo» that a ruling cites is `es-ar:jcca-inf.2018.13`.
+- Cantabria's departments number their Órdenes by year, each with its letters before the number, as Catalonia's
+  do. Its Ley 5/2018 gives the form of an Orden to a Consejero's general provisions («Órdenes: las disposiciones de
+  los Consejeros», artículo 50.1 d)) and lets a Consejero's decisions that make no rule take it («podrán adoptar la
+  forma de Órdenes», artículo 143.3). The State journal's collection of consolidated texts holds no Orden of
+  Cantabria. The State's database of grants (the Base de Datos Nacional de Subvenciones) holds each call for grants
+  with the region and the body that give it (a department, or an agency of one), and the order's own document. Of
+  2021 it holds 19 Órdenes with the letters of the three departments read: health (SAN 7 and 11), finance (ten, from
+  HAC 1 to HAC 28) and the presidency (seven, from PRE 20 to PRE 74). Two departments give the same number in a year
+  (SAN/7 and HAC/07), so the key writes the letters and the number, in small letters with no slash, and drops a zero
+  before the number («HAC/01/2021» is `es-cb:o.2021.hac1`). The «Orden SAN 7/2021, de 26 de febrero» that a ruling cites
+  with no Community named is the order of Cantabria's department of health whose title is the ruling's word for
+  word: `es-cb:o.2021.san7`.
 - A kind of one Community is no kind of another. `es-ga:dl.2010.4` is refused: Galicia's Statute gives its government
   no power to make a decree-law. A kind of the State is no kind of a Community: a Real Decreto is `es:rd`, never
   `es-ct:rd`.
@@ -66,8 +125,8 @@ delegate that power to the Government, and it gives the Government no power to m
 Cantabria, Castilla-La Mancha, Galicia, Madrid, the País Vasco, La Rioja). The journal's collection holds no
 Decreto-ley of any of them. So `dl` is no kind of these seven, and it is not open for them. A rank of which the
 collection holds no act of a Community stays open for that Community: the Decreto Legislativo of La Rioja, whose
-Statute lets its Parliament delegate the power to make law. Some things have no kind in any Community yet: a Decreto
-and an Orden of a Community, and Navarra's Decreto Foral and Orden Foral. Ceuta and Melilla have a code in Spain's specification (`es-ce`, `es-ml`), and the journal's collection
+Statute lets its Parliament delegate the power to make law. A Decreto has a kind in Castilla-La Mancha only, and an
+Orden in Cantabria and Cataluña only; Navarra's Orden Foral has no kind yet. Ceuta and Melilla have a code in Spain's specification (`es-ce`, `es-ml`), and the journal's collection
 holds no act of either. Each open rank is in `../lexpin-register-state.md` with its body and the text to get.
 
 ## The Communities
@@ -77,13 +136,13 @@ Each row is a jurisdiction, with the name that Spain's specification prints and 
 | Jurisdiction | Community | Kinds |
 | --- | --- | --- |
 | `es-an` | Comunidad Autónoma de Andalucía | `l`, `dl`, `dlg` |
-| `es-ar` | Comunidad Autónoma de Aragón | `l`, `dl`, `dlg` |
+| `es-ar` | Comunidad Autónoma de Aragón | `l`, `dl`, `dlg`, `jcca-inf` |
 | `es-as` | Comunidad Autónoma del Principado de Asturias | `l`, `dlg` |
-| `es-cb` | Comunidad Autónoma de Cantabria | `l`, `dlg` |
+| `es-cb` | Comunidad Autónoma de Cantabria | `l`, `dlg`, `o` |
 | `es-cl` | Comunidad de Castilla y León | `l`, `dl`, `dlg`, `a` |
-| `es-cm` | Comunidad Autónoma de Castilla-La Mancha | `l`, `dlg` |
+| `es-cm` | Comunidad Autónoma de Castilla-La Mancha | `l`, `dlg`, `d` |
 | `es-cn` | Comunidad Autónoma de Canarias | `l`, `dl`, `dlg` |
-| `es-ct` | Comunidad Autónoma de Cataluña | `l`, `dl`, `dlg`, `o`, `res` |
+| `es-ct` | Comunidad Autónoma de Cataluña | `l`, `dl`, `dlg`, `o`, `a`, `res` |
 | `es-ex` | Comunidad Autónoma de Extremadura | `l`, `dl`, `dlg` |
 | `es-ga` | Comunidad Autónoma de Galicia | `l`, `dlg` |
 | `es-ib` | Comunidad Autónoma de las Illes Balears | `l`, `dl`, `dlg` |
@@ -92,7 +151,7 @@ Each row is a jurisdiction, with the name that Spain's specification prints and 
 | `es-pv` | Comunidad Autónoma del País Vasco | `l`, `dlg` |
 | `es-ri` | Comunidad Autónoma de la Rioja | `l` |
 | `es-vc` | Comunitat Valenciana | `l`, `dl`, `dlg` |
-| `es-nc` | Comunidad Foral de Navarra | `lf`, `dlf`, `dflg` |
+| `es-nc` | Comunidad Foral de Navarra | `lf`, `dlf`, `dflg`, `df` |
 
 ## The Historical Territories
 
@@ -131,14 +190,16 @@ A new kind is put at the end of this table.
 | `dl` | Decreto-ley of an Autonomous Community: `es-an`, `es-ar`, `es-cl`, `es-cn`, `es-ct`, `es-ex`, `es-ib`, `es-mc`, `es-vc` | Decreto-ley 1/2009 of Cataluña → `es-ct:dl.2009.1` |
 | `dlg` | Decreto legislativo of an Autonomous Community: `es-an`, `es-ar`, `es-as`, `es-cb`, `es-cl`, `es-cm`, `es-cn`, `es-ct`, `es-ex`, `es-ga`, `es-ib`, `es-mc`, `es-md`, `es-pv`, `es-vc` | Decreto Legislativo 1/2002 of Madrid → `es-md:dlg.2002.1` |
 | `nf` | Norma foral of a Historical Territory: `es-vi`, `es-bi`, `es-ss` | Norma Foral 4/2024 of Bizkaia → `es-bi:nf.2024.4` |
-| `df` | Decreto foral (of the Diputación Foral) of a Historical Territory: `es-vi`, `es-bi`, `es-ss` | Decreto Foral 17/2024 of Gipuzkoa → `es-ss:df.2024.17` |
+| `df` | Decreto foral (of the Diputación Foral) of a Historical Territory: `es-vi`, `es-bi`, `es-ss`; Decreto foral (of the Government) of Navarra: `es-nc` (its President numbers the President's own apart) | Decreto Foral 17/2024 of Gipuzkoa → `es-ss:df.2024.17` |
 | `dnuf` | Decreto normativo de urgencia fiscal of a Historical Territory: `es-vi` | Decreto Normativo de Urgencia Fiscal 1/2024 of Álava → `es-vi:dnuf.2024.1` |
-| `a` | Acuerdo of an Autonomous Community: `es-cl` (numbered by year) | Acuerdo 111/2020 of Castilla y León → `es-cl:a.2020.111` |
+| `a` | Acuerdo of an Autonomous Community: `es-cl` (the Junta's, numbered by year, its title naming the Junta right after its day; its President numbers the President's own apart), `es-ct` (numbered with the Government's letters; from the State journal's search of its legislation) | Acuerdo 111/2020 of Castilla y León → `es-cl:a.2020.111` |
 | `res` | Resolución of an Autonomous Community: `es-ct` (numbered with the letters of the department that gives it) | Resolución INT/2836/2013 of Cataluña → `es-ct:res.2013.int2836` |
-| `o` | Orden of an Autonomous Community: `es-ct` (numbered with the letters of the department that gives it; from Catalonia's own journal) | Orden ECF/183/2009 of Cataluña → `es-ct:o.2009.ecf183` |
+| `o` | Orden of an Autonomous Community: `es-cb` (numbered with the letters of the department that gives it; from the State's database of grants), `es-ct` (numbered with the letters of the department that gives it; from Catalonia's own journal) | Orden ECF/183/2009 of Cataluña → `es-ct:o.2009.ecf183` |
+| `d` | Decreto of an Autonomous Community: `es-cm` (its President's or its Government's, in one series by year; from the State journal's search of its legislation) | Decreto 31/1987 of Castilla-La Mancha → `es-cm:d.1987.31` |
+| `jcca-inf` | Informe of the Junta Consultiva de Contratación Administrativa de la Comunidad Autónoma de Aragón: `es-ar` (a body of the Community that numbers its own reports by year; from the board's own list) | Informe 13/2018 of Aragón's advisory board → `es-ar:jcca-inf.2018.13` |
 
 Each example is an act whose record is held (for a Historical Territory, the page of its journal; for Catalonia's
-Orden, its journal's data).
+Orden, its journal's data; for Aragón's board, its list and the Informe).
 
 ## Worked examples
 
@@ -164,3 +225,10 @@ reader names the edition (LEXPIN-4-01).
 | v0 working draft | 4 December 2026 | Two types of the table that are no rank of law, each where a Community numbers it and the State's collection holds one with the State's identifier: Castilla y León's Acuerdo (`es-cl:a.2020.111`) and Catalonia's Resolución, numbered with its department's letters (`es-ct:res.2013.int2836`). The Resoluciones of the País Vasco that the collection holds have no number. |
 | v0 working draft | 4 December 2026 | Catalonia's Orden of a department (`o`), read from Catalonia's own journal, which gives it an identifier with the department's letters before the number: `eli/es-ct/o/2009/04/08/ecf183/dof` is `es-ct:o.2009.ecf183`. The journal gives its Acuerdos no identifier, so Catalonia has no kind `a`. |
 | v0 working draft | 5 December 2026 | Navarra's worked example names its edition (LexPin v0, LEXPIN-4-01): Ley Foral 12/1993 as first published (`@orig`). The five rows that cite a whole act give its key, which is no reference. |
+| v0 working draft | 10 December 2026 | Catalonia's Acuerdo (`a`), from the State journal's search of its legislation, which lists the Acuerdos of Cataluña and prints the Government's with the State's identifier: `eli/es-ct/a/2010/05/25/gov99` is `es-ct:a.2010.gov99`. Its record is held ([`es/registers/acts-of-the-communities/printed.json`](../evidence.md#e-es-registers-acts-of-the-communities-printed-json)). |
+| v0 working draft | 11 December 2026 | Castilla-La Mancha's Decreto (`d`), its President's or its Government's: its Ley 11/2003 (artículo 37) gives both the form, and its own journal numbers the two in one series by year (every Decreto of 2021 that the journal's summaries print: [`es/registers/docm-decretos/`](../evidence.md#e-es-registers-docm-decretos)). The State journal's search of its legislation prints one with the State's identifier: `eli/es-cm/d/1987/04/13/31` is `es-cm:d.1987.31`. Its record is held ([`es/registers/acts-of-the-communities/printed.json`](../evidence.md#e-es-registers-acts-of-the-communities-printed-json)). |
+| v0 working draft | 11 December 2026 | Castilla y León's Acuerdo (`a`) is the Junta's series: its Ley 3/2001 (artículo 70.2) gives the form of Acuerdo to the Junta and to its President, and its own journal numbers each apart (2004: the Junta's 1 to 160 but 154, the President's 1 to 13). A President's Acuerdo has no kind yet. The «Acuerdo 103/2004» that a ruling cites is the Junta's: `es-cl:a.2004.103` ([`es/registers/bocyl-acuerdos/`](../evidence.md#e-es-registers-bocyl-acuerdos)). |
+| v0 working draft | 12 December 2026 | A body of a Community that numbers its own documents has a kind named after it. Aragón's advisory board on public contracts (`jcca-inf`): its Ley 11/2023 (artículo 97) names it, and its own list on the Government of Aragón's site shows its Informes numbered by year, 305 from 2006 to 2026, in one series under all the names the list prints ([`es/registers/aragon-jcca-informes/`](../evidence.md#e-es-registers-aragon-jcca-informes)). The «Informe 13/2018, de 30 de mayo» that a ruling cites is `es-ar:jcca-inf.2018.13`. |
+| v0 working draft | 12 December 2026 | Cantabria's Orden of a department (`o`): its departments number their Órdenes by year, each with its letters before the number (its Ley 5/2018, artículos 50.1 d) and 143.3, gives the form). Read from the State's database of grants, which holds the order itself with the Community and the department that give it ([`es/registers/cantabria-ordenes/`](../evidence.md#e-es-registers-cantabria-ordenes)): the State journal's collection of consolidated texts holds no Orden of Cantabria. The «Orden SAN 7/2021» that a ruling cites with no Community named is `es-cb:o.2021.san7`. |
+| v0 working draft | 12 December 2026 | Navarra's Decreto Foral (`df`) is its Government's series: its Ley Foral 14/2004 gives the President's decrees a name of their own («Decretos Forales del Presidente», artículo 32.2), and Navarra's own journal numbers them by year apart from the Government's (of 2019: the Government's 1 to 337, the President's 7 and 22 to 37; [`es/registers/bon-decretos-forales/`](../evidence.md#e-es-registers-bon-decretos-forales)). The State journal's records of the Government's «Decreto Foral 35/2019» and the President's «Decreto Foral 7/2019» are held; the first is `es-nc:df.2019.35`, the second has no kind, as a Decreto Foral of Bizkaia's Diputado General has none. Navarra's Orden Foral is still open. |
+| v0 working draft | 12 December 2026 | Castilla y León's Acuerdo has the key `es-cl:a` only when its title names the Junta right after its day. The Junta and its President number their Acuerdos apart, and in 2004 each number up to 13 names an act of each; the State journal's record names the Community, not the body. Of 2004, each of the Junta's 155 titles in the regular form names «de la Junta de Castilla y León» there, and each of the President's 13 names the President there or no body ([`es/registers/bocyl-acuerdos/`](../evidence.md#e-es-registers-bocyl-acuerdos)). The rule for when a Community has a kind names each official source a kind is read from. |

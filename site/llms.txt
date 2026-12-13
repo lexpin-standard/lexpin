@@ -22,6 +22,8 @@ Each file holds one edition: `parsed.articles`, `parsed.annexes`, `parsed.recita
 
 - [Council Directive 2006/112/EC of 28 November 2006 on the common system of value added tax, the text dated 14 April 2025](https://lexpin.org/acts/eu/dir.2006.112@2025-04-14.json): `eu:dir.2006.112@2025-04-14`, its parts and their words (JSON). © European Union, https://eur-lex.europa.eu, CC BY 4.0.
 - [Council Implementing Regulation (EU) No 282/2011 of 15 March 2011 laying down implementing measures for Directive 2006/112/EC on the common system of value added tax (recast), the text dated 14 April 2025](https://lexpin.org/acts/eu/reg-impl.2011.282@2025-04-14.json): `eu:reg-impl.2011.282@2025-04-14`, its parts and their words (JSON). © European Union, https://eur-lex.europa.eu, CC BY 4.0.
+- [Council Directive 2011/96/EU of 30 November 2011 on the common system of taxation applicable in the case of parent companies and subsidiaries of different Member States (recast), the text dated 17 February 2015](https://lexpin.org/acts/eu/dir.2011.96@2015-02-17.json): `eu:dir.2011.96@2015-02-17`, its parts and their words (JSON). © European Union, https://eur-lex.europa.eu, CC BY 4.0.
+- [Council Directive 2003/49/EC of 3 June 2003 on a common system of taxation applicable to interest and royalty payments made between associated companies of different Member States, the text dated 1 July 2013](https://lexpin.org/acts/eu/dir.2003.49@2013-07-01.json): `eu:dir.2003.49@2013-07-01`, its parts and their words (JSON). © European Union, https://eur-lex.europa.eu, CC BY 4.0.
 
 ## The spec and the registers, as Markdown
 

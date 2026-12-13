@@ -1,9 +1,13 @@
 {
   "name": "@lexpin-standard/lexpin",
-  "version": "0.4.0",
-  "private": true,
+  "version": "0.5.0",
   "description": "LexPin v0, step 1: one string that names a place in a legal text. The reference reader and writer of the string, the label rule, the act key, the official ids of an act of the EU legislator, the quote digest, and the conformance vectors. No runtime dependencies.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lexpin-standard/lexpin.git"
+  },
+  "homepage": "https://lexpin.org",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -52,7 +56,7 @@
     "build": "tsc",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepare": "npm run build",
+    "prepare": "node -e \"if (require('fs').existsSync('node_modules/typescript/package.json')) require('child_process').execSync('npm run build', { stdio: 'inherit' }); else console.error('lexpin: TypeScript is not in this folder (node_modules/typescript), so dist/ was not built: run npm run build here before you use the package')\"",
     "prepack": "npm run build"
   },
   "devDependencies": {
@@ -62,5 +66,8 @@
   },
   "engines": {
     "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

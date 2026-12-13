@@ -1,6 +1,6 @@
 # LexPin register: the European Union (`eu`)
 
-**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 12 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for the European Union
 
@@ -110,6 +110,23 @@ Union.
 | `eu:tfeu` | Treaty on the Functioning of the European Union |
 | `eu:charter` | Charter of Fundamental Rights of the European Union |
 
+Short forms. An act of the Union names a Treaty or the Charter in full once, then gives in brackets the short form it
+uses after: «Article 29 of the Treaty on European Union (TEU) and Article 215 of the Treaty on the Functioning of the
+European Union (TFEU)» (Regulation (EU) 2024/1624), «the Charter of Fundamental Rights of the European Union (‘the
+Charter’)» (Directive (EU) 2018/843). It then cites an article by the short form: «Article 5(4) TEU» and «Article 290
+TFEU» (Regulation (EU) No 952/2013), «Article 21 of the Charter» (Directive (EU) 2015/849). The texts on disk print each
+pairing ([`eu/registers/short-forms/`](../evidence.md#e-eu-registers-short-forms): how often, how often an article is cited by the form, in how
+many files, the first pairing). The count reads every text of the Union on disk, not only its acts: the Treaties, an act
+of accession and the Commission's proposals too. A form printed so for another text is not listed: «(‘the Protocol’)»,
+after the title of the Treaty on the Functioning of the European Union in Council Directive (EU) 2021/1159, names
+Protocol (No 7) on the privileges and immunities of the European Union, annexed to the Treaties.
+
+| Code | Short form the texts print | Key |
+| --- | --- | --- |
+| Treaty on European Union | TEU | `eu:teu` |
+| Treaty on the Functioning of the European Union | TFEU | `eu:tfeu` |
+| Charter of Fundamental Rights of the European Union | the Charter | `eu:charter` |
+
 Worked examples:
 
 | Citation | LexPin |
@@ -131,3 +148,5 @@ Worked examples:
 | v0 working draft | 2 December 2026 | A body that is no institution and numbers its documents itself has a kind named after it (the Office's code of the body, then of the type): `ccss-dec`, the decisions of the Administrative Commission for the Coordination of Social Security Systems, keyed by the year and the Commission's own number (`eu:ccss-dec.2009.s1`). |
 | v0 working draft | 2 December 2026 | `esma`: the documents of the European Securities and Markets Authority (guidelines, recommendations, opinions, questions and answers, individual decisions), numbered by ESMA itself in one series, keyed by the year of the document's own date and ESMA's number (`eu:esma.2022.35-43-3172`; the older form `eu:esma.2015.1415`); two guidelines held in [`eu/registers/esma-documents/`](../evidence.md#e-eu-registers-esma-documents). |
 | v0 working draft | 5 December 2026 | The worked example of the Explanatory Notes of 3 April 2014 names the text the register holds, as first published (`@orig`: a document never revised has no dated edition, LEXPIN-4-09), and no language: English is the Union's default (LEXPIN-4-10). |
+| v0 working draft | 10 December 2026 | Short forms: «TEU», «TFEU» and «the Charter», each printed in brackets after the code's title by the texts on disk and then in the cite of an article ([`eu/registers/short-forms/`](../evidence.md#e-eu-registers-short-forms)). |
+| v0 working draft | 12 December 2026 | Short forms: each example is now one an act of the Union prints, with the act named. «Article 114 TFEU» was printed on disk only by a Commission proposal; «Article 290 TFEU» is printed by Regulation (EU) No 952/2013. The pairing of the two Treaties is the one of Regulation (EU) 2024/1624; the one quoted before was the Act of accession of Croatia's. |

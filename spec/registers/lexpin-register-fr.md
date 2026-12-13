@@ -1,6 +1,6 @@
 # LexPin register: France (`fr`)
 
-**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 12 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for France
 
@@ -81,24 +81,123 @@ Codes cited by a name:
 
 A code has a row when its text is on disk, under the title that its text prints. The State's legal database lists
 108 codes; the Code général des impôts is five of them, the code and its four annexes, each with its own articles, so
-each has its own row (LEXPIN-5-07). The Livre des procédures fiscales and the other codes get a row when their text
-is on disk.
+each has its own row (LEXPIN-5-07). The Livre des procédures fiscales and the Code des douanes are on disk whole
+([`fr/tax-code/lpf/`](../evidence.md#e-fr-tax-code-lpf), [`fr/tax-code/douanes/`](../evidence.md#e-fr-tax-code-douanes)). Of 25 other codes, the articles
+that the VAT articles cite are on disk, each with the code's title, one archive for each code
+([`fr/cited-codes/`](../evidence.md#e-fr-cited-codes)): that is the code's text on disk, and the code has its row by it. A code with no
+text on disk gets its row when its text is.
 
-| Key | Code |
-| --- | --- |
-| `fr:constitution` | Constitution du 4 octobre 1958 |
-| `fr:cgi` | Code général des impôts |
-| `fr:cgi-annexe-1` | Code général des impôts, annexe I |
-| `fr:cgi-annexe-2` | Code général des impôts, annexe II |
-| `fr:cgi-annexe-3` | Code général des impôts, annexe III |
-| `fr:cgi-annexe-4` | Code général des impôts, annexe IV |
-| `fr:cibs` | Code des impositions sur les biens et services |
-| `fr:crpa` | Code des relations entre le public et l'administration |
-| `fr:cja` | Code de justice administrative |
-| `fr:coj` | Code de l'organisation judiciaire |
-| `fr:cjf` | Code des juridictions financières |
-| `fr:cmf` | Code monétaire et financier |
-| `fr:css` | Code de la sécurité sociale |
+The key of a code is made from its title in the State's list, with the words in brackets left out: the first letter of
+each word, in small letters and with no accent, with the small words left out (de, du, des, la, le, les, l', d', et,
+entre, sur, à, au, aux, en, pour). A word ends at a space or an apostrophe, so two words joined by a hyphen are one
+word («chirurgiens-dentistes» gives `c`). So the Code des relations entre le public et l'administration is `fr:crpa`,
+and the Code de l'entrée et du séjour des étrangers et du droit d'asile is `fr:ceseda`. A title with one word after
+«Code», once the small words are left out, gives `code-` and that word (`fr:code-civil`; the Code de commerce is
+`fr:code-commerce`), because the first letters cannot tell those codes apart (the Code civil, the Code de commerce and
+the Code de la consommation would each be `cc`). An annex of a code gives the code's key, `-annexe-` and its number
+(`fr:cgi-annexe-2`). The Constitution is not a code of the list: its key is `fr:constitution`.
+
+Over the 108 titles of the list, the rule gives ten keys that two titles or more share. Four are keys of the rows:
+`fr:code-commerce` (also the Code de commerce (ancien)), `fr:code-penal` (also the Code pénal (ancien)),
+`fr:code-forestier` (the row is the Code forestier (nouveau); also the Code forestier) and `fr:cpce` (also the Code
+des procédures civiles d'exécution). Six have no row yet: `fr:cdm` (the Code de déontologie des médecins, the Code de
+déontologie médicale and the Code des douanes de Mayotte), `fr:cjm` (the Code de justice militaire and the Code de
+justice militaire (nouveau)), `fr:cmp` (the Code des marchés publics (édition 1964), (édition 2001), (édition 2004)
+and (édition 2006)), `fr:code-minier` (the Code minier and the Code minier (nouveau)), `fr:code-route` (the Code de la
+route and the Code de la route (ancien)) and `fr:cpc` (the Code de procédure civile and the Code de procédure civile
+(1807)). Of the titles that share a key, the first to get a row has the key; each other one, when it gets a row, takes
+a key that its row states.
+
+Each row names the code's id in the State's legal database (LEGI id: the record's `cid`, as the State's list gives
+it). A reader that holds a code's text by that id finds its key by the id, never by the title, because a title can
+give a key that another code shares (above).
+
+| Key | Code | LEGI id |
+| --- | --- | --- |
+| `fr:constitution` | Constitution du 4 octobre 1958 | `JORFTEXT000000571356` |
+| `fr:cgi` | Code général des impôts | `LEGITEXT000006069577` |
+| `fr:cgi-annexe-1` | Code général des impôts, annexe I | `LEGITEXT000006069568` |
+| `fr:cgi-annexe-2` | Code général des impôts, annexe II | `LEGITEXT000006069569` |
+| `fr:cgi-annexe-3` | Code général des impôts, annexe III | `LEGITEXT000006069574` |
+| `fr:cgi-annexe-4` | Code général des impôts, annexe IV | `LEGITEXT000006069576` |
+| `fr:cibs` | Code des impositions sur les biens et services | `LEGITEXT000044595989` |
+| `fr:crpa` | Code des relations entre le public et l'administration | `LEGITEXT000031366350` |
+| `fr:cja` | Code de justice administrative | `LEGITEXT000006070933` |
+| `fr:coj` | Code de l'organisation judiciaire | `LEGITEXT000006071164` |
+| `fr:cjf` | Code des juridictions financières | `LEGITEXT000006070249` |
+| `fr:cmf` | Code monétaire et financier | `LEGITEXT000006072026` |
+| `fr:css` | Code de la sécurité sociale | `LEGITEXT000006073189` |
+| `fr:lpf` | Livre des procédures fiscales | `LEGITEXT000006069583` |
+| `fr:code-douanes` | Code des douanes | `LEGITEXT000006071570` |
+| `fr:casf` | Code de l'action sociale et des familles | `LEGITEXT000006074069` |
+| `fr:code-assurances` | Code des assurances | `LEGITEXT000006073984` |
+| `fr:code-civil` | Code civil | `LEGITEXT000006070721` |
+| `fr:code-commerce` | Code de commerce | `LEGITEXT000005634379` |
+| `fr:ccp` | Code de la commande publique | `LEGITEXT000037701019` |
+| `fr:cch` | Code de la construction et de l'habitation | `LEGITEXT000006074096` |
+| `fr:code-consommation` | Code de la consommation | `LEGITEXT000006069565` |
+| `fr:ccia` | Code du cinéma et de l'image animée | `LEGITEXT000020908868` |
+| `fr:code-education` | Code de l'éducation | `LEGITEXT000006071191` |
+| `fr:code-energie` | Code de l'énergie | `LEGITEXT000023983208` |
+| `fr:ceseda` | Code de l'entrée et du séjour des étrangers et du droit d'asile | `LEGITEXT000006070158` |
+| `fr:code-environnement` | Code de l'environnement | `LEGITEXT000006074220` |
+| `fr:code-forestier` | Code forestier (nouveau) | `LEGITEXT000025244092` |
+| `fr:cgct` | Code général des collectivités territoriales | `LEGITEXT000006070633` |
+| `fr:code-mutualite` | Code de la mutualité | `LEGITEXT000006074067` |
+| `fr:code-penal` | Code pénal | `LEGITEXT000006070719` |
+| `fr:cpce` | Code des postes et des communications électroniques | `LEGITEXT000006070987` |
+| `fr:cpi` | Code de la propriété intellectuelle | `LEGITEXT000006069414` |
+| `fr:crpm` | Code rural et de la pêche maritime | `LEGITEXT000006071367` |
+| `fr:csp` | Code de la santé publique | `LEGITEXT000006072665` |
+| `fr:csi` | Code de la sécurité intérieure | `LEGITEXT000025503132` |
+| `fr:code-tourisme` | Code du tourisme | `LEGITEXT000006074073` |
+| `fr:code-transports` | Code des transports | `LEGITEXT000023086525` |
+| `fr:code-travail` | Code du travail | `LEGITEXT000006072050` |
+| `fr:code-urbanisme` | Code de l'urbanisme | `LEGITEXT000006074075` |
+
+Short forms. The tax administration often cites a code by a short form. Its doctrine, the Bulletin officiel des
+finances publiques - Impôts (BOFiP), prints the code's title and then the short form in brackets:
+«article 293 B du code général des impôts (CGI)», «code monétaire et financier (CoMoFi)». So it pairs each form with
+its code in the administration's own words. The count of every document of the DGFiP's own archive of the BOFiP in
+force on 24 December 2025 (6 251 documents) gives the code each form names
+([`fr/registers/short-forms/`](../evidence.md#e-fr-registers-short-forms): how often, in how many documents, the first pairing). The table lists
+the forms printed so 10 times or more that name, in four of five of their pairings or more, a code with a row above.
+The count matches a title whole: «C. for.» is printed after «code forestier», which is the title of the old code in
+the State's list, but the old code was replaced on 1 July 2012, and each of the 15 documents that print the form is of
+2022 to 2025 and cites the code in force, the Code forestier (nouveau) («article L. 124-1 du code forestier
+(C. for.)»). So «C. for.» names `fr:code-forestier`. Not listed: «CPCE», printed for the Code des procédures civiles
+d'exécution in 7 documents and for the Code des postes et des communications électroniques (`fr:cpce`) in 6;
+«CPC exéc.» and «CPC», printed for the Code des procédures civiles d'exécution and the Code de procédure civile, which
+have no row yet; «CGl», a misprint of «CGI» (a small L for the capital I).
+
+| Code | Short forms the BOFiP prints | Key |
+| --- | --- | --- |
+| Code général des impôts | CGI | `fr:cgi` |
+| Livre des procédures fiscales | LPF | `fr:lpf` |
+| Code monétaire et financier | CoMoFi | `fr:cmf` |
+| Code de commerce | C. com., C. com | `fr:code-commerce` |
+| Code de la construction et de l'habitation | CCH | `fr:cch` |
+| Code de la sécurité sociale | CSS | `fr:css` |
+| Code du travail | C. trav. | `fr:code-travail` |
+| Code civil | C. civ. | `fr:code-civil` |
+| Code général des collectivités territoriales | CGCT | `fr:cgct` |
+| Code de l'action sociale et des familles | CASF | `fr:casf` |
+| Code rural et de la pêche maritime | C. rur. | `fr:crpm` |
+| Code de justice administrative | CJA | `fr:cja` |
+| Code de la santé publique | CSP | `fr:csp` |
+| Code des assurances | C. assur. | `fr:code-assurances` |
+| Code des impositions sur les biens et services | CIBS | `fr:cibs` |
+| Code de l'urbanisme | C. urb. | `fr:code-urbanisme` |
+| Code de la propriété intellectuelle | CPI | `fr:cpi` |
+| Code de l'environnement | C. envir. | `fr:code-environnement` |
+| Code des douanes | C. douanes | `fr:code-douanes` |
+| Code de la consommation | C. consom. | `fr:code-consommation` |
+| Code des transports | C. transp. | `fr:code-transports` |
+| Code forestier (nouveau) | C. for. | `fr:code-forestier` |
+| Code de l'éducation | C. éduc. | `fr:code-education` |
+| Code pénal | C. pén. | `fr:code-penal` |
+| Code de la sécurité intérieure | CSI | `fr:csi` |
+| Code de l'énergie | C. énergie | `fr:code-energie` |
 
 An article's parts. LexPin's convention for France, read from the State's drafting guides (the copies and the words:
 [`fr/registers/article-parts/SOURCES.md`](../evidence.md#e-fr-registers-article-parts-sources-md)). The mark of a part gives its sort. The National
@@ -145,3 +244,6 @@ Worked examples:
 | v0 working draft | 4 December 2026 | Two kinds of a body that numbers its own documents and publishes them itself: `anc-reglement` and `anc-avis`, the regulations and the opinions of the Autorité des normes comptables, each keyed by the number the body prints («Règlement N° 2025-03 du 4 avril 2025» is `fr:anc-reglement.2025.3`), read from the copies on the body's own site. |
 | v0 working draft | 5 December 2026 | Every worked example names its edition (LexPin v0, LEXPIN-4-01): the day of the last change that Légifrance prints for each text, or `@orig` for the arrêté of 8 September 2025. |
 | v0 working draft | 8 December 2026 | An article's parts, LexPin's convention read from the State's drafting guides: the mark gives the sort (the National Assembly's guide: a structure I. –, A. –, 1., a.; a term of an enumeration announced by a «chapeau» 1°, a)), read from the mark alone, and the place gives the kind (Table 1): a structure right under the article is `par`, a term and any part under another part is `pnt`; the Senate's ladder also has two levels. Latin words and letters of parts put in later by the label rule; an «alinéa» is every line, tied to the most precise part it is certain to be part of (the fiche's words and example), and the Code général des impôts's older count named; a range, a list or two marks in one give no label. Three worked examples: «le 1° du II de l'article 150 U», «au A du I bis de l'article 293 B» and «du a de l'article 279». The facts: [`fr/registers/article-parts/`](../evidence.md#e-fr-registers-article-parts). |
+| v0 working draft | 9 December 2026 | Codes cited by a name: 27 more, each on disk under the title its text prints (the Livre des procédures fiscales and the Code des douanes whole; 25 codes by the articles that the VAT articles cite). The key rule of a code is written down: the first letters of the title's words, or `code-` and the one word; it gives the thirteen keys of 2 December as they are. Four keys that are also the key of another title of the list are named. Each row names the code's id in LEGI. |
+| v0 working draft | 10 December 2026 | Short forms: for 25 codes, the short forms the BOFiP prints in brackets after the code's title («code général des impôts (CGI)»), counted over every document of the DGFiP's archive of the BOFiP in force on 24 December 2025 ([`fr/registers/short-forms/`](../evidence.md#e-fr-registers-short-forms)). |
+| v0 working draft | 12 December 2026 | The key rule of a code: two words joined by a hyphen are one word, and the one word after «Code» is counted once the small words are left out. Over the State's 108 titles the rule gives ten keys that two titles or more share, not four: the four of the rows and six with no row yet (`fr:cdm`, `fr:cjm`, `fr:cmp`, `fr:code-minier`, `fr:code-route`, `fr:cpc`); of the titles that share a key, the first to get a row has it. Short forms: «C. for.» names `fr:code-forestier`, 26 codes now; the BOFiP prints it after «code forestier», the title of the old code in the State's list, but its 15 documents are of 2022 to 2025 and cite the code in force since 1 July 2012. The administration cites a code «often» by a short form, not «more often than by its title»: it prints «code civil» more often than «C. civ.». |

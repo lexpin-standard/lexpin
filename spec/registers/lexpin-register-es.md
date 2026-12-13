@@ -1,6 +1,6 @@
 # LexPin register: Spain (`es`)
 
-**Version:** v0 working draft, 5 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 12 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Spain
 
@@ -32,9 +32,11 @@ a reference writes the labels the Spanish text prints (LEXPIN-4-12), and names n
 | `aeat-ni-ga` | Nota informativa NI GA of the Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria | NI GA 24/2020 → `es:aeat-ni-ga.2020.24` |
 | `bde-mon-cir` | Circular monetaria of the Banco de España | Circular monetaria 1/1998 → `es:bde-mon-cir.1998.1` |
 | `cgpj-reg` | Reglamento of the Consejo General del Poder Judicial | Reglamento 1/2010 → `es:cgpj-reg.2010.1` |
+| `cnmv-cc` | Carta Circular of the Comisión Nacional del Mercado de Valores | Carta Circular 10/1998 → `es:cnmv-cc.1998.10` |
 
 Each example is an act that a Spanish text held prints by that name; the Reglamento of the judicial council is
-printed so by the State journal's record of the Acuerdo that approves it. The number comes first in the citation and the
+printed so by the State journal's record of the Acuerdo that approves it, and the Carta Circular by the securities
+commission's own yearly report. The number comes first in the citation and the
 year second; the key has the year second, as every numbered key has.
 
 Seventeen acts are held as the Boletín Oficial del Estado records each: the journal's own record, with the body, the
@@ -81,6 +83,16 @@ issue of 30 March 2009, is `es:def-om.2009.13`. These are apart from the State's
 site, in series of letters: «NI GA 24/2020 DE 8 DE OCTUBRE» is `es:aeat-ni-ga.2020.24`. A ruling calls one an
 «Instrucción NI GA 23/2020»; the series and the number are what the key reads.
 
+The Comisión Nacional del Mercado de Valores numbers its Cartas Circulares by year: letters that its President sends
+to the firms of the markets. Its own yearly reports say what they are and print their headings
+([`es/registers/cnmv-cartas-circulares/`](../evidence.md#e-es-registers-cnmv-cartas-circulares)): 15 in 1998, «Carta Circular 10/1998, de 24 de
+noviembre», and «Carta Circular 3/1999, de 30 de septiembre», which made known an agreement of the Dirección General
+del Tesoro y Política Financiera and the commission. The reports do not say whether the Cartas Circulares and the
+commission's Circulares (`cnmv-cir`) share one series of numbers. The kind names the document, so the keys of the two
+differ either way. The kind is `cnmv-cc`. A ruling cites the «Carta Circular 13/1998, de 28 de diciembre» of the two
+bodies. No page held prints it. It is read as the commission's, as the commission's Carta Circular 3/1999 made known
+an agreement of the same two bodies: `es:cnmv-cc.1998.13`.
+
 Navarra and the 16 other Autonomous Communities each have a jurisdiction of their own (`es-nc`, `es-ct`). Their
 kinds, and the rule for their keys, are in the register of Spain's Autonomous Communities
 (`lexpin-register-es-regions.md`).
@@ -96,13 +108,14 @@ separa el elemento alfabético y numérico y se emplearán únicamente letras mi
 EYH/ 671/2016 as `eyh671`. The State began to number its Órdenes after 2000: an Orden with no number («Orden de 18
 de diciembre de 1995») has no key by this rule.
 
-The table has 25 values. Eight are the first eight kinds above. Seven are no numbered act: the Constitution (`c`; it is a code cited by a name, `es:ce`), a reform of it
+The table has 25 values. Eight are the first eight kinds above. Eight are no numbered act of the State: the Constitution (`c`; it is a code cited by a name, `es:ce`), a reform of it
 (`ref`), an international agreement (`ai`; an agreement between States is keyed under `int`), a Resolución (`res`:
-«Las resoluciones no se numeran ni por el Estado ni por la mayoría de las CCAA»), and three values that name no act
-(`alia`, `dia`, `sum`). Three are numbered types that each body numbers apart (`ins`, `cir`, `reg`): each one that a
+«Las resoluciones no se numeran ni por el Estado ni por la mayoría de las CCAA»), an Acuerdo (`a`: the State journal's record of an Acuerdo of the State, as the one of the
+Pleno of the Consejo General del Poder Judicial above, has no official number), and three values that name no act
+(`alia`, `dia`, `sum`). A Community that numbers its Resoluciones or its Acuerdos has the kind under its own code, in
+the register of Spain's Autonomous Communities. Three are numbered types that each body numbers apart (`ins`, `cir`, `reg`): each one that a
 text held cites has its body's kind (an Instrucción of the tax agency's Dirección General, and the Circulares of five
-bodies), and so have the Reglamentos of the Consejo General del Poder Judicial; one of any other body has none. One
-is a numbered type whose number a body gives in its own way, with no kind yet (`a`). Six are types of
+bodies), and so have the Reglamentos of the Consejo General del Poder Judicial; one of any other body has none. Six are types of
 Navarra or of an Autonomous Community (`lf`, `dlf`, `dflg`, `df`, `of`, `dlg`): which of them has a kind, and for
 which Community, is in the register of Spain's Autonomous Communities (`lexpin-register-es-regions.md`).
 
@@ -118,10 +131,12 @@ version 0: a ruling of the
 Tribunal Económico-Administrativo Central and a judgment of the Tribunal Supremo are decisions in one case (a court's
 decision is outside version 0, and so is a decision of a judicial nature by a body that is no court, as for
 Ireland). Three names more were open. A Resolución with a number of a department of the tax agency has its kind
-since 4 December 2026 (`aeat-gt-res`). One stays open: a Decreto of an Autonomous Community. The Decreto-ley of a
-Community has its kind since 4 December 2026, read from a record of the Community's own journal where the State's
-journal holds none with the State's identifier, in the register of Spain's regions (`es-an:dl.2010.4` is the one
-cited); the Statutes of seven Communities give them no Decreto-ley.
+since 4 December 2026 (`aeat-gt-res`). The Decreto-ley of a Community has its kind since 4 December 2026, read from
+a record of the Community's own journal where the State's journal holds none with the State's identifier, in the
+register of Spain's regions (`es-an:dl.2010.4` is the one cited); the Statutes of seven Communities give them no
+Decreto-ley. The Decreto of a Community has its kind since 11 December 2026 in the Community of the one cited,
+Castilla-La Mancha, in the register of Spain's regions (`es-cm:d.2021.108`): its own journal numbers its President's
+Decretos and its Government's in one series by year. A Decreto of another Community has no kind yet.
 
 The count of 3 December 2026 read every folder and format under [`es`](../evidence.md#e-es), its 36 PDFs and 83,203 more
 Spanish texts on disk, in parts (articles of laws, rulings and the tax agency's published answers). It found eight names more, each cited only by the rulings of the Dirección
@@ -137,8 +152,23 @@ Territory, in the register of Spain's regions: the Decreto Foral of a Diputació
 Álava's Decreto Normativo de Urgencia Fiscal (`es-vi:dnuf.1999.1`). Two more have Catalonia's kind there since 4
 December 2026: the Resolución of a department of the Generalitat (`es-ct:res.2006.uni53`) and its Orden, read from Catalonia's own journal (`es-ct:o.2009.ecf183`). The one Circular of another body that the rulings
 cite is a «Carta Circular» of the Dirección General del Tesoro y Política Financiera and the Comisión Nacional del
-Mercado de Valores: another name, and open. The acts of the European Union and of other States
-that the texts cite belong to their own registers. Each open type and name is in `../lexpin-register-state.md` with
+Mercado de Valores: another name. It has its kind since 12 December 2026: the commission numbers its Cartas Circulares
+by year, and the cite, read as the commission's (above), is `es:cnmv-cc.1998.13`. The «Acuerdo GOV/19/2013, de 26 de
+febrero» that a ruling cites, the cite of the type `a` while it was open, has Catalonia's kind since 10 December 2026,
+in the register of Spain's regions: its number has the letters of Catalonia's Government, as the «Acuerdo GOV/99/2010»
+that the State's journal prints, so the cite is `es-ct:a.2013.gov19`.
+The «Acuerdo 103/2004» that a ruling cites names no Community, only a body
+of one («La Gerencia Regional de Salud»). It has its kind since 11 December 2026, in the register of Spain's regions:
+Castilla y León's own journal lists the Acuerdo of its Junta of that number, whose point 6 is the ruling's quote word
+for word, so the cite is `es-cl:a.2004.103`. The report of Aragón's advisory board on public contracts («Informe
+13/2018, de 30 de mayo») has its kind since 12 December 2026, in the register of Spain's regions: a body that numbers
+its own documents has a kind named after it, and the board numbers its Informes by year and lists them itself, so the
+cite is `es-ar:jcca-inf.2018.13`. The Orden of a department of another Community («Orden SAN 7/2021, de 26 de
+febrero») names no Community either. It has its kind since 12 December 2026, in the register of Spain's regions: the
+State's database of grants holds the order of Cantabria's department of health whose title is the ruling's word for
+word, and Cantabria's departments number their Órdenes by year with their letters, so the cite is
+`es-cb:o.2021.san7`. So every name that the count found has its kind or is outside version 0. The acts of the
+European Union and of other States that the texts cite belong to their own registers. Each open type and name is in `../lexpin-register-state.md` with
 a cite, its body and the text to get.
 
 Codes cited by a name:
@@ -174,7 +204,7 @@ heading, the article that approves the code under its title, and the code's own 
 ([`es/registers/codes-cited-by-name/`](../evidence.md#e-es-registers-codes-cited-by-name)). The texto refundido of the personal income tax law of 2004
 was repealed in 2007, before the State consolidated it: its copy is the issue of the journal that published it.
 
-Short forms. The tax administration cites a law or a code by a short form more often than by its title. Each
+Short forms. The tax administration often cites a law or a code by a short form. Each
 binding ruling of the Dirección General de Tributos prints, in its field «NORMATIVA», the short form beside the act's
 number («LIVA, Ley 37/1992»), so the count of all 73,712 rulings on disk gives the act each form names
 ([`es/registers/short-forms/`](../evidence.md#e-es-registers-short-forms): in how many rulings, one ruling each). The table lists the forms
@@ -237,3 +267,10 @@ Worked examples:
 | v0 working draft | 4 December 2026 | The Resolución of a department of the Generalitat de Catalunya leaves the open names: Catalonia has the kind `res` in the register of Spain's regions, from the State journal's record of one with the State's identifier, so the cite is `es-ct:res.2006.uni53`. |
 | v0 working draft | 4 December 2026 | The Orden of a department of the Generalitat de Catalunya leaves the open names: Catalonia has the kind `o` in the register of Spain's regions, read from Catalonia's own journal, which gives the cited Orden its identifier (`eli/es-ct/o/2009/04/08/ecf183/dof`), so the cite is `es-ct:o.2009.ecf183`. |
 | v0 working draft | 5 December 2026 | Every worked example names its edition (LexPin v0, LEXPIN-4-01): the day the BOE's consolidated text of each act states (Ley 35/2006 `@2026-03-04`, the RIRPF `@2026-02-28`, the TRLIRNR `@2023-05-25`, Orden HFP/1335/2021 `@2023-04-25`). |
+| v0 working draft | 10 December 2026 | The Acuerdo (`a`) leaves the open types: the State journal's record of an Acuerdo of the State has no official number, so it is no numbered act of the State, and Catalonia's Acuerdo has Catalonia's kind (`es-ct:a.2010.gov99`), read from the State journal's search of its legislation, in the register of Spain's regions. The «Acuerdo 103/2004» that a ruling cites names no Community: a name, open. |
+| v0 working draft | 11 December 2026 | The Decreto of an Autonomous Community leaves the cited names with no kind: the one cited is of Castilla-La Mancha, whose Ley 11/2003 (artículo 37) gives a Decreto to its President and to its Government, and whose own journal numbers the two in one series by year; the cite is `es-cm:d.2021.108`, in the register of Spain's regions. |
+| v0 working draft | 11 December 2026 | The «Acuerdo 103/2004» that a ruling cites leaves the cited names with no kind: the ruling names no Community, and Castilla y León's own journal lists one Acuerdo of its Junta of that number, whose point 6 is the ruling's quote word for word ([`es/registers/bocyl-acuerdos/`](../evidence.md#e-es-registers-bocyl-acuerdos)), so the cite is `es-cl:a.2004.103`. Spain's open types and names: 6. |
+| v0 working draft | 12 December 2026 | The report of Aragón's advisory board on public contracts that a ruling cites leaves the cited names with no kind: a body that numbers its own documents has a kind named after it, and the board's own list shows its Informes numbered by year ([`es/registers/aragon-jcca-informes/`](../evidence.md#e-es-registers-aragon-jcca-informes)), so the cite is `es-ar:jcca-inf.2018.13`, in the register of Spain's regions. Spain's open types and names: 5. |
+| v0 working draft | 12 December 2026 | The kind `cnmv-cc`: the Cartas Circulares of the Comisión Nacional del Mercado de Valores, which its President sends, numbered by year; read from the commission's own yearly reports of 1998 and 1999 ([`es/registers/cnmv-cartas-circulares/`](../evidence.md#e-es-registers-cnmv-cartas-circulares)). The «Carta Circular 13/1998» that a ruling cites, of the Dirección General del Tesoro y Política Financiera and the commission, leaves the cited names with no kind: no page held prints it, and it is read as the commission's, as its Carta Circular 3/1999 of the same two bodies is, so it is `es:cnmv-cc.1998.13`. Spain's open types and names: 4. |
+| v0 working draft | 12 December 2026 | The «Orden SAN 7/2021» that a ruling cites with no Community named leaves the cited names with no kind, the last of them: the State's database of grants holds the order of Cantabria's department of health whose title is the ruling's word for word, and Cantabria's departments number their Órdenes by year with their letters ([`es/registers/cantabria-ordenes/`](../evidence.md#e-es-registers-cantabria-ordenes)), so the cite is `es-cb:o.2021.san7`, in the register of Spain's regions. Spain's open types and names: 3, all types of a Community. |
+| v0 working draft | 12 December 2026 | Navarra's Decreto Foral has its kind, in the register of Spain's regions: Navarra's Ley Foral 14/2004 gives the President's decrees a name of their own («Decretos Forales del Presidente», artículo 32.2), and Navarra's own journal numbers them by year apart from the Government's ([`es/registers/bon-decretos-forales/`](../evidence.md#e-es-registers-bon-decretos-forales)), so `es-nc:df` is the Government's series (`es-nc:df.2019.35`), as it is the Diputación's in Bizkaia, and a Decreto Foral of the President has no kind. Spain's open types and names: 2, both types of a Community. |
