@@ -83,7 +83,11 @@ export type PlaceText =
 /** One part of a parsed text: its words. */
 export interface ParsedPart { content: string }
 
-/** The form `eu_articles`: `{ articles: { art_44 }, annexes: { annex_III }, recitals?: { recital_1 } }`. */
+/**
+ * The form `eu_articles`: `{ articles: { art_44 }, annexes: { annex_III }, recitals?: { recital_1 } }`. An act that
+ * prints one annex and no number for it keeps it as `annex` (the only key of `annexes`); its place is `anx_1`, a
+ * counted label (LEXPIN-4-13).
+ */
 export interface EuArticlesText {
   articles: Readonly<Record<string, ParsedPart>>;
   annexes?: Readonly<Record<string, ParsedPart>>;
@@ -305,7 +309,7 @@ function narrowEuArticles(
   if (segment.to !== undefined) return { text: whole(), narrowedBy: 0 };
   const parsed = parsedOf();
   const [group, key] = segment.kind === 'art' ? [parsed.articles, `art_${segment.label}`]
-    : segment.kind === 'anx' ? [parsed.annexes, `annex_${segment.label.toUpperCase()}`]
+    : segment.kind === 'anx' ? [parsed.annexes, euAnnexKeyOf(parsed.annexes, segment.label)]
       : [parsed.recitals, `recital_${segment.label}`];
   const content = group !== undefined && Object.prototype.hasOwnProperty.call(group, key) ? group[key]!.content : null;
   if (content === null) return { error: 'place_not_in_text', at: segmentText(segment) };
@@ -316,6 +320,12 @@ function narrowEuArticles(
     return { text: words, narrowedBy: at + 2 };
   }
   return { text: content, narrowedBy: at + 1 };
+}
+
+/** The key of an annex of `eu_articles`: `annex_III` for `anx_iii`; `annex` for `anx_1` where the act prints one annex and no number for it (LEXPIN-4-13). */
+function euAnnexKeyOf(annexes: EuArticlesText['annexes'], label: string): string {
+  const keys = annexes === undefined ? [] : Object.keys(annexes);
+  return label === '1' && keys.length === 1 && keys[0] === 'annex' ? 'annex' : `annex_${label.toUpperCase()}`;
 }
 
 const CIVA_ARTICLE = /^([0-9]+)(?:-([a-z]))?$/;

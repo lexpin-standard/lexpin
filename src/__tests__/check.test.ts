@@ -19,6 +19,30 @@ const ref = (text: string): LegalRef => {
   return parsed.ref;
 };
 
+/** An act that prints one annex and no number for it (Directive 2003/49/EC's «ANNEX»): its parse keeps it as `annex`. */
+const ONE_ANNEX: LibraryEdition = {
+  id: '2013-07-01',
+  whole: () => 'the whole Directive 2003/49',
+  form: {
+    form: 'eu_articles',
+    annexesWithPoints: [],
+    parsed: () => ({
+      articles: { art_3: { content: 'Article 3 Definitions.' } },
+      annexes: { annex: { content: 'List of companies covered by Article 3(a) of the Directive' } },
+    }),
+  },
+};
+/** Two annexes, one of them kept as `annex`: no counted label (the act numbers an annex). */
+const ANNEX_AND_NUMBERED: LibraryEdition = {
+  id: '2013-07-02',
+  whole: () => 'an act with two annexes',
+  form: {
+    form: 'eu_articles',
+    annexesWithPoints: [],
+    parsed: () => ({ articles: {}, annexes: { annex: { content: 'Annex.' }, annex_II: { content: 'ANNEX II' } } }),
+  },
+};
+
 const DIRECTIVE: LibraryEdition = {
   id: '2025-04-14',
   whole: () => 'the whole Directive',
@@ -203,7 +227,7 @@ const LIBRARY: PlaceLibrary = {
   kindsOf: (jur) => (jur === 'pt' ? new Set(['dl', 'lei']) : undefined),
   editionOf: (work, edition) => {
     const editions: Record<string, LibraryEdition[]> = {
-      'eu:dir.2006.112': [DIRECTIVE], 'pt:civa': [CIVA], 'pt:dl.2008.102': [WHOLE], 'es:l.1992.37': [ONE_PLACE],
+      'eu:dir.2006.112': [DIRECTIVE], 'eu:dir.2003.49': [ONE_ANNEX, ANNEX_AND_NUMBERED], 'pt:civa': [CIVA], 'pt:dl.2008.102': [WHOLE], 'es:l.1992.37': [ONE_PLACE],
       'fr:cibs': [CODE, WHOLE_CODE, FOLDED_CODE, TOP_FOLDED, TWINS, AFTER, DEEP_BEFORE, KEYS_OUT_OF_ORDER, NEXT_HELD, PART_HELD, BOTH_HELD, NONE_HELD, BAD_HELD, RANGE_HELD],
       'pt:lei.2020.1': [RECTIFIED, { ...WHOLE, id: '2021-01-01', period: { from: '2021-01-06' } }],
     };
@@ -270,6 +294,16 @@ describe('how far a place is narrowed', () => {
 
   it('an edition that holds one place answers for that place', () => {
     expect(place('es:l.1992.37@2024-01-01/art_9/par_uno/pnt_1')).toMatchObject({ ok: true, narrowedBy: 2 });
+  });
+
+  it('`eu_articles`: an act that numbers none of its annexes has its one annex at `anx_1`, a counted label (LEXPIN-4-13)', () => {
+    expect(place('eu:dir.2003.49@2013-07-01/anx_1')).toMatchObject({ ok: true, narrowedBy: 1, text: 'List of companies covered by Article 3(a) of the Directive' });
+    expect(place('eu:dir.2003.49@2013-07-01/anx_2')).toEqual({ ok: false, error: 'place_not_in_text', at: 'anx_2' });
+    // The act prints no «I»: a label that is not the count is no place of it.
+    expect(place('eu:dir.2003.49@2013-07-01/anx_i')).toEqual({ ok: false, error: 'place_not_in_text', at: 'anx_i' });
+    // Where the act numbers an annex, no annex is counted: `anx_1` is the annex numbered 1, here none.
+    expect(place('eu:dir.2003.49@2013-07-02/anx_1')).toEqual({ ok: false, error: 'place_not_in_text', at: 'anx_1' });
+    expect(place('eu:dir.2003.49@2013-07-02/anx_ii')).toMatchObject({ ok: true, text: 'ANNEX II' });
   });
 
   it('entries keyed by their places (`path_entries`): to the deepest place that has an entry, its parts with it', () => {

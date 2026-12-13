@@ -1,25 +1,29 @@
 # LexPin register: the voivodeships of Poland
 
-**Version:** v0 working draft, 4 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for the voivodeships of Poland
 
 LEXPIN-5-07: this file is the register of the acts of the voivodeship journals of Poland. A voivodeship is a region
-whose assembly makes local law that binds in its area, so it is a jurisdiction of its own, under its ISO 3166-2 code
+whose assembly makes local law that binds in its area. So it is a jurisdiction of its own, under its ISO 3166-2 code
 in lower case (LEXPIN-4-04): `pl-02` is dolnośląskie, `pl-14` is mazowieckie. An act of the State's journals is never
 under a voivodeship's code. The default language is Polish (`pl`): a reference writes the labels the Polish text
-prints (LEXPIN-4-12), and names no `lang`.
+prints (LEXPIN-4-12) and names no `lang`.
 
 The law on publication has each voivode give out a journal: «Wojewoda wydaje wojewódzki dziennik urzędowy.» (art.
-23). It prints the local law of the voivode and of the voivodeship's assembly, the agreements between the voivodeship,
-the State's administration and the local authorities, the voivodeship's budget, and the acts of every district and
-municipality in it (art. 13).
+23). The journal prints (art. 13):
 
-An act of the voivode, or of an organ of the voivodeship (its assembly, the sejmik, and its executive board, the
-zarząd: «Organami samorządu województwa są: 1) sejmik województwa; 2) zarząd województwa.», the law on the
-voivodeship's self-government, art. 15), has a key under the voivodeship's code. The voivode is a body of the State;
-its acts are printed in the voivodeship's journal, so they are keyed there. An act of a district or a municipality
-is local (clause 1): it has no key, though the same journal prints it.
+- the local law of the voivode and of the voivodeship's assembly;
+- the agreements between the voivodeship, the State's administration and the local authorities;
+- the voivodeship's budget;
+- the acts of every district and municipality in the voivodeship.
+
+An act of the voivode, or of an organ of the voivodeship, has a key under the voivodeship's code. The organs are the
+assembly (the sejmik) and the executive board (the zarząd). The law on the voivodeship's self-government says so (art.
+15): «Organami samorządu województwa są: 1) sejmik województwa; 2) zarząd województwa.»
+
+The voivode is a body of the State. Its acts are printed in the voivodeship's journal, so they are keyed there. An act
+of a district or a municipality is local (clause 1): it has no key, though the same journal prints it.
 
 The key rule:
 
@@ -27,13 +31,13 @@ The key rule:
   (`POL_WOJ_DS/2025/328`). The key is the voivodeship's code, the kind, the year and the position:
   `POL_WOJ_DS/2025/328` is `pl-02:uchwala.2025.328`, and that key gives back `POL_WOJ_DS/2025/328`. The voivodeship's
   code says which journal, so the key has no fourth part.
-- The kind is the type that the journal's record prints, as for every Polish act (`lexpin-register-pl.md`): the type
-  in small letters, each Polish letter as its plain letter, a space as `-`. The spaces at the type's ends are taken
-  away first: a journal's own list of types prints «Porozumienie » with a space.
+- The kind is the type that the journal's record prints, as for every Polish act (`lexpin-register-pl.md`). It is the
+  type in small letters, each Polish letter as its plain letter and a space as `-`. Spaces at the ends of the type are
+  taken away first: a journal's own list of types prints «Porozumienie » with a space.
 - Who made the act is the record's field `releasedBy` («Sejmik Województwa Dolnośląskiego»), never the title. A record
   that names no organ of the journal's voivodeship gives no key.
-- A voivodeship has a kind when the journal's record of one act of it is held: the first act of 2025 of each organ
-  and each type ([`pl/registers/voivodeship-journals/`](../evidence.md#e-pl-registers-voivodeship-journals)).
+- A voivodeship has a kind when the journal's record of one act of that kind is held. The records held are those of
+  the first act of 2025 of each organ and each type ([`pl/registers/voivodeship-journals/`](../evidence.md#e-pl-registers-voivodeship-journals)).
 
 | Kind | Type | The key from the journal's record |
 | --- | --- | --- |
@@ -71,19 +75,19 @@ The key rule:
 | `pl-28` | warmińsko-mazurskie | Dz. Urz. Woj. Warmińsko-Mazurskiego | `POL_WOJ_WM` | `POL_WOJ_WM/2025/853` → `pl-28:uchwala.2025.853` (Uchwała nr X/169/25 Sejmiku Województwa Warmińsko-Mazurskiego) |
 | `pl-32` | zachodniopomorskie | Dz. Urz. Woj. Zachodniopomorskiego | `POL_WOJ_ZP` | `POL_WOJ_ZP/2025/534` → `pl-32:uchwala.2025.534` (Uchwała Nr VI/81/25 Sejmiku Województwa Zachodniopomorskiego) |
 
-Each example is the first act of 2025 of each organ and each type in the voivodeship's journal, as the journal's own
-record prints it, held on disk ([`pl/registers/voivodeship-journals/`](../evidence.md#e-pl-registers-voivodeship-journals)): 149 records of 13 journals.
-The voivodeship's name is the one the government legislation centre's list of journals gives it.
+Each example is the first act of 2025 of its organ and its type in the voivodeship's journal, as the journal's own
+record prints it. The records are held on disk ([`pl/registers/voivodeship-journals/`](../evidence.md#e-pl-registers-voivodeship-journals)): 149 records
+of 13 journals. Each voivodeship's name is the one that the government legislation centre's list of journals gives it.
 
 Some things are not reached:
 
-- The journals of kujawsko-pomorskie (`pl-04`), lubelskie (`pl-06`) and wielkopolskie (`pl-30`): their sites
-  answered no request on 4 December 2026, so no record of an act of them is held, and they have no kind yet.
+- The journals of kujawsko-pomorskie (`pl-04`), lubelskie (`pl-06`) and wielkopolskie (`pl-30`). Their sites answered
+  no request on 4 December 2026. So no record of an act of them is held, and they have no kind yet.
 - An act of a district or a municipality is local (clause 1): it has no key, though the voivodeship's journal prints
   it.
 - The marshal chairs the voivodeship's board («W skład zarządu województwa, liczącego 5 osób, wchodzi marszałek
-  województwa jako jego przewodniczący», art. 31) and is no organ of the voivodeship (art. 15): an act whose record
-  names the marshal only has no key.
+  województwa jako jego przewodniczący», art. 31). The marshal is no organ of the voivodeship (art. 15), so an act
+  whose record names the marshal only has no key.
 - No text held cites a place of a voivodeship journal («Dz. Urz. Woj. Dolnośląskiego z 2025 r. poz. 328»), so the
   citation reader does not read one yet.
 
@@ -91,4 +95,5 @@ Some things are not reached:
 
 | Version | Date | Change |
 | --- | --- | --- |
-| v0 working draft | 4 December 2026 | Written. Thirteen voivodeships of Poland are jurisdictions under their ISO 3166-2 codes: an act of the voivode or of an organ of the voivodeship is keyed by its position in the voivodeship's journal, its kind the type the journal's record prints, who made it the record's `releasedBy` (`POL_WOJ_DS/2025/328` is `pl-02:uchwala.2025.328`). Three journals did not answer and have no kind. |
+| v0 working draft | 4 December 2026 | Written. Thirteen voivodeships of Poland are jurisdictions under their ISO 3166-2 codes. An act of the voivode or of an organ of the voivodeship is keyed by its position in the voivodeship's journal. Its kind is the type the journal's record prints, and who made it is the record's `releasedBy` (`POL_WOJ_DS/2025/328` is `pl-02:uchwala.2025.328`). Three journals did not answer and have no kind. |
+| v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
