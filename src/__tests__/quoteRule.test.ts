@@ -11,6 +11,10 @@ import {
 } from '../legalRef.js';
 import { digestOfNormalised, findQuote, quoteDigest, quotePartOf } from '../quoteDigest.js';
 
+/** A test that sweeps every code point takes seconds: GitHub's runner took 6.6 s for one (the release of 0.7.0, 15 December
+ * 2026), past vitest's default of 5 s. Its limit is this one. */
+const SWEEP_MS = 60_000;
+
 const codePoints = (ranges: ReadonlyArray<readonly [number, number]>): number[] => ranges.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i));
 const same = (a: string, b: string): void => {
   expect(n(a), `${JSON.stringify(a)} and ${JSON.stringify(b)}`).toBe(n(b));
@@ -131,7 +135,7 @@ describe('step 5: nothing before the first word or after the last', () => {
         if (n(once) !== once) throw new Error(`U+${cp.toString(16)} in ${JSON.stringify(t)}`);
       }
     }
-  });
+  }, SWEEP_MS);
 
   it('the rule is the same on its own answer for two marks side by side: U+02BC is a letter, but no word character for step 3 (a)', () => {
     const marks = [...codePoints(SINGLE_MARKS), ...codePoints(QUOTATION_MARKS)].map((cp) => String.fromCodePoint(cp));
@@ -216,7 +220,7 @@ describe('the words a reference carries (LEXPIN-4-17)', () => {
       const w = quoteWordsOf(`x${String.fromCodePoint(cp)}y z${String.fromCodePoint(cp)}`);
       for (const word of [w!.first, w!.last!]) expect(readQuoteWord(word), `U+${cp.toString(16)}`).toBe(word);
     }
-  });
+  }, SWEEP_MS);
 });
 
 describe('a quote at its place: counted at whole words; found by the reference alone', () => {
@@ -258,7 +262,7 @@ describe('the Unicode data is 17.0.0: what it adds over 16.0.0 is in the code', 
       const punct = /\p{P}/u.test(c) || added17Punct.has(cp);
       if (isQuoteWordCharacter(c) !== word || isQuotePunctuation(c) !== punct) throw new Error(`U+${cp.toString(16)}`);
     }
-  });
+  }, SWEEP_MS);
 
   it('the lower-case letters 17.0.0 adds are read as 17.0.0 reads them, on an engine of 16.0.0 too', () => {
     expect(n('꟎')).toBe('꟏');

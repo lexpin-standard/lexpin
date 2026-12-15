@@ -10,6 +10,10 @@ import { quoteFingerprint, compareQuote, fingerprintNamedBy, isQuoteDigest, NoWe
 import { quoteDigest, quotePartOf } from '../quoteDigest.js';
 import { normaliseQuoteText, parseLegalRef } from '../legalRef.js';
 
+/** A test that sweeps every code point takes seconds: GitHub's runner took 6.6 s for one (the release of 0.7.0, 15 December
+ * 2026), past vitest's default of 5 s. Its limit is this one. */
+const SWEEP_MS = 60_000;
+
 const VECTORS = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../vectors/legal-reference-vectors.json');
 const vectors = JSON.parse(fs.readFileSync(VECTORS, 'utf8')) as { quotes: Array<{ text: string; normalised: string; digest?: string; quote: string | null }> };
 
@@ -67,7 +71,7 @@ describe('the fingerprint of a quote, in a browser or in Node', () => {
     expect(faults).toEqual([]);
     expect(WHITE_SPACE).toHaveLength(25);
     expect(normaliseQuoteText('a\u180eb')).toBe('a\u180eb');
-  });
+  }, SWEEP_MS);
 
   it('isQuoteDigest takes exactly what the grammar takes after the words and `:`', () => {
     for (const s of ['49f8bcb1cb1a761c', '0000000000000000', 'ffffffffffffffff', '49F8BCB1CB1A761C', '49f8bcb1cb1a761', '49f8bcb1cb1a761c0', 'g9f8bcb1cb1a761c', ' 49f8bcb1cb1a761c', '', ...textsOf(50)])
