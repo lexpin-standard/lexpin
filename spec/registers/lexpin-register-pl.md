@@ -107,6 +107,7 @@ The official journals whose acts have a key are a closed list:
 | Dziennik Urzędowy Komendy Głównej Policji | `DU_KGP` | `du-kgp` |
 | Dziennik Urzędowy Komendy Głównej Straży Granicznej | `KOMENDA_GLOWNA_STRAZY_GRANICZNEJ` | `komenda-glowna-strazy-granicznej` |
 | Dziennik Urzędowy Urzędu Komunikacji Elektronicznej | `URZAD_KOMUNIKACJI_ELEKTRONICZNEJ` | `urzad-komunikacji-elektronicznej` |
+| Dziennik Urzędowy Urzędu Lotnictwa Cywilnego | `URZAD_LOTNICTWA_CYWILNEGO` | `urzad-lotnictwa-cywilnego` |
 
 The fourth part of a key is the journal's code in small letters, with `-` for `_`. The Sejm's service holds the
 Dziennik Ustaw and the Monitor Polski.
@@ -121,17 +122,28 @@ The Komisja issues a recommendation by a resolution in its journal. «Uchwała n
 dnia 26 lutego 2024 r. w sprawie wydania Rekomendacji G» is `DU_KNF/2024/5`, so `pl:uchwala.2024.5.du-knf`. Evidence:
 [`pl/registers/journal-knf/`](../evidence.md#e-pl-registers-journal-knf).
 
-The eight journals after it belong to three ministers and five central offices. Each is on its own site, which serves
+The nine journals after it belong to three ministers and six central offices. Each is on its own site, which serves
 the same interface with the journal's code. Each is also on the government legislation centre's list of official
 journals, with that site. `DU_KGP/2026/130` is position 130 of 2026 of the journal of the Komenda Główna Policji, and
 its record prints the type «Zarządzenie», so it is `pl:zarzadzenie.2026.130.du-kgp`. Position 130 of 2026 of the
 Dziennik Ustaw is another act.
 
-On 11 December 2026 the eight sites held 9,181 acts, of 13 types. A record's printed place does not always name its
-journal («DZ. URZ. 2026.130»). So a key comes from the record's journal, year and position. The positions of each year
-run from 1, with two exceptions: the Centralne Biuro Antykorupcyjne's list of 2007 starts at 2, and the Urząd
-Komunikacji Elektronicznej's list of 2021 has no position 16. Up to 2012 some of these journals print an issue number
-too. A key has none, as for the Dziennik Ustaw. Evidence: [`pl/registers/journals-eli/`](../evidence.md#e-pl-registers-journals-eli).
+On 11 December 2026 eight of the sites held 9,181 acts. The ninth journal, the Urząd Lotnictwa Cywilnego's, held
+1,855 acts on 13 December 2026. So the nine journals hold 11,036 acts, of 13 types. A record's printed place does not
+always name its journal («DZ. URZ. 2026.130»). So a key comes from the record's journal, year and position. The
+positions of each year run from 1, with three exceptions: the Centralne Biuro Antykorupcyjne's list of 2007 starts at
+2, the Urząd Komunikacji Elektronicznej's list of 2021 has no position 16, and the Urząd Lotnictwa Cywilnego's list of
+2012 has no position 104. Up to 2012 some of these journals print an issue number too. A key has none, as for the
+Dziennik Ustaw. Evidence: [`pl/registers/journals-eli/`](../evidence.md#e-pl-registers-journals-eli).
+
+The law of the value added tax names the journal of the Urząd Lotnictwa Cywilnego: «w drodze obwieszczenia, w
+Dzienniku Urzędowym Urzędu Lotnictwa Cywilnego». Its site answers no automated request. It answered none on 4 December
+2026 and none on 11 December 2026. So on 13 December 2026 the editor saved its pages by hand, in a browser: its list of
+journals and its list of each year. Nothing was done to get around the refusal. No record of an act was fetched, so
+the record of each latest act is that act's item in its year's list. The item gives the journal, the year, the
+position and the type, so it gives the key. `URZAD_LOTNICTWA_CYWILNEGO/2026/36` is position 36 of 2026, and its item
+prints the type «Obwieszczenie», so it is `pl:obwieszczenie.2026.36.urzad-lotnictwa-cywilnego`. Its six types are
+kinds above: «Komunikat», «Ogłoszenie», «Obwieszczenie», «Wytyczne», «Decyzja» and «Zarządzenie».
 
 Eleven of the 13 types are kinds of the Sejm's service. Two are not: «Aneks» and «Zarządzenie wewnętrzne». Each of the
 two is a kind by the rule for every kind: the journal's record of one act of it is held. They are the last two rows
@@ -177,9 +189,8 @@ of the law's own list (art. 8):
 
 - the journals of the ministers («dzienniki urzędowe ministrów kierujących działami administracji rządowej») whose
   sites serve no code, 23 of the 26 that the government legislation centre lists;
-- the journals of the central offices («dzienniki urzędowe urzędów centralnych») whose sites serve none, 13 of the 18
-  central offices it lists, among them the Urząd Lotnictwa Cywilnego's. The law of the value added tax names that
-  journal, and its site answered no request on 4 December 2026 and again on 11 December 2026;
+- the journals of the central offices («dzienniki urzędowe urzędów centralnych») whose sites serve none, 12 of the 18
+  central offices it lists;
 - the journals of three voivodeships («wojewódzkie dzienniki urzędowe»: kujawsko-pomorskie, lubelskie,
   wielkopolskie), whose sites did not answer. The 13 others are in the register of Poland's voivodeships
   (`lexpin-register-pl-regions.md`), each under the voivodeship's code.
@@ -241,3 +252,4 @@ until a reader names the edition (LEXPIN-4-01).
 | v0 working draft | 11 December 2026 | Eight journals of ministers and of central offices have their code. Each journal's code comes from the journal's own site's identifier of its acts, as the Komisja Nadzoru Finansowego's does. Three are the journals of the Ministers of Health (`dum-mz`), of the Interior and Administration (`ministra-spraw-wewnetrznych-i-administracji`) and of Agriculture and Rural Development (`ministra-rolnictwa-i-rozwoju-wsi`). Five are those of the Centralne Biuro Antykorupcyjne (`centralne-biuro-antykorupcyjnego`), the Generalna Dyrekcja Dróg Krajowych i Autostrad (`du-gddkia`), the Komenda Główna Policji (`du-kgp`: `DU_KGP/2026/130` is `pl:zarzadzenie.2026.130.du-kgp`), the Komenda Główna Straży Granicznej (`komenda-glowna-strazy-granicznej`) and the Urząd Komunikacji Elektronicznej (`urzad-komunikacji-elektronicznej`). Two kinds come in from their records: `aneks` and `zarzadzenie-wewnetrzne`. The journals of the other ministers and central offices stay without a code, among them the Urząd Lotnictwa Cywilnego's, whose site answered no request. |
 | v0 working draft | 12 December 2026 | The journals with no code are four groups, not four journals. The central offices whose journals have no code are 13 of 18. The government legislation centre's list of the offices' journals also names the Komisja Nadzoru Finansowego and the Narodowy Bank Polski, which are no central office. So the Narodowy Bank Polski's journal was counted twice. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 13 December 2026 | The journal of the Urząd Lotnictwa Cywilnego has its code, `urzad-lotnictwa-cywilnego`. Its site answers no automated request. So the editor saved its pages by hand, in a browser: the list of its journals and the list of each year. It holds 1,855 acts of 2012 to 2026, of six types, each a kind of the register. No record of an act was fetched, so each latest act's record is its item in its year's list. `URZAD_LOTNICTWA_CYWILNEGO/2026/36` is `pl:obwieszczenie.2026.36.urzad-lotnictwa-cywilnego`. Nine journals of ministers and of central offices now have their code. The central offices whose journals have no code are 12 of 18. |

@@ -1,6 +1,6 @@
 # LexPin register: Spain's Autonomous Communities
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 14 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Spain's Autonomous Communities
 
@@ -24,7 +24,11 @@ Decreto Foral of the President ([`es/registers/acts-of-navarra/`](../evidence.md
 the rank («Ley Foral»). The State's identifier of that act has Navarra's code and the table's value of the type:
 `eli/es-nc/lf/1993/11/15/12`. The number is Navarra's own, by year, so the key is made as the State's is:
 `es-nc:lf.1993.12`. The year is the number's: the State's journal printed that law on 12 January 1994. A foral rank on
-a record that is not Navarra's gives no key.
+a record of the State's journal whose body is not Navarra gives no key. The State's journal holds no act of the
+Historical Territories of the Basque Country: their Normas Forales and Decretos Forales are keyed from each Territory's
+own journal (the section «The Historical Territories»). The journal's own search of its legislation shows it
+([`es/registers/acts-of-the-territories/source/boe-search.json`](../evidence.md#e-es-registers-acts-of-the-territories-source-boe-search-json)): its list of ranks has no «Norma
+Foral», its list of bodies names no Territory, and each of its 1,173 acts of a foral rank is Navarra's.
 
 Navarra's Ley Foral 14/2004 gives the form of Decreto Foral to its Government (artículo 12.3) and the name «Decretos
 Forales del Presidente» to its President's (artículo 32.2). Navarra's own journal, the Boletín Oficial de Navarra,
@@ -76,7 +80,10 @@ The key rule:
   own journal lists the Junta's numbered 1 to 160, none twice, with no 154 (its search of that number finds none). In
   2004 it lists the President's 1 to 13. «Acuerdo 6/2004» is the Junta's of 8 January and the President's of 30 April.
   So `es-cl:a` is the Junta's series, and the title says whose an Acuerdo is. Each of the Junta's 155 titles of 2004
-  in the regular form names «de la Junta de Castilla y León» right after the day. Of the President's 13, eleven name
+  in the regular form names «de la Junta de Castilla y León» right after the day. The other four numbers are the
+  Junta's too, as the journal's search of each number shows: the titles of 38, 50 and 93 print a slip («Acuerdo de
+  38/2004», «.Acuerdo 50/2004», «de 8 de julio,de la Junta»), and the month's list does not list 76. Each still names
+  the Junta after its day, and takes its key (`es-cl:a.2004.38`). Of the President's 13, eleven name
   «del Presidente de la Junta de Castilla y León» there, and two name no body. An Acuerdo has the key `es-cl:a` only
   when its title names the Junta right after its day; a President's Acuerdo has no kind yet. The «Acuerdo 103/2004»
   that a ruling cites with no Community named is the Junta's: its point 6 is the ruling's quote word for word, and it
@@ -244,3 +251,4 @@ until a reader names the edition (LEXPIN-4-01).
 | v0 working draft | 12 December 2026 | Navarra's Decreto Foral (`df`) is its Government's series. Its Ley Foral 14/2004 gives the President's decrees a name of their own («Decretos Forales del Presidente», artículo 32.2). Navarra's own journal numbers them by year apart from the Government's (of 2019: the Government's 1 to 337, the President's 7 and 22 to 37; [`es/registers/bon-decretos-forales/`](../evidence.md#e-es-registers-bon-decretos-forales)). The State journal's records of the Government's «Decreto Foral 35/2019» and the President's «Decreto Foral 7/2019» are held. The first is `es-nc:df.2019.35`; the second has no kind, as a Decreto Foral of Bizkaia's Diputado General has none. Navarra's Orden Foral is still open. |
 | v0 working draft | 12 December 2026 | Castilla y León's Acuerdo has the key `es-cl:a` only when its title names the Junta right after its day. The Junta and its President number their Acuerdos apart, and in 2004 each number up to 13 names an act of each. The State journal's record names the Community, not the body. Of 2004, each of the Junta's 155 titles in the regular form names «de la Junta de Castilla y León» there. Each of the President's 13 names the President there or no body ([`es/registers/bocyl-acuerdos/`](../evidence.md#e-es-registers-bocyl-acuerdos)). The rule for when a Community has a kind names each official source that a kind is read from. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 14 December 2026 | Two answers on Spain's regions. Castilla y León, 2004: the four numbers of the Junta that the regular form misses (38, 50, 76 and 93) are the Junta's too, so 155 titles and these four make the 159 numbers. A foral rank gives no key on a record of the State's journal whose body is not Navarra. The State's journal holds no act of the Historical Territories, as its own search of its legislation shows: their acts are keyed from each Territory's own journal. |

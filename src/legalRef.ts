@@ -12,7 +12,7 @@
  *
  * THE STRING
  *
- *   ref      = jur ":" act "@" edition [ ":" lang ] [ "/" path ] [ "!" reading ] [ "#q=" digest ]
+ *   ref      = jur ":" act "@" edition [ ":" lang ] [ "/" path ] [ "!" reading ] [ "#q=" quote ]
  *   jur      = an ISO 3166-1 code in lower case ("pt"), a region of one ("pt-20"), "eu", or "int"
  *              (an agreement between States)
  *   act      = name | kind "." year "." id [ "." extra ]        (see THE ACT PART below)
@@ -20,7 +20,9 @@
  *   lang     = a BCP 47 code in lower case, written only when it is not the act's default
  *   path     = segment *( "/" segment );  segment = kind "_" label [ ".." label ]
  *   reading  = "a-contrario"
- *   digest   = the first 16 hex characters of the SHA-256 of the quote, normalised
+ *   quote    = first [ ".." last ] ":" digest: the first and the last word of the quote, normalised (lower case,
+ *              in UTF-8 as they are: the one part of a reference outside ASCII), and the first 16 hex characters of
+ *              the SHA-256 of the normalised quote (`normaliseQuoteText`, LexPin v0 clause 4.7)
  *
  *   pt:civa@2026-05-20/anx_lista-i/pnt_2.27          CIVA Lista I verba 2.27, the edition of 20-05-2026
  *   pt:civa@2026-05-20/art_6/par_6/pnt_a!a-contrario CIVA Art. 6.º n.º 6 a), a contrario
@@ -99,6 +101,13 @@ export const LEGAL_REF_KINDS = Object.freeze([
   'cit',
   /** A subsection under a section: a container, written only when the numbering restarts inside it. */
   'ssct',
+  /**
+   * A provision an act numbers outside its articles, in a series of its own: a Spanish disposición adicional,
+   * transitoria, derogatoria or final. Each label keeps the word of its series, as the act prints four series apart
+   * (LEXPIN-4-12): «Disposición adicional sexta» is `dsp_adicional-sexta`, «Disposición derogatoria» `dsp_derogatoria`.
+   * Added 2026-12-14, at the end, so no kind before it moves.
+   */
+  'dsp',
 ] as const);
 export type LegalRefKind = (typeof LEGAL_REF_KINDS)[number];
 
@@ -143,6 +152,11 @@ export interface LegalRef {
   /** From the widest part to the smallest. Empty: the whole act. */
   path: LegalRefSegment[];
   reading?: LegalRefReading;
+  /**
+   * The first and the last word of the exact words meant at that place, normalised (`quoteWordsOf`): with
+   * `quoteDigest`, what a reference carries after `#q=`. Both or neither.
+   */
+  quoteWords?: QuoteWords;
   /** `quoteDigest` of the exact words meant at that place. The words themselves are kept beside the reference. */
   quoteDigest?: string;
 }
@@ -207,13 +221,14 @@ export function parseLegalRef(input: string): LegalRefParse {
   if (typeof input !== 'string' || input.length === 0) return bad('empty', '');
   let rest = input;
 
-  // From the right: the digest, then the reading. Each has its own separator.
-  let quoteDigest: string | undefined;
+  // From the right: the quote, then the reading. Each has its own separator.
+  let quote: QuotePart | undefined;
   const hash = rest.indexOf('#');
   if (hash >= 0) {
     const tail = rest.slice(hash + 1);
-    if (!tail.startsWith('q=') || !DIGEST.test(tail.slice(2))) return bad('digest', tail);
-    quoteDigest = tail.slice(2);
+    const read = tail.startsWith('q=') ? parseQuotePart(tail.slice(2)) : null;
+    if (read === null || !read.ok) return bad('digest', tail);
+    quote = read.quote;
     rest = rest.slice(0, hash);
   }
   let reading: LegalRefReading | undefined;
@@ -269,7 +284,7 @@ export function parseLegalRef(input: string): LegalRefParse {
       ...(lang !== undefined ? { lang } : {}),
       path,
       ...(reading !== undefined ? { reading } : {}),
-      ...(quoteDigest !== undefined ? { quoteDigest } : {}),
+      ...(quote !== undefined ? { quoteWords: quote.words, quoteDigest: quote.digest } : {}),
     },
   };
 }
@@ -307,10 +322,20 @@ export function formatLegalRef(ref: LegalRef): string {
     `@${ref.edition}${ref.lang !== undefined ? `:${ref.lang}` : ''}` +
     (ref.path.length > 0 ? `/${ref.path.map((s) => `${s.kind}_${s.label}${s.to !== undefined ? `..${s.to}` : ''}`).join('/')}` : '') +
     (ref.reading !== undefined ? `!${ref.reading}` : '') +
-    (ref.quoteDigest !== undefined ? `#q=${ref.quoteDigest}` : '');
+    (ref.quoteDigest !== undefined || ref.quoteWords !== undefined ? `#q=${writeQuotePart(ref.quoteWords, ref.quoteDigest)}` : '');
   const back = parseLegalRef(text);
   if (!back.ok) throw new Error(`not a legal reference (${back.error} at "${back.at}"): ${text}`);
+  // A writer writes the one spelling of these parts: the string must read back to them, not to others (a label
+  // `6/pnt_b` would read as two segments, a word `a..b` as two words, a word `n%C3%A3o` as `não`).
+  if (!sameRef(back.ref, ref)) throw new Error(`not a legal reference of these parts (it reads back to others): ${text}`);
   return text;
+}
+
+/** Do two references hold the same parts (an absent part and one set to undefined are the same)? */
+function sameRef(a: LegalRef, b: LegalRef): boolean {
+  return a.jur === b.jur && a.act === b.act && a.edition === b.edition && a.lang === b.lang && a.reading === b.reading
+    && a.path.length === b.path.length && a.path.every((s, i) => s.kind === b.path[i]!.kind && s.label === b.path[i]!.label && s.to === b.path[i]!.to)
+    && a.quoteWords?.first === b.quoteWords?.first && a.quoteWords?.last === b.quoteWords?.last && a.quoteDigest === b.quoteDigest;
 }
 
 /** `pt:civa`: the act a reference is in, the key of the register of acts. */
@@ -443,6 +468,7 @@ function latinise(text: string, table: Readonly<Record<string, string>>): string
  *
  *   "58.º-A" -> "58-a"     "§ 13b" -> "13b"     "283 bis" -> "283-bis"     "Uno." -> "uno"
  *   "a')"    -> "a-prime"  "1°"    -> "1"       "Lista I" -> "lista-i"     "5.5.2." -> "5.5.2"
+ *   "a´)"    -> "a-prime"
  *   "(a)"    -> "a"        "2.º"   -> "2"       "aa)"     -> "aa"          "III"    -> "iii"
  *   "§ 1er." -> "1"        "Ier"   -> "i"       "1.1.4/1" -> "1.1.4-1"     "3:40a"  -> "3-40a"
  *
@@ -473,6 +499,9 @@ export function legalRefLabel(printed: string): string | null {
   s = s.replace(FRENCH_FIRST, '$1$2').normalize('NFC').toLowerCase();
   // The mark after a Greek numeral letter ("α΄", often typed "α'") is not part of the label.
   if (/[\u0370-\u03ff]/.test(s)) s = s.replace(/['’′ʹ΄´]/g, '');
+  // Any other text: the spacing acute "´" (U+00B4) is a prime. Spain's texts print «a´)» beside «a')»; NFKD would make
+  // it a space and a combining mark, and "a´)" would be "a", the label of "a)" before it.
+  else s = s.replace(/\u00b4/g, "'");
   // Cyrillic before the marks are taken off: "й" is its own letter, not "и" with a mark.
   s = latinise(s, CYRILLIC_LABEL);
   s = s.normalize('NFKD');
@@ -508,22 +537,287 @@ export interface LegalQuote {
 }
 
 /**
- * THE ONE NORMALISATION, for a quote and for the text it is looked for in: Unicode NFC, a run of
- * white space reads as one space, nothing else changes.
+ * THE ONE NORMALISATION (LexPin v0, LEXPIN-4-16, algorithm `lexpin-q1`), for a quote and for the text it is looked for
+ * in. Loose on purpose (the editor, 13 December 2026: changing one T to a t made two references unequal): the case, the
+ * form of a quotation mark, an apostrophe or a dash, white space next to punctuation, and what stands before the first
+ * word and after the last one do not count. Letters, digits and accents do: `informação` is not `informacao`.
+ *
+ *   1. The Latin ligatures U+FB00 to U+FB06 to their letters (`ﬁ` is `fi`) and the full-width forms U+FF01 to U+FF5E to
+ *      ASCII (`LIGATURES_AND_FULL_WIDTH`); then Unicode NFC. Not NFKC: it makes `107³` `1073` and `9.º` `9.o`, another
+ *      place (the editor, 13 December 2026), so every other compatibility character stays as it is.
+ *   2. Lower case: the default lower-case mapping, with no language rule (`toLowerCase`); then NFC again, as a lower-case
+ *      letter can join a mark that its capital does not (`Ϊ` and an acute are `ΐ` once lower case).
+ *   3. One form for each quotation mark, apostrophe and dash: U+0027, U+02BC, U+2018, U+2019 and U+201B between two
+ *      word characters other than U+02BC are an apostrophe, U+0027; anywhere else a quotation mark, U+0022. U+02BC is
+ *      a letter, but not for this test: so the steps give their own answer back (`aʼʼb` is `a""b`, as `a''b` is).
+ *      Every other quotation mark (`QUOTATION_MARKS`) is U+0022, and every dash and minus (`DASHES`) U+002D.
+ *   4. White space next to punctuation (general category P) is removed; each other run of white space is one space.
+ *   5. What comes before the first word and after the last word is removed.
+ *
+ * White space is the 25 code points of q1 since 7 December 2026 (`WHITE_SPACE`, ECMAScript's `\s`); a word character
+ * is a letter, a mark or a digit (general categories L, M, N); a word is a run of them. A text with no word normalises
+ * to '' and has no fingerprint (`quoteWordsOf` gives null). The steps take Unicode 17.0.0's data. On an engine of
+ * Unicode 16.0.0, `UNICODE_17_ADDED` gives the word characters, the punctuation and the lower-case letters of 17.0.0;
+ * NFC and the condition Final_Sigma are the engine's own, so a text with a code point first assigned in 17.0.0 can
+ * still normalise otherwise there (a mark 17.0.0 gives a combining class, a letter it makes cased). An engine older
+ * than 16.0.0 lacks the code points of 16.0.0 too. Every text of a code point assigned before 16.0.0 normalises the
+ * same on all of them.
+ *
+ * Each step takes a time that grows with the length of the text, never faster: white space and the ends are found
+ * code point by code point, never by an expression that looks back over a run.
  */
 export function normaliseQuoteText(text: string): string {
-  return text.normalize('NFC').replace(/\s+/g, ' ').trim();
+  return withinTheWords(text
+    .replace(MAPPED_IN_17, (c) => UNICODE_17_ADDED.mappings[c] ?? c)
+    .replace(FOLDED, (c) => LIGATURES_AND_FULL_WIDTH[c] ?? c)
+    .normalize('NFC')
+    .toLowerCase()
+    .normalize('NFC')
+    .replace(SINGLE_MARK_OUTSIDE_A_WORD, '"')
+    .replace(SINGLE_MARK, "'")
+    .replace(OTHER_QUOTATION_MARK, '"')
+    .replace(DASH, '-')
+    // Step 4: a run of white space next to punctuation is removed, any other run is one space. Each run is read once,
+    // with the one code point before it and the one after it.
+    .replace(SPACE_RUN, (run: string, at: number, whole: string) =>
+      PUNCTUATION_AT_END.test(whole.slice(Math.max(0, at - 2), at)) || PUNCTUATION_AT_START.test(whole.slice(at + run.length, at + run.length + 2)) ? '' : ' '));
+}
+
+/** Step 5: from the first word character to the last one, each found once, from the start and from the end. */
+function withinTheWords(text: string): string {
+  const start = text.search(FIRST_WORD_CHARACTER);
+  if (start < 0) return '';
+  let end = text.length;
+  for (;;) {
+    const low = text.charCodeAt(end - 1);
+    const width = low >= 0xdc00 && low <= 0xdfff && end - 2 >= start && isHighSurrogate(text.charCodeAt(end - 2)) ? 2 : 1;
+    if (ONE_WORD.test(text.slice(end - width, end))) return text.slice(start, end);
+    end -= width;
+  }
+}
+
+function isHighSurrogate(unit: number): boolean {
+  return unit >= 0xd800 && unit <= 0xdbff;
+}
+
+/**
+ * WHAT UNICODE 17.0.0 ADDS FOR THE STEPS, over Unicode 16.0.0 (an engine may hold either; Node 25 holds 17.0.0).
+ * Each is a code point that 17.0.0 assigns for the first time: letters, marks and digits; one punctuation
+ * mark; and the lower-case mappings of some of them (U+A7CE, U+A7D2, U+A7D4 and U+16EA0 to U+16EB8). NFC is the
+ * same in both. Read from Node 25 (ICU 78.2, Unicode 17.0.0) against Python's
+ * `unicodedata` 16.0.0, every code point, 13 December 2026. The spec lists them in the NOTE of LEXPIN-4-16.
+ */
+export const UNICODE_17_ADDED = Object.freeze({
+  version: '17.0.0',
+  /** Letters, marks and digits (general categories L, M, N) first assigned in 17.0.0. */
+  word: Object.freeze([
+    [0x088f, 0x088f], [0x0c5c, 0x0c5c], [0x0cdc, 0x0cdc], [0x1acf, 0x1add], [0x1ae0, 0x1aeb], [0xa7ce, 0xa7cf], [0xa7d2, 0xa7d2],
+    [0xa7d4, 0xa7d4], [0xa7f1, 0xa7f1], [0x10940, 0x10959], [0x10ec5, 0x10ec7], [0x10efa, 0x10efb], [0x11b60, 0x11b67],
+    [0x11db0, 0x11ddb], [0x11de0, 0x11de9], [0x16ea0, 0x16eb8], [0x16ebb, 0x16ed3], [0x16ff2, 0x16ff6], [0x187f8, 0x187ff],
+    [0x18d09, 0x18d1e], [0x18d80, 0x18df2], [0x1e6c0, 0x1e6de], [0x1e6e0, 0x1e6f5], [0x1e6fe, 0x1e6ff], [0x2b73a, 0x2b73f],
+    [0x2cea2, 0x2cead], [0x323b0, 0x33479],
+  ].map((r) => Object.freeze(r) as readonly [number, number])),
+  /** Punctuation (general category P) first assigned in 17.0.0. */
+  punctuation: Object.freeze([Object.freeze([0x10ed0, 0x10ed0]) as readonly [number, number]]),
+  /** The lower-case mappings of code points first assigned in 17.0.0, as one character to its lower-case letter. */
+  mappings: Object.freeze({
+    '\ua7ce': '\ua7cf', '\ua7d2': '\ua7d3', '\ua7d4': '\ua7d5',
+    ...Object.fromEntries(Array.from({ length: 0x19 }, (_, i) => [String.fromCodePoint(0x16ea0 + i), String.fromCodePoint(0x16ebb + i)])),
+  }) as Readonly<Record<string, string>>,
+});
+
+const classOf = (ranges: ReadonlyArray<readonly [number, number]>): string =>
+  ranges.map(([a, b]) => (a === b ? `\\u{${a.toString(16)}}` : `\\u{${a.toString(16)}}-\\u{${b.toString(16)}}`)).join('');
+
+/** White space (LEXPIN-4-16): 25 code points and no other, what ECMAScript's `\s` matches since its edition of 2016. */
+export const WHITE_SPACE: ReadonlyArray<readonly [number, number]> = Object.freeze([
+  [0x09, 0x0d], [0x20, 0x20], [0xa0, 0xa0], [0x1680, 0x1680], [0x2000, 0x200a], [0x2028, 0x2029], [0x202f, 0x202f],
+  [0x205f, 0x205f], [0x3000, 0x3000], [0xfeff, 0xfeff],
+].map((r) => Object.freeze(r) as readonly [number, number]));
+/**
+ * The ligatures and the full-width forms step 1 folds (LEXPIN-4-16 step 1), each to its letters: the seven Latin
+ * ligatures U+FB00 to U+FB06 to the letters of their compatibility decomposition (`ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ` are `ff fi fl ffi
+ * ffl st st`), and U+FF01 to U+FF5E to U+0021 to U+007E. Nothing else.
+ */
+export const LIGATURES_AND_FULL_WIDTH: Readonly<Record<string, string>> = Object.freeze({
+  '\ufb00': 'ff', '\ufb01': 'fi', '\ufb02': 'fl', '\ufb03': 'ffi', '\ufb04': 'ffl', '\ufb05': 'st', '\ufb06': 'st',
+  ...Object.fromEntries(Array.from({ length: 0x5e }, (_, i) => [String.fromCharCode(0xff01 + i), String.fromCharCode(0x21 + i)])),
+});
+/**
+ * The quotation marks step 3 makes U+0022 wherever they are (LEXPIN-4-16 step 3 c): with `SINGLE_MARKS` (less U+02BC),
+ * the code points Unicode 17.0.0 gives the property Quotation_Mark. U+FF02 and U+FF07 are ASCII after step 1.
+ */
+export const QUOTATION_MARKS: ReadonlyArray<readonly [number, number]> = Object.freeze([
+  [0x22, 0x22], [0xab, 0xab], [0xbb, 0xbb], [0x201a, 0x201a], [0x201c, 0x201f], [0x2039, 0x203a], [0x2e42, 0x2e42],
+  [0x300c, 0x300f], [0x301d, 0x301f], [0xfe41, 0xfe44], [0xff62, 0xff63],
+].map((r) => Object.freeze(r) as readonly [number, number]));
+/** The marks step 3 reads by their place: an apostrophe U+0027 inside a word, a quotation mark U+0022 elsewhere. */
+export const SINGLE_MARKS: ReadonlyArray<readonly [number, number]> = Object.freeze([
+  [0x27, 0x27], [0x2bc, 0x2bc], [0x2018, 0x2019], [0x201b, 0x201b],
+].map((r) => Object.freeze(r) as readonly [number, number]));
+/** The dashes and the minus step 3 makes U+002D (LEXPIN-4-16 step 3 d). U+FF0D is ASCII after step 1. */
+export const DASHES: ReadonlyArray<readonly [number, number]> = Object.freeze([
+  [0x2010, 0x2015], [0x2212, 0x2212], [0xfe58, 0xfe58], [0xfe63, 0xfe63],
+].map((r) => Object.freeze(r) as readonly [number, number]));
+
+const SPACE = classOf(WHITE_SPACE);
+const PUNCTUATION = `\\p{P}${classOf(UNICODE_17_ADDED.punctuation)}`;
+const WORD = `\\p{L}\\p{M}\\p{N}${classOf(UNICODE_17_ADDED.word)}`;
+const SINGLE = classOf(SINGLE_MARKS);
+const FOLDED = /[\ufb00-\ufb06\uff01-\uff5e]/g;
+const MAPPED_IN_17 = new RegExp(`[${Object.keys(UNICODE_17_ADDED.mappings).map((c) => `\\u{${c.codePointAt(0)!.toString(16)}}`).join('')}]`, 'gu');
+/**
+ * A single mark with no word character just before it or just after it (step 3 a). U+02BC is a letter, and one of the
+ * single marks, so beside a mark it counts as no word character.
+ */
+const SINGLE_MARK_OUTSIDE_A_WORD = new RegExp(`(?:(?<![${WORD}])|(?<=\\u{2bc}))[${SINGLE}]|[${SINGLE}](?:(?![${WORD}])|(?=\\u{2bc}))`, 'gu');
+const SINGLE_MARK = new RegExp(`[${SINGLE}]`, 'gu');
+const OTHER_QUOTATION_MARK = new RegExp(`[${classOf(QUOTATION_MARKS)}]`, 'gu');
+const DASH = new RegExp(`[${classOf(DASHES)}]`, 'gu');
+const SPACE_RUN = new RegExp(`[${SPACE}]+`, 'gu');
+const PUNCTUATION_AT_END = new RegExp(`[${PUNCTUATION}]$`, 'u');
+const PUNCTUATION_AT_START = new RegExp(`^[${PUNCTUATION}]`, 'u');
+const FIRST_WORD_CHARACTER = new RegExp(`[${WORD}]`, 'u');
+const WORD_RUN = new RegExp(`[${WORD}]+`, 'gu');
+const ONE_WORD = new RegExp(`^[${WORD}]+$`, 'u');
+const WORD_AT_END = new RegExp(`[${WORD}]$`, 'u');
+const WORD_AT_START = new RegExp(`^[${WORD}]`, 'u');
+
+/** Is this one code point a word character (a letter, a mark or a digit of Unicode 17.0.0)? */
+export function isQuoteWordCharacter(c: string): boolean {
+  return ONE_WORD.test(c) && [...c].length === 1;
+}
+const ONE_PUNCTUATION = new RegExp(`^[${PUNCTUATION}]$`, 'u');
+/** Is this one code point punctuation (general category P of Unicode 17.0.0)? */
+export function isQuotePunctuation(c: string): boolean {
+  return ONE_PUNCTUATION.test(c);
+}
+
+/** The first and the last word of a quote (LEXPIN-4-17). `last` is absent for a quote of one word. */
+export interface QuoteWords {
+  readonly first: string;
+  readonly last?: string;
+}
+
+/** The words of a quote, normalised: its first and its last. Null for a quote with no word (it has no fingerprint). */
+export function quoteWordsOf(text: string): QuoteWords | null {
+  const words = normaliseQuoteText(text).match(WORD_RUN);
+  if (words === null) return null;
+  return words.length === 1 ? { first: words[0]! } : { first: words[0]!, last: words[words.length - 1]! };
+}
+
+/**
+ * A word as a reference carries it, read (LEXPIN-4-17): the word itself, in UTF-8, as the normalised quote has it
+ * (`não`). A reference may reach a reader as part of an address, with a word percent-encoded (`n%C3%A3o`): the reader
+ * decodes it first, and the decoded word is the one spelling. Null when it is not a word: bytes that are no UTF-8, a
+ * character that is no letter, mark or digit, or a word that normalising changes (`Não` with its upper-case letter).
+ */
+export function readQuoteWord(written: string): string | null {
+  let word = written;
+  if (written.includes('%')) {
+    try {
+      word = decodeURIComponent(written);
+    } catch {
+      return null;
+    }
+  }
+  return word !== '' && ONE_WORD.test(word) && normaliseQuoteText(word) === word ? word : null;
+}
+
+/** What a reference carries after `#q=`, as data: the quote's first and last word, and its digest. */
+export interface QuotePart {
+  readonly words: QuoteWords;
+  readonly digest: string;
+}
+
+export type QuotePartParse = { ok: true; quote: QuotePart } | { ok: false; at: string };
+
+/**
+ * Read what follows `#q=` (`first..last:digest`, or `word:digest` for a quote of one word). The digest alone is
+ * refused: a reference carries the words with it (LEXPIN-4-17).
+ */
+export function parseQuotePart(text: string): QuotePartParse {
+  const colon = text.indexOf(':');
+  if (colon < 0) return { ok: false, at: text };
+  const digest = text.slice(colon + 1);
+  if (!DIGEST.test(digest)) return { ok: false, at: digest };
+  const ends = text.slice(0, colon).split('..');
+  if (ends.length > 2) return { ok: false, at: text.slice(0, colon) };
+  const words: string[] = [];
+  for (const written of ends) {
+    const word = readQuoteWord(written);
+    if (word === null) return { ok: false, at: written };
+    words.push(word);
+  }
+  return { ok: true, quote: { words: words.length === 1 ? { first: words[0]! } : { first: words[0]!, last: words[1]! }, digest } };
+}
+
+/** Write what follows `#q=`. Throws on words or a digest the grammar does not take: a writer never emits one. */
+export function formatQuotePart(quote: QuotePart): string {
+  const text = writeQuotePart(quote.words, quote.digest);
+  const back = parseQuotePart(text);
+  if (!back.ok) throw new Error(`not a quote of a reference (at "${back.at}"): ${text}`);
+  // The one spelling: the words read back as themselves (`a..b` is two words, `n%C3%A3o` is read as `não`).
+  if (back.quote.words.first !== quote.words.first || back.quote.words.last !== quote.words.last || back.quote.digest !== quote.digest) {
+    throw new Error(`not a quote of a reference (it reads back to other words): ${text}`);
+  }
+  return text;
+}
+
+function writeQuotePart(words: QuoteWords | undefined, digest: string | undefined): string {
+  const written = words === undefined ? '' : `${words.first}${words.last !== undefined ? `..${words.last}` : ''}`;
+  return `${written}:${digest ?? ''}`;
 }
 
 // The digest a reference carries after `#q=` is `quoteDigest` of `./quoteDigest.ts`: it needs a hash function of the
 // platform, and this file needs none, so a checker that runs in a browser can read and write references.
 
-/** How often the quote is in a text, both normalised. `1` is the only good answer for a pinned quote. */
+/**
+ * How often the quote is in a text, both normalised, at whole words: a find counts only where it starts at the start
+ * of a word of the text and ends at the end of one (`point a` is not in `appoint ab`). `1` is the only good answer
+ * for a pinned quote; a quote with no word is never found.
+ */
 export function countQuote(placeText: string, quote: LegalQuote): number {
   const hay = normaliseQuoteText(placeText);
   const needle = normaliseQuoteText(`${quote.prefix ?? ''} ${quote.exact} ${quote.suffix ?? ''}`);
   if (needle.length === 0) return 0;
   let n = 0;
-  for (let i = hay.indexOf(needle); i >= 0; i = hay.indexOf(needle, i + 1)) n++;
+  for (let i = hay.indexOf(needle); i >= 0; i = hay.indexOf(needle, i + 1)) if (atWholeWords(hay, i, i + needle.length)) n++;
   return n;
+}
+
+function atWholeWords(text: string, start: number, end: number): boolean {
+  return !WORD_AT_END.test(text.slice(Math.max(0, start - 2), start)) && !WORD_AT_START.test(text.slice(end, end + 2));
+}
+
+/** What a search of a text for a reference's quote found (LEXPIN-6-04 b): the words once, none, or more than once. */
+export type QuoteFound =
+  | { readonly found: 'once'; readonly words: string }
+  | { readonly found: 'none' }
+  | { readonly found: 'several' };
+
+/**
+ * FIND A QUOTE BY THE REFERENCE ALONE (LEXPIN-6-04 b): each part of the normalised text that starts at a word equal to
+ * the quote's first word and ends at a word equal to its last one (for a quote of one word, that word) is a candidate;
+ * its digest (`digestOf`, the platform's SHA-256 of normalised words: `digestOfNormalised` of the quote-digest entry)
+ * is compared with the reference's. One candidate with that digest: found, with the words. None: not found. Two or
+ * more: found more than once (the search stops at the second). Each candidate costs one digest, so a search is for
+ * the text of a place, not of a whole library.
+ */
+export function findQuoteIn(placeText: string, quote: QuotePart, digestOf: (normalised: string) => string): QuoteFound {
+  const hay = normaliseQuoteText(placeText);
+  const tokens = [...hay.matchAll(WORD_RUN)].map((m) => ({ text: m[0], start: m.index!, end: m.index! + m[0].length }));
+  const { first, last } = quote.words;
+  let hit: string | null = null;
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i]!.text !== first) continue;
+    const ends = last === undefined ? [i] : tokens.flatMap((t, j) => (j > i && t.text === last ? [j] : []));
+    for (const j of ends) {
+      const span = hay.slice(tokens[i]!.start, tokens[j]!.end);
+      if (digestOf(span) !== quote.digest) continue;
+      if (hit !== null) return { found: 'several' };
+      hit = span;
+    }
+  }
+  return hit === null ? { found: 'none' } : { found: 'once', words: hit };
 }

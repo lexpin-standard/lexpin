@@ -1152,6 +1152,95 @@
    ]
   },
   {
+   "text": "el número 2.º de la disposición adicional sexta de la LIVA",
+   "note": "Spain: a disposición, outside the articles (kind dsp); the label keeps the word of its series (LEXPIN-4-12)",
+   "found": [
+    {
+     "printed": "número 2.º de la disposición adicional sexta de la LIVA",
+     "refs": [
+      "es:l.1992.37@orig/dsp_adicional-sexta/pnt_2"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "disposiciones transitorias primera y segunda de la LIVA",
+   "note": "a list of disposiciones: each is of the series the plural names",
+   "found": [
+    {
+     "printed": "disposiciones transitorias primera y segunda de la LIVA",
+     "refs": [
+      "es:l.1992.37@orig/dsp_transitoria-primera",
+      "es:l.1992.37@orig/dsp_transitoria-segunda"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "la disposición derogatoria de la LIVA",
+   "note": "a series word with no ordinal: the disposición an act prints with no number, «Disposición derogatoria» (LEXPIN-4-12); the vectors test how a citation is read, not that the place is in that text",
+   "found": [
+    {
+     "printed": "disposición derogatoria de la LIVA",
+     "refs": [
+      "es:l.1992.37@orig/dsp_derogatoria"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "la disposición adicional vigesimoprimera de la LIVA",
+   "note": "the ordinal as the citation prints it: the acts print one ordinal in more than one form, so the reader never writes one form for another",
+   "found": [
+    {
+     "printed": "disposición adicional vigesimoprimera de la LIVA",
+     "refs": [
+      "es:l.1992.37@orig/dsp_adicional-vigesimoprimera"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "la disposición adicional vigesimoctava de la LIVA",
+   "note": "a tens word joined to «octava» drops one o, as «decimoctava» does",
+   "found": [
+    {
+     "printed": "disposición adicional vigesimoctava de la LIVA",
+     "refs": [
+      "es:l.1992.37@orig/dsp_adicional-vigesimoctava"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "lo dispuesto en la disposición adicional cuadragesimoctava",
+   "context_act": "es:l.1992.37",
+   "note": "the act the text is about: «cuadragesimoctava» is one ordinal, never a disposición with no number",
+   "found": [
+    {
+     "printed": "disposición adicional cuadragesimoctava",
+     "refs": [
+      "es:l.1992.37@orig/dsp_adicional-cuadragesimoctava"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "la disposición adicional vigesimoctavo de la LIVA",
+   "note": "a word that starts as an ordinal and is none («vigesimoctavo» for a disposición): no label is read, and the series' disposición with no number is never guessed",
+   "found": [
+    {
+     "printed": "disposición adicional vigesimoctavo de la LIVA",
+     "reason": "label"
+    }
+   ]
+  },
+  {
+   "text": "las disposiciones finales de la LIVA",
+   "note": "a plural series word with no ordinal names no one place",
+   "found": []
+  },
+  {
    "text": "section 46(1)(a) of the Value-Added Tax Consolidation Act 2010",
    "note": "Ireland: the first bracket of a section is its subsection, every other a point",
    "found": [

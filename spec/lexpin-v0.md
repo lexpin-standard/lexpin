@@ -1,6 +1,6 @@
 # LexPin v0: the standard for pinning a place in the law
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 15 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## Intellectual Property Rights
 
@@ -34,7 +34,9 @@ expression of provisions). "must" and "must not" are not used except in direct c
 - An act is named by a short key from a register. The register gives the act's official id (ELI, CELEX, or the
   State's own). A resolver's register (clause 5.1) also says where each dated text of the act is, and on which days
   each was the act's text in force. So a check can say whether the edition named was in force on a day.
-- A reference can carry a digest of the exact words it means. A checker then finds those words at that place, once.
+- A reference can carry the first and the last word of the exact words it means, and their digest
+  (`#q=the..person:…`). A checker then finds those words at that place, once: with the words kept beside the reference,
+  or from the reference alone.
 - Another standard states in a profile of its own how it uses a reference (clause 7). The first is OBT Part 10: an
   OBT Compliance Receipt may give a reference beside each `law` entry.
 - Each State has its register (clause 5.4). It holds the rules that make a key from an act's official number, the few
@@ -86,7 +88,11 @@ translated into the official languages of the Union».
 - IETF RFC 5646 (BCP 47), Tags for Identifying Languages.
 - IETF RFC 3339, Date and Time on the Internet: Timestamps (`full-date`).
 - NIST FIPS 180-4, Secure Hash Standard (SHA-256).
+- The Unicode Standard, Version 17.0.0: the general categories (`UnicodeData.txt`), the default case conversion
+  (clause 3.13) and the property Quotation_Mark (`PropList.txt`).
 - Unicode Standard Annex #15, Unicode Normalization Forms (NFC, NFKD).
+- IETF RFC 3629, UTF-8, a transformation format of ISO 10646.
+- IETF RFC 3987, Internationalized Resource Identifiers (IRIs).
 - Council conclusions inviting the introduction of the European Legislation Identifier (ELI), OJ C 325, 26.10.2012,
   p. 3, and OJ C 441, 22.12.2017, p. 8.
 
@@ -123,7 +129,7 @@ translated into the official languages of the Union».
 ### 4.1 Grammar
 
 ```
-ref      = jur ":" act "@" edition [ ":" lang ] [ "/" path ] [ "!" reading ] [ "#q=" digest ]
+ref      = jur ":" act "@" edition [ ":" lang ] [ "/" path ] [ "!" reading ] [ "#q=" quote ]
 jur      = 2ALPHA [ "-" 1*3( ALPHA / DIGIT ) ] / "int"
 act      = slug / ( slug "." year "." slug [ "." slug ] )
 slug     = 1*( ALPHA / DIGIT ) *( "-" 1*( ALPHA / DIGIT ) )
@@ -134,17 +140,20 @@ path     = segment *( "/" segment )
 segment  = kind "_" label [ ".." label ]
 label    = 1*( ALPHA / DIGIT ) *( ( "." / "-" ) 1*( ALPHA / DIGIT ) )
 reading  = "a-contrario"
+quote    = word [ ".." word ] ":" digest
+word     = 1*wchar
+wchar    = <a word character of LEXPIN-4-16 (a letter, a mark or a digit), in UTF-8>
 digest   = 16( DIGIT / "a" / "b" / "c" / "d" / "e" / "f" )
 ```
 
-ALPHA is a lower-case letter `a` to `z` only. `full-date` is defined in RFC 3339. The ABNF gives the shape. The rules
-below add what ABNF cannot say.
+ALPHA is a lower-case letter `a` to `z` only. `full-date` is defined in RFC 3339. The words of `quote` are the one
+part of a reference outside ASCII (LEXPIN-4-17). The ABNF gives the shape. The rules below add what ABNF cannot say.
 
 | Id | Requirement |
 | --- | --- |
 | LEXPIN-4-01 | A reference shall match the grammar of clause 4.1. Only `jur:act` and the edition are required. A string with no edition is refused (error `edition_needed`). An act's text changes over time, so a string that names no edition names no single text. The act key alone (`jur:act`) names an act, as a register row does, but it is not a reference. A string with no `@` and no other fault is refused with `edition_needed`. Where the part before its path is not an act key, the string is refused with that part's error. `pt:civa:en/art_1` is refused with `act`, because a language is written only after an edition. Note: each optional part has its own separator, so a part left out cannot be mistaken for another. |
-| LEXPIN-4-02 | A reference has one spelling for a place in a text: lower case, the parts in the order of the grammar, and no part written twice. There are two exceptions to the one spelling, each a choice: (a) a container written or left out (LEXPIN-4-14); (b) an act with both a name and a number (LEXPIN-5-07). A reader that writes back the parts it read shall give the same string (Annex B, `valid`). |
-| LEXPIN-4-03 | A string that does not conform shall be refused, never repaired. A reader does not change case, add a missing part or guess a near value. It reports an error from the closed list of clause 4.9. |
+| LEXPIN-4-02 | A reference has one spelling for a place in a text: lower case, the parts in the order of the grammar, and no part written twice. There are three exceptions to the one spelling. Two are a choice: (a) a container written or left out (LEXPIN-4-14); (b) an act with both a name and a number (LEXPIN-5-07). (c) A word of a quote may come percent-encoded, as in a URI: a reader decodes it, and a writer writes the decoded word (LEXPIN-4-17). A reader that writes back the parts it read shall give the same string (Annex B, `valid`). |
+| LEXPIN-4-03 | A string that does not conform shall be refused, never repaired. A reader does not change case, add a missing part or guess a near value. To decode a percent-encoded word of a quote (LEXPIN-4-17) is no repair: the decoded word is the word the string holds. It reports an error from the closed list of clause 4.9. |
 
 ### 4.2 The jurisdiction
 
@@ -165,7 +174,7 @@ below add what ABNF cannot say.
 
 | Id | Requirement |
 | --- | --- |
-| LEXPIN-4-09 | `edition` shall be the day that the edition's text states for itself, as a real calendar day (the EU's "02006L0112 — EN — 14.04.2025"), or `orig` for the text as first published. A consolidation that states its version by the last act it holds, and by no day, takes the date of that act, as that act's title prints it. «Lei n.º 73-A/2025, de 30 de dezembro» is 2025-12-30. Examples of such a consolidation are a page with no «Versão à data de», and a Swedish text «t.o.m. SFS 2024:342» (up to and including the act SFS 2024:342). Where a publisher shows two or more texts that hold the same last act, because its parts take effect in stages, each later text takes the day from which its newer parts apply. The day is the one that act states. Some pages let the reader pick the day they print. Such a page shows the newest version whose day on the publisher's list is on or before the day picked. An example is the «Versão à data de» field of the Diário da República, and its PDF export too. The edition of such a page is that version's day, whatever day the page prints (LEXPIN-5-09). The Diário da República makes a version on the day each change is published. Its page of the Código do IRS picked at 1 June 2026 shows the version of 2026-05-20, the day Decreto-Lei n.º 97/2026 was published. So the edition of that page is 2026-05-20. A text that states no day and no act for itself has no edition, and no reference names it. The text as first published is `orig`, never a day, because a dated edition holds at least one change of the act or a correction of its text (a rectification). In this way the words of one text have one edition. Within one act and one language, one day names one edition: one state of the act's law, whichever official text prints it (LEXPIN-5-02). The edition's day is a name of its text, never a day on which it was in force: those days are its in-force period (LEXPIN-5-03). The edition is never the day a writer read the text: it names the text that is meant. Which edition a document shall name is that document's own rule (clause 7). An OBT receipt, for example, names the text its issuer read. A writer who means the text in force on a day takes the edition for which a check with that day answers in force (LEXPIN-5-03, LEXPIN-6-05). |
+| LEXPIN-4-09 | `edition` shall be the day that the edition's text states for itself, as a real calendar day (the EU's "02006L0112 — EN — 14.04.2025"), or `orig` for the text as first published. A consolidation that states its version by the last act it holds, and by no day, takes the date of that act, as that act's title prints it. «Lei n.º 73-A/2025, de 30 de dezembro» is 2025-12-30. Examples of such a consolidation are a page with no «Versão à data de», and a Swedish text «t.o.m. SFS 2024:342» (up to and including the act SFS 2024:342). The day a publisher states for its text wins over the date of the last act that text holds. It wins also where another copy of the same text, from the same publisher, states only its last act. The Boletín Oficial del Estado's page of Ley 37/1992 states «Última actualización publicada el 25/11/2026». Its open data text of the act states a day only for the wording of each block, and the last act it holds is «Real Decreto-ley 43/2026, de 24 de noviembre». The text of that day is the edition 2026-11-25, in both copies, and not 2026-11-24. The words that page marks «[No vigente aún]» (not yet in force) are not in that edition: they are the later text of 2027-01-01, below. Where a publisher shows two or more texts that hold the same last act, because its parts take effect in stages, each later text takes the day from which its newer parts apply. The day is the one that act states. The parts of Ley 37/1992 that Real Decreto-ley 43/2026 puts in force on 1 January 2027 are such a later text: 2027-01-01. Some pages let the reader pick the day they print. Such a page shows the newest version whose day on the publisher's list is on or before the day picked. An example is the «Versão à data de» field of the Diário da República, and its PDF export too. The edition of such a page is that version's day, whatever day the page prints (LEXPIN-5-09). The Diário da República makes a version on the day each change is published. Its page of the Código do IRS picked at 1 June 2026 shows the version of 2026-05-20, the day Decreto-Lei n.º 97/2026 was published. So the edition of that page is 2026-05-20. A text that states no day and no act for itself has no edition, and no reference names it. The text as first published is `orig`, never a day, because a dated edition holds at least one change of the act or a correction of its text (a rectification). In this way the words of one text have one edition. Within one act and one language, one day names one edition: one state of the act's law, whichever official text prints it (LEXPIN-5-02). The edition's day is a name of its text, never a day on which it was in force: those days are its in-force period (LEXPIN-5-03). The edition is never the day a writer read the text: it names the text that is meant. Which edition a document shall name is that document's own rule (clause 7). An OBT receipt, for example, names the text its issuer read. A writer who means the text in force on a day takes the edition for which a check with that day answers in force (LEXPIN-5-03, LEXPIN-6-05). |
 | LEXPIN-4-10 | `lang` shall be a BCP 47 tag in lower case, written only when the text named is not in the act's default language (the register gives it). Example: `be:loi.1969.07-03@orig:nl`. With a language, `orig` is the text in that language as first published. For an act of the EU in a language added later, that is the text as it was first printed in that language. An edition entry holds the text of each language it has. These texts share the edition's day and in-force period, with one exception. A text first published in its language after the edition's first day is in force from the day it was published. An example is an act of the EU in the language of a later Member State. The entry states that day for that language (LEXPIN-5-03). A check with a day uses the first day of the language that the reference names (LEXPIN-6-05). `@` with no edition, with or without a language, is refused (error `edition_needed`). |
 
 ### 4.5 The path
@@ -173,9 +182,9 @@ below add what ABNF cannot say.
 | Id | Requirement |
 | --- | --- |
 | LEXPIN-4-11 | `path` names a place from the widest part to the smallest. Each segment is a kind from Table 1 and a label. A range is two different labels joined by `..` (`pnt_27..31`). |
-| LEXPIN-4-12 | A label shall be what the law prints for that place, written by the label rule of Annex A (`58.º-A` is `58-a`, `Lista I` is `lista-i`). The word that names the kind of unit is not part of the label (`Article 5` is `5`, `Annex III` is `iii`, `Schedule 2` is `2`). When one act has two series of units that take the same kind, each label of BOTH series keeps its word (the CIVA's `Lista I` is `lista-i` and its `Anexo A` is `anexo-a`). A label is never a position: "the second item the parser saw" is not a label. Where the language versions of an act print different labels for one place, the label is the one of the act's default language (LEXPIN-5-01), whichever version `lang` names. For example, Malta's VAT Act prints `(c)` in English and `(ċ)` in Maltese, and an act of the EU prints `(c)`, Greek `γ)` and Bulgarian `в)`. `lang` says which text was read, and it never changes a label. A resolver that reads another language version maps the letter. |
-| LEXPIN-4-13 | A counted kind (`sub`, `ind`, `snt`, `int`, `wrp`, `cit`) takes its number as the law's own readers count it, from 1. The law prints no label for it, so its label is that whole number (`sub_2`, `int_1`). Any other label is refused (error `label`). A count holds only in the edition that the reference names: it moves when a block is put in before it. `prot` is a counted kind only where its treaty numbers none of its protocols. The convention of Switzerland and Portugal prints one «Protocolo adicional» and no number: `prot_1`. Where the treaty numbers them, the label is the number printed (LEXPIN-4-12). `anx` is a counted kind in the same way, only where its act numbers none of its annexes and gives none a label of its own. Directive 2003/49/EC prints one «ANNEX» and no number: `anx_1`. The heading under it, «List of companies covered by Article 3(a) of the Directive», says what the annex holds; it is not a label. Where the act numbers its annexes or gives each a label (a number, a letter, or a word such as «Lista»), the label is the one printed (LEXPIN-4-12). A check refuses no label of `prot` or `anx` by this rule: a label it does not find is not in the text (clause 6.2). |
-| LEXPIN-4-14 | A container (`part`, `tit`, `cpt`, `sct`, `ssct`) is written only where the numbering of the places inside it restarts. For example, a Swedish chapter, where each chapter numbers its sections from 1, is written with `cpt` before `art`. An article numbered across the whole act is written without its title or chapter. With them, the reference is still valid. |
+| LEXPIN-4-12 | A label shall be what the law prints for that place, written by the label rule of Annex A (`58.º-A` is `58-a`, `Lista I` is `lista-i`). The word that names the kind of unit is not part of the label (`Article 5` is `5`, `Annex III` is `iii`, `Schedule 2` is `2`). When one act has two series of units that take the same kind, each label of BOTH series keeps its word (the CIVA's `Lista I` is `lista-i` and its `Anexo A` is `anexo-a`). A Spanish act numbers its disposiciones in four series of their own: adicional, transitoria, derogatoria and final (`dsp`, Table 1). «Disposición» names the kind, and the word of the series stays in the label: «Disposición adicional sexta» is `dsp_adicional-sexta`, «Disposición final única» is `dsp_final-unica`, and a «Disposición derogatoria» with no number is `dsp_derogatoria`. A label is never a position: "the second item the parser saw" is not a label. Where the language versions of an act print different labels for one place, the label is the one of the act's default language (LEXPIN-5-01), whichever version `lang` names. For example, Malta's VAT Act prints `(c)` in English and `(ċ)` in Maltese, and an act of the EU prints `(c)`, Greek `γ)` and Bulgarian `в)`. `lang` says which text was read, and it never changes a label. A resolver that reads another language version maps the letter. |
+| LEXPIN-4-13 | A counted kind (`sub`, `ind`, `snt`, `int`, `wrp`, `cit`) takes its number as the law's own readers count it, from 1. The law prints no label for it, so its label is that whole number (`sub_2`, `int_1`). Any other label is refused (error `label`). A count holds only in the edition that the reference names: it moves when a block is put in before it. `prot` is a counted kind only where its treaty numbers none of its protocols. The convention of Switzerland and Portugal prints one «Protocolo adicional» and no number: `prot_1`. Where the treaty numbers them, the label is the number printed (LEXPIN-4-12). `anx` is a counted kind in the same way, only where its act numbers none of its annexes and gives none a label of its own. Directive 2003/49/EC prints one «ANNEX» and no number: `anx_1`. The heading under it, «List of companies covered by Article 3(a) of the Directive», says what the annex holds; it is not a label. Where the act numbers its annexes or gives each a label (a number, a letter, or a word such as «Lista»), the label is the one printed (LEXPIN-4-12). A word printed in the place of the number is such a label. Portugal's Portaria n.º 101/2018 prints «ANEXO ÚNICO» over its one annex: `anx_unico`, as «Artigo único» is `art_unico`. An annex is counted only where nothing is printed in that place. An act can print one annex with no number or label beside annexes that it numbers. Version 0 gives that annex no label, and a writer does not make one up (Annex A, step 10). So no reference names its places. A register that meets such an act names the place, with the act, as a place with no reference yet. A check refuses no label of `prot` or `anx` by this rule: a label it does not find is not in the text (clause 6.2). |
+| LEXPIN-4-14 | A container (`part`, `tit`, `cpt`, `sct`, `ssct`) is written only where the numbering of the places inside it restarts. For example, a Swedish chapter, where each chapter numbers its sections from 1, is written with `cpt` before `art`. An article numbered across the whole act is written without its title or chapter. With them, the reference is still valid. A block (`sub`) is written before a point (`pnt`) by the same rule, but here it is no choice (LEXPIN-4-02). Where two or more blocks of one place each print a list, and the labels of these lists start again (each from `a)`), every point of these lists is written with its block, the points of the first list too. Any other point is written with no block, whichever block prints its list. Article 26 bis, apartado Dos, number 2 of Spain's VAT regulation prints three lists from `a)`, in its second, fourth and fifth párrafos: `es:riva@2026-11-25/art_26-bis/par_dos/pnt_2/sub_2/pnt_a`, `.../sub_4/pnt_a` and `.../sub_5/pnt_a`. Article 84, apartado Uno, number 2.º of Ley 37/1992 prints one list: `es:l.1992.37@2026-11-25/art_84/par_uno/pnt_2/pnt_a`. This rule is not for a block that stands where the act prints no number, as Italy's unnumbered comma does (Table 1, NOTE 2): such a block is always written (`art_7/sub_6/pnt_a`). |
 
 Table 1: the kinds of a path segment (closed). There is one kind per level across legal systems: a Portuguese número,
 a German Absatz and an Italian comma are all `par`.
@@ -189,7 +198,7 @@ a German Absatz and an Italian comma are all `par`.
 | `ind` | A dash item, counted: indent, guion, tiret |
 | `snt` | A sentence, counted: Satz, periodo |
 | `int` | The words before a list, counted: introductory wording, corpo, caput |
-| `anx` | An annex, a list, a schedule: Annex III, Lista I, Anlage 3 (counted where its act numbers none of its annexes, LEXPIN-4-13) |
+| `anx` | An annex, a list, a schedule: Annex III, Lista I, Anlage 3 (counted where its act numbers none of its annexes and prints no word in the place of its number, LEXPIN-4-13) |
 | `rct` | A recital |
 | `prot` | A protocol done on the same day as an agreement and stated to be part of that agreement, or of the agreement it amends: a place of the agreement done that day (counted where that agreement numbers none of its protocols, LEXPIN-4-13); a protocol that amends a treaty later is an act of its own (LEXPIN-4-08) |
 | `part`, `tit`, `cpt`, `sct` | A part, a title, a chapter, a section (LEXPIN-4-14) |
@@ -197,6 +206,7 @@ a German Absatz and an Italian comma are all `par`.
 | `wrp` | The words after a list, in the sentence the list is part of, counted: the EU's closing part, część wspólna |
 | `cit` | A citation of a preamble, counted: "Having regard to ..." |
 | `ssct` | A subsection under a section (LEXPIN-4-14) |
+| `dsp` | A provision that an act numbers outside its articles, in a series of its own: a Spanish disposición adicional, transitoria, derogatoria or final. Each label keeps the word of its series (LEXPIN-4-12): `dsp_adicional-sexta` |
 
 NOTE 1: A printed style is not a place. Germany prints "Abs. 1" and "Absatz 1", and the Netherlands "1°." and "1.".
 Each is one reference (`par_1`). A renderer takes the State's printed style from elsewhere.
@@ -214,8 +224,21 @@ their commi ("sesto comma"): that is `sub_6`, never `par_6`.
 
 | Id | Requirement |
 | --- | --- |
-| LEXPIN-4-16 | A quote is normalised by: (a) Unicode NFC; (b) each run of white space to one space U+0020; (c) no space at the start or the end. White space is these 25 code points and no other: U+0009 to U+000D, U+0020, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000 and U+FEFF. This is what ECMAScript's `\s` matches since its edition of 2016. |
-| LEXPIN-4-17 | `digest` shall be the first 16 lower-case hexadecimal characters of the SHA-256 of the normalised quote in UTF-8. A lone surrogate (U+D800 to U+DFFF), which has no UTF-8 form, is first replaced by U+FFFD. The reference carries the digest, never the words. The words stay beside the reference, where a checker can read them (clause 6.3). |
+| LEXPIN-4-16 | A quote is normalised by these five steps, in this order. Each step takes the data of the Unicode Standard, Version 17.0.0. White space is these 25 code points and no other: U+0009 to U+000D, U+0020, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000 and U+FEFF. This is what ECMAScript's `\s` matches since its edition of 2016. Punctuation is a code point of general category P (Pc, Pd, Ps, Pe, Pi, Pf or Po). A word character is a code point of general category L, M or N: a letter, a mark or a digit. A word is a run of word characters with no word character just before it or just after it. (1) Fold, then NFC. Each Latin ligature U+FB00 to U+FB06 becomes its letters: `ff`, `fi`, `fl`, `ffi`, `ffl`, `st` and `st`. Each full-width form U+FF01 to U+FF5E becomes the ASCII character U+0021 to U+007E, 0xFEE0 below it. Then the text is put in Unicode NFC. No other character is folded. A superscript, a subscript and an ordinal mark stay, as they can name another place: `§ 107³` is not `§ 1073`, and `9.º` is not `9.o`. (2) Lower case, then NFC. Each character becomes its lower-case mapping by the default case conversion of the Unicode Standard (toLowercase, clause 3.13), with the condition Final_Sigma and no mapping for a language. This is ECMAScript's `String.prototype.toLowerCase`. Then the text is put in NFC again: a lower-case letter can join a mark that its capital does not join (U+03AA with U+0301 becomes U+0390). (3) One form for each quotation mark, apostrophe and dash. (a) U+0027, U+02BC, U+2018, U+2019 and U+201B each become U+0027 (an apostrophe) where a word character other than U+02BC is just before it and just after it, and U+0022 (a quotation mark) anywhere else. U+02BC is a letter, but beside one of these marks it counts as no word character: `aʼʼb` is `a""b`, as `a''b` is. (b) Each other quotation mark becomes U+0022: U+0022, U+00AB, U+00BB, U+201A, U+201C to U+201F, U+2039, U+203A, U+2E42, U+300C to U+300F, U+301D to U+301F, U+FE41 to U+FE44, U+FF62 and U+FF63. With those of (a) less U+02BC, they are the code points that the Unicode Standard gives the property Quotation_Mark, less U+FF02 and U+FF07, which step 1 has made U+0022 and U+0027. (c) Each dash and the minus sign become U+002D: U+2010 to U+2015, U+2212, U+FE58 and U+FE63. Step 1 has made U+FF0D U+002D. Every other dash stays. (4) White space next to punctuation is removed. Then each run of white space becomes one space U+0020. (5) Everything before the first word and after the last word is removed. A quote with no word normalises to nothing: it has no digest, and no reference carries `#q=` for it. Accents stay, as no step removes a mark: `informação` is not `informacao`. The steps applied to their own result give it back. |
+| LEXPIN-4-17 | `quote` shall be the first word of the normalised quote, then `..` and its last word where it has two words or more (also where the two are the same word), then `:` and `digest`. A quote of one word carries that word once. Each word is written as the normalised quote has it, in UTF-8, so in lower case: `#q=não..governação:` and the digest. A word holds only letters, marks and digits, so `..` and `:` cannot occur in it. A reference that carries a word outside ASCII is an IRI (RFC 3987). A program that puts it in a URI percent-encodes that word, as for any IRI (RFC 3987, clause 3.1). A reader decodes a percent-encoded word before it reads it (`n%C3%A3o` is `não`), and a writer writes the decoded word: that is the one spelling. `digest` shall be the first 16 lower-case hexadecimal characters of the SHA-256 of the normalised quote in UTF-8. A lone surrogate (U+D800 to U+DFFF), which has no UTF-8 form, is first replaced by U+FFFD. The reference carries the two words and the digest, never the whole quote. The quote stays beside the reference, where a checker can read it (clause 6.3). With the reference alone, a checker finds it by its words and its digest (LEXPIN-6-04). A reader refuses with `digest` each of these: a `#q=` with no words (a digest alone), more than two words, an empty word, a word that does not decode to UTF-8 or holds a character that is not a word character, and a word that the steps of LEXPIN-4-16 would change (`Não`, with its capital). |
+
+NOTE: For these steps, Unicode 17.0.0 differs from Unicode 16.0.0 only on code points that it assigns for the first
+time. Letters, marks and digits: U+088F, U+0C5C, U+0CDC, U+1ACF to U+1ADD, U+1AE0 to U+1AEB, U+A7CE, U+A7CF, U+A7D2,
+U+A7D4, U+A7F1, U+10940 to U+10959, U+10EC5 to U+10EC7, U+10EFA, U+10EFB, U+11B60 to U+11B67, U+11DB0 to U+11DDB,
+U+11DE0 to U+11DE9, U+16EA0 to U+16EB8, U+16EBB to U+16ED3, U+16FF2 to U+16FF6, U+187F8 to U+187FF, U+18D09 to
+U+18D1E, U+18D80 to U+18DF2, U+1E6C0 to U+1E6DE, U+1E6E0 to U+1E6F5, U+1E6FE, U+1E6FF, U+2B73A to U+2B73F, U+2CEA2 to
+U+2CEAD and U+323B0 to U+33479. Punctuation: U+10ED0. Lower-case mappings: U+A7CE to U+A7CF, U+A7D2 to U+A7D3, U+A7D4
+to U+A7D5, and each of U+16EA0 to U+16EB8 to the code point 0x1B above it. An implementation whose Unicode data is
+16.0.0 adds these. They are not all that differs for a text that holds a code point new in 17.0.0: NFC and the
+condition Final_Sigma read data that 17.0.0 also gives some new code points (a mark's combining class, a letter that
+is cased), so such an implementation may still normalise that text otherwise. For every text of code points assigned
+before 17.0.0, NFC and lower case are the same in both. An implementation whose Unicode data is older than 16.0.0
+differs on the code points of 16.0.0 too.
 
 ### 4.8 Examples
 
@@ -229,18 +252,20 @@ their commi ("sesto comma"): that is `sub_6`, never `par_6`.
 | `pt:lei.2022.10-a@2024-12-31/art_4/par_1/pnt_c` | Lei n.º 10-A/2022 Art. 4.º n.º 1 c) |
 | `pt-20:dlr.2021.15-a@2021-06-28/art_2` | Decreto Legislativo Regional n.º 15-A/2021/A (Azores) Art. 2.º |
 | `de:ustg@2026-06-29/art_13b/par_2/pnt_5/pnt_a/snt_1` | UStG § 13b Abs. 2 Nr. 5 Buchst. a Satz 1 |
+| `es:l.1992.37@2026-11-25/dsp_transitoria-decimotercera` | Ley 37/1992, disposición transitoria decimotercera, in the consolidated text of 25 November 2026 |
+| `es:riva@2026-11-25/art_26-bis/par_dos/pnt_2/sub_4/pnt_a` | Spain's VAT regulation, art. 26 bis, apartado Dos, number 2, fourth párrafo, letra a): the second of three lists in that number that each start at a) (LEXPIN-4-14) |
 | `gr:n.2006.3469@orig/art_7/par_1/pnt_alpha` | Greek law 3469/2006 Art. 7 par. 1 point α), as first published |
 | `int:dta.1974.ch-pt@orig/art_10/par_2/pnt_a` | The 1974 tax treaty of Switzerland and Portugal, Art. 10(2)(a), as first published |
 | `int:dta.1974.ch-pt@orig/prot_1` | The protocol done with that treaty and part of its text (it prints no number) |
 | `int:prot.2012.ch-pt.06-25@orig/art_i` | The protocol of 25 June 2012 that amends that treaty, Art. I (it replaces Art. 2(1) and (3)(a) of the treaty), as first published |
 | `int:mli@orig/art_7/par_1` | The Multilateral Convention of 2016 (the MLI), Art. 7(1), the principal purpose test, as first published |
-| `eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=aa276478c65c8e52` | A point of a Commission guidance document, with the digest of the words meant |
+| `eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..vat:590eee37d18900f8` | A point of a Commission guidance document, with the first and the last word of the words meant, and their digest |
 
 ### 4.9 Errors
 
 | Id | Requirement |
 | --- | --- |
-| LEXPIN-4-18 | A reader shall refuse a string that does not conform, with one of these errors: `empty`, `work` (no `jur:act`), `jurisdiction`, `act`, `edition`, `language`, `path`, `kind`, `label`, `range`, `reading`, `digest`, `edition_needed` (no edition). For a string with one fault, the error is the one Annex B gives. For a string with several faults, a reader may report any one of them. |
+| LEXPIN-4-18 | A reader shall refuse a string that does not conform, with one of these errors: `empty`, `work` (no `jur:act`), `jurisdiction`, `act`, `edition`, `language`, `path`, `kind`, `label`, `range`, `reading`, `digest` (the part after `#`: its marker, its words or its digest), `edition_needed` (no edition). For a string with one fault, the error is the one Annex B gives. For a string with several faults, a reader may report any one of them. |
 ## 5 The register of acts
 
 ### 5.1 What a row holds
@@ -306,7 +331,7 @@ A check has three steps, and each step needs more data than the one before it. A
 
 | Id | Requirement |
 | --- | --- |
-| LEXPIN-6-04 | A reference with its quote is quoted when it is resolved and the quote is inside the text of the place exactly once (both normalised by LEXPIN-4-16). Where the reference carries a digest, there is one more condition: the digest is that of the quote. Words found more than once do not name one place, so the quote shall be made longer until it is found exactly once. In an edition whose text the register does not hold (LEXPIN-5-09), the quote is not checked and the check says so. It is never reported as quoted. |
+| LEXPIN-6-04 | A reference is quoted when it is resolved and its quote is found at its place exactly once, by one of these two checks. The quote and the text of the place are both normalised by LEXPIN-4-16. A part of the normalised text is at whole words when it starts where a word of the text starts and ends where a word of the text ends. (a) With the quote given (the words kept beside the reference): the normalised quote is a part of the normalised text at whole words exactly once. Where the reference carries `#q=`, its first and last words are also those of the quote, and its digest is that of the quote. (b) With the reference alone, for a reference that carries `#q=`: each part of the normalised text that starts at a word equal to the reference's first word and ends at a later word equal to its last word is a candidate. For a quote of one word, each word equal to that word is a candidate. The check compares each candidate's digest with the reference's. With exactly one equal, the reference is quoted, and the check gives that part as the words found. With none, the quote is not found. With two or more, it is found more than once. The check says which. Words found more than once do not name one place, so the quote shall be made longer until it is found exactly once. In an edition whose text the register does not hold (LEXPIN-5-09), the quote is not checked and the check says so. It is never reported as quoted. |
 
 ### 6.4 Limits of version 0
 
@@ -384,18 +409,19 @@ the text had as OBT Part 10.
 ## 9 Security and privacy considerations
 
 A reference names a place in a public text and holds no personal data. A digest is not a secret: anyone who holds the
-text can find the words. A reference in a document is disclosed with that document. For example, an OBT receipt's
+text can find the words. Nor are the first and the last word that a reference carries with it. A reference in a
+document is disclosed with that document. For example, an OBT receipt's
 `ref` is disclosed with its `law` entry (OBT Part 10).
 
 ## 10 Versions
 
 | Id | Requirement |
 | --- | --- |
-| LEXPIN-10-01 | The string carries no version: a reference is one spelling, and it stays valid. A digest's marker (LEXPIN-10-05) names its algorithm, never a version of this document. This document and its test vectors carry the version (`v0`, `legal-reference-vectors/v0`). |
+| LEXPIN-10-01 | The string carries no version: a reference is one spelling, and it stays valid. While version 0 is a working draft, a rule may still change (LEXPIN-10-04): a `#q=` written before the text of 15 December 2026 is refused now (LEXPIN-10-05). A digest's marker (LEXPIN-10-05) names its algorithm, never a version of this document. This document and its test vectors carry the version (`v0`, `legal-reference-vectors/v0`). |
 | LEXPIN-10-02 | A document that holds a reference states, by its own version, the version of LexPin it follows. An OBT receipt of version 0 follows LexPin version 0. |
 | LEXPIN-10-03 | A later version of this document may add a kind, a reading, a table row, a jurisdiction or a digest algorithm (LEXPIN-10-05). It shall not change either of these: the place that a valid reference of an earlier version names; the label the label rule gives for a printed label that an earlier version gave a label for. A change that cannot keep this is a new major version. |
-| LEXPIN-10-04 | Version 0 is a working draft. Until it is final, a label may still change, as `ñ` did on 30 November 2026. So may a rule: on 4 December 2026 the edition became required in every reference. |
-| LEXPIN-10-05 | The digest of LEXPIN-4-16 and LEXPIN-4-17 is the algorithm `lexpin-q1`. A reference carries a digest after a marker, the part from `#` to `=`; `#q=` names `lexpin-q1`, in every version. A later version may add an algorithm. The second is `lexpin-q2`, written `#q2=` and its digest; the third is `lexpin-q3`, written `#q3=`; and so on. `#q1=` is never written. No algorithm changes what an earlier marker names. A reference carries one digest at most. A reader of this version refuses any other marker (`digest`, LEXPIN-4-18). |
+| LEXPIN-10-04 | Version 0 is a working draft. Until it is final, a label may still change, as `ñ` did on 30 November 2026. So may a rule: on 4 December 2026 the edition became required in every reference, and on 13 December 2026 the quote's normalisation changed and the reference began to carry the quote's first and last word (LEXPIN-10-05). On 14 December 2026 the kind `dsp` came in, a block came to be written before a point only where two or more blocks of one place each print a list from `a)` (LEXPIN-4-14), and the label rule began to read `´` as a prime (`a´)` was `a`, and is `a-prime`). On 15 December 2026 a word printed in the place of an annex's number became its label (`anx_unico`, LEXPIN-4-13). |
+| LEXPIN-10-05 | The digest of LEXPIN-4-16 and LEXPIN-4-17 is the algorithm `lexpin-q1`. A reference carries a digest after a marker, the part from `#` to `=`; `#q=` names `lexpin-q1` as LEXPIN-4-16 and LEXPIN-4-17 state it, in every version from the text of 15 December 2026 on. While this document was a working draft (LEXPIN-10-04), `lexpin-q1` took that normalisation and the words on 13 December 2026, after the text of that day was published; the text of 15 December 2026 is the first to publish them. A `#q=` written before carries a digest alone and no words, so a reader refuses it (`digest`). Its digest may also differ, where steps 1 to 4 of LEXPIN-4-16 now change the words (a capital, a curly quotation mark, a space next to punctuation). Whoever kept the words beside the reference (clause 6.3) writes the reference again from them: the words give the digest and the first and the last word. A later version may add an algorithm. The second is `lexpin-q2`, written `#q2=` and its quote; the third is `lexpin-q3`, written `#q3=`; and so on. `#q1=` is never written. From that day on, no algorithm changes what an earlier marker names. A reference carries one digest at most. A reader of this version refuses any other marker (`digest`, LEXPIN-4-18). |
 ## Annex A (normative): the label rule
 
 A label is what the law prints, in lower case and ASCII. A writer applies these steps in this order to the printed
@@ -408,6 +434,8 @@ label:
    prints `§ 1.` and `§ 1er.` in one code.
 2. Normalise to NFC and write in lower case.
 3. When the text holds a Greek character (U+0370 to U+03FF), remove the marks `'`, `’`, `′`, `ʹ`, `΄` and `´`.
+   Otherwise, write each `´` (U+00B4) as `'`. Spain's texts print it as a prime, `a´)` beside `a')`, and step 5 would
+   make it a space and a mark.
 4. Write each Cyrillic letter by Table A.2. Two mapped letters in a row are joined by `-`.
 5. Normalise to NFKD. When the text is a list letter with a mark, keep the mark: write each combining mark after its
    letter, by its name in Table A.3, and each letter of Table A.4 by its name. A letter written by a name is joined to
@@ -434,7 +462,8 @@ label:
 
 Examples:
 
-- `58.º-A` → `58-a`; `§ 13b` → `13b`; `283 bis` → `283-bis`; `Lista I` → `lista-i`; `(10c)` → `10c`; `a')` → `a-prime`
+- `58.º-A` → `58-a`; `§ 13b` → `13b`; `283 bis` → `283-bis`; `Lista I` → `lista-i`; `(10c)` → `10c`; `a')` → `a-prime`;
+  `a´)` → `a-prime`
 - `α΄` → `alpha`; `στ΄` → `sigma-tau`; `ч)` → `ch`
 - `n)` → `n`; `ñ)` → `n-tilde`; `č)` → `c-caron`; `đ)` → `d-stroke`; `ş)` → `s-comma`; `ș)` → `s-comma`
 - `Único` → `unico`; `Uchwała` → `uchwala`; `Maßgabe` → `massgabe`
@@ -503,14 +532,23 @@ closed. As a list letter, a letter of Table A.4 keeps its name; `þ`, `ð`, `ı`
 The test vectors are in `vectors/legal-reference-vectors.json`, format `legal-reference-vectors/v0`. The file names no
 software and no file of any implementation. An implementation conforms to clause 4 when each of these holds:
 
-- It reads each string of `valid` to the parts given, and writes the parts back to the same string. There are 56
+- It reads each string of `valid` to the parts given, and writes the parts back to the same string. There are 61
   strings. They cover the EU, twelve States and three regions, and four of them are of agreements. Each names its
-  edition.
-- It refuses each string of `invalid` with the error given. There are 28 strings, and every error of LEXPIN-4-18 has
+  edition. Three carry a quote: of two words, of one word, and of a first word outside ASCII.
+- It refuses each string of `invalid` with the error given. There are 38 strings, and every error of LEXPIN-4-18 has
   one. The error `edition_needed` has four: a place with no edition, an act key alone, `@` with nothing after it, and
-  `@` with a language and no day. A language with no `@` is `act`.
+  `@` with a language and no day. A language with no `@` is `act`. The error `digest` has thirteen, among them a
+  digest with no words, a word with a capital, a word not in NFC, a percent-encoded word that is no UTF-8, and a
+  digest that is short, long or in capitals.
+- It reads each string of `encoded_words`, whose quote words come percent-encoded, to the parts of the string given as
+  `reads_as`, and writes that string (2 strings; LEXPIN-4-17).
 - It gives each printed label of `labels` the label given, or no label where the file gives `null`.
-- It gives each text of `quotes` the normalised form and the digest given, by the algorithm each names (`algorithm`).
+- It gives each text of `quotes` the normalised form, the digest and the quote given (what a reference carries after
+  `#q=`), by the algorithm each names (`algorithm`); or no quote where the file gives `null`, for a text with no word.
+  There are 33 texts. They show each step of LEXPIN-4-16: capitals, quotation marks, a single mark read by its place,
+  U+02BC beside a mark, dashes, French spaces before punctuation, a symbol that keeps its space, a ligature and
+  full-width letters folded, a superscript and an ordinal mark kept, an accent kept, NFC again after lower case, the
+  final sigma, and `İ` with no rule of a language.
 - It reads each act part of `act_keys` to the positions given, or refuses it where the file gives `null`.
 
 One list is of clause 6.2 and needs the registers. A resolver that holds the registers' lists of kinds refuses each
@@ -556,9 +594,9 @@ name, the default language and worked examples. The registers of version 0:
 | `es` Spain (the State's acts) | `registers/lexpin-register-es.md` |
 | `es-nc` Navarra, and the 16 other Autonomous Communities of Spain: `es-an`, `es-ar`, `es-as`, `es-cb`, `es-cl`, `es-cm`, `es-cn`, `es-ct`, `es-ex`, `es-ga`, `es-ib`, `es-mc`, `es-md`, `es-pv`, `es-ri`, `es-vc`; and the three Historical Territories of the Basque Country: `es-vi`, `es-bi`, `es-ss` | `registers/lexpin-register-es-regions.md` |
 | `ie` Ireland | `registers/lexpin-register-ie.md` |
-| `pl` Poland (the acts of the Dziennik Ustaw, the Monitor Polski and the journal of the Komisja Nadzoru Finansowego, and of eight journals of ministers and central offices whose sites give each act an identifier with the journal's code) | `registers/lexpin-register-pl.md` |
+| `pl` Poland (the acts of the Dziennik Ustaw, the Monitor Polski and the journal of the Komisja Nadzoru Finansowego, and of nine journals of ministers and central offices whose sites give each act an identifier with the journal's code) | `registers/lexpin-register-pl.md` |
 | `de` Germany (the federal acts that the State's own identifier names: of the Bundesgesetzblatt, in its Part I, its Part II and, before 1951, with no Part; of the Bundesanzeiger; and the acts it identifies by no place of a federal journal) | `registers/lexpin-register-de.md` |
-| `mt` Malta (the acts that the State's own legislation site lists, and the Rules of the Malta Financial Services Authority, codes cited by a name) | `registers/lexpin-register-mt.md` |
+| `mt` Malta (the acts that the State's own legislation site lists, and the codes of three regulators, each cited by a name: the Rules of the Malta Financial Services Authority, and the directives of the Central Bank of Malta and of the Accountancy Board) | `registers/lexpin-register-mt.md` |
 | `fr` France (the acts of the State: laws, ordinances, decrees and arrêtés) | `registers/lexpin-register-fr.md` |
 | `nl` the Netherlands (the acts of the Staatsblad, the Staatscourant and the Tractatenblad, and of the water boards' Waterschapsblad) | `registers/lexpin-register-nl.md` |
 | `pl-02` dolnośląskie, and 12 other voivodeships of Poland: `pl-08`, `pl-10`, `pl-12`, `pl-14`, `pl-16`, `pl-18`, `pl-20`, `pl-22`, `pl-24`, `pl-26`, `pl-28`, `pl-32` (the acts of the voivode and of the voivodeship's organs in each one's voivodeship journal) | `registers/lexpin-register-pl-regions.md` |
@@ -568,7 +606,8 @@ The state of each register, and which jurisdictions have none yet: `lexpin-regis
 
 ## Annex D (informative): what the string is built on
 
-- The path style (`art_1/par_2`) and the kinds follow the ELI subdivision table of the EU Publications Office.
+- The path style (`art_1/par_2`) and the kinds follow the ELI subdivision table of the EU Publications Office. One
+  kind is not in it: `dsp`, a Spanish disposición, which an act of the EU has not.
 - `@` for the version date and `:lang` after it follow Akoma Ntoso and URN:LEX.
 - Counting an unnumbered part follows Akoma Ntoso.
 - The quote as the anchor, never a character position, follows the W3C Web Annotation `TextQuoteSelector`. A
@@ -617,3 +656,7 @@ The state of each register, and which jurisdictions have none yet: `lexpin-regis
 | v0 working draft | 12 December 2026 | LEXPIN-4-08 names Germany's series as its register holds them. Besides the gazette's Parts, they are the gazette of before 1951 (`bgbl`), the Bundesanzeiger's two series (`banz`, `banz-at`) and `hist`. It also names an act printed inside a number of the gazette (`de:bgbl-1.2026.352-2`), and an `id` that begins with a month and day because the State's own identifier does. Annex C: the scope of the registers of Poland, Germany and Malta as they now stand. |
 | v0 working draft | 13 December 2026 | LEXPIN-4-13 and Table 1: `anx` is a counted kind where its act numbers none of its annexes, as `prot` is. The only «ANNEX» of Directive 2003/49/EC is `eu:dir.2003.49@2013-07-01/anx_1`. The reference implementation finds such an annex of the form `eu_articles`, kept as `annex`, from its version 0.6.0. |
 | v0 working draft | 13 December 2026 | The whole text is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, rule id, rule word, example, quote, number or cross-reference changed. The first three History rows and the paragraph on modal verbs keep their words. LEXPIN-4-13: a heading that says what an annex holds is not its label. |
+| v0 working draft | 13 December 2026 | The quote is matched loosely, and a reference carries its first and last word. The editor found `#q=` too strict: one capital made two references unequal. So `lexpin-q1` changes, with no new algorithm, as this document is a working draft (LEXPIN-10-04, LEXPIN-10-05). A `#q=` written before carries a digest alone, and is refused; its digest also differs where the steps now change the words. LEXPIN-4-16: five numbered steps, on the data of Unicode 17.0.0. (1) The Latin ligatures and the full-width forms are folded, then NFC. Not NFKC, which would make `§ 107³` `§ 1073` and `9.º` `9.o`. (2) Lower case, then NFC. (3) One form for each quotation mark, apostrophe and dash. (4) No white space next to punctuation. (5) Nothing before the first word or after the last. Accents stay. A NOTE lists what Unicode 17.0.0 adds over 16.0.0 for the steps. LEXPIN-4-17 and the grammar of clause 4.1: `#q=` carries the quote's first word, `..` and its last word (one word, once), then `:` and the digest (`#q=outside..vat:590eee37d18900f8`). A word is written in UTF-8, in lower case, the one part of a reference outside ASCII. A reader decodes a percent-encoded word first, and the decoded word is the one spelling. LEXPIN-4-18: the error `digest` names the whole part after `#`. LEXPIN-6-04: a quote is found at whole words. With the words kept beside the reference, the reference's words and digest are also theirs. With the reference alone, a checker finds the words by their first and last word and their digest: once, none or more than once. Clause 2.1 names the Unicode Standard 17.0.0, RFC 3629 and RFC 3987. Clause 4.8's example of a quote is written anew. Annex B: 58 valid strings, 34 refused (nine for `digest`), 2 with percent-encoded words (`encoded_words`, new), and 26 quotes, each with what a reference carries after `#q=`. |
+| v0 working draft | 14 December 2026 | Three rulings of the editor, and the prime. Table 1 has a new kind, `dsp`: a provision that an act numbers outside its articles, in a series of its own, as a Spanish disposición adicional, transitoria, derogatoria or final. Each label keeps the word of its series (LEXPIN-4-12): «Disposición adicional sexta» is `dsp_adicional-sexta`. Until now such a provision had no path. LEXPIN-4-14: a block (`sub`) is written before a point only where two or more blocks of one place each print a list whose labels start again. Then every point of these lists takes its block (`.../pnt_2/sub_2/pnt_a`), and a place with one list takes none. LEXPIN-4-09: the day a publisher states for its text wins over the date of the last act it holds, also where another copy of that text states only its last act. Ley 37/1992 in the Boletín Oficial del Estado is 2026-11-25, not 2026-11-24. Annex A, step 3: the spacing acute `´` is a prime, as `'` is. Spain's texts print `a´)` beside `a')`, and until now `a´)` gave `a`, the label of `a)`. Annex B: two valid strings more (60), one for each new rule, and three labels. No reference made before this day changes, except one that wrote such a prime as no prime. |
+| v0 working draft | 15 December 2026 | LEXPIN-4-13: a word printed in the place of an annex's number is its label. Portugal's Portaria n.º 101/2018 prints «ANEXO ÚNICO»: `anx_unico`, as «Artigo único» is `art_unico`. An annex is counted only where nothing is printed in that place. An annex with no number or label beside annexes that the act numbers has no label in version 0: no reference names its places, and a register names such a place as having no reference yet. The vectors have a string more (`valid`, 61): `pt:portaria.2018.101@orig/anx_unico`. The evidence is the act as the Diário da República first printed it ([`pt/registers/anexo-unico/`](evidence.md#e-pt-registers-anexo-unico)). |
+| v0 working draft | 15 December 2026 | Published with version 0.7.0 of the reference implementation: the rows of 13 December after the plain-language one, and those of 14 and 15 December. The text of 13 December 2026 that version 0.6.0 published holds the earlier quote rule, so LEXPIN-10-05 and LEXPIN-10-01 name the text of 15 December 2026 as the first with `#q=` and its words. LEXPIN-10-05 also says what a `#q=` written before is: a digest alone, refused; a digest that may differ; a reference written again from the words kept. LEXPIN-10-04 names the changes of 14 and 15 December. From the release review: LEXPIN-4-16, step 3 (a): U+02BC counts as no word character beside a single mark, so the steps give their own answer back (`aʼʼb` was `a''b`, and `a""b` on a second pass; now `a""b` both times). The NOTE on Unicode 16.0.0 says what the added code points do not give: NFC and Final_Sigma. LEXPIN-4-02: a percent-encoded word is a third exception to the one spelling, and LEXPIN-4-03 says that to decode it is no repair. LEXPIN-4-09: the words a page marks «[No vigente aún]» are the later text. Table 1, `anx`: as LEXPIN-4-13 of 15 December. Annex B: 38 invalid strings, 13 of them for `digest` (a digest short, long or in capitals, and a word not in NFC; the two strings of a marker carry words now), and 33 quotes (a single mark by its place, U+02BC beside a mark, a symbol beside a space, NFC after lower case, the final sigma, `İ`). Annex C: Poland's nine journals and Malta's three regulators. Of 13 and 14 December too, and not in their rows: the executive summary and clause 9 on the words a reference carries, Annex D on `dsp`, and the two examples of clause 4.8 for `dsp` and for a block before a point. |

@@ -1,11 +1,13 @@
 # LexPin register: Portugal (`pt`, `pt-20`, `pt-30`)
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 15 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Portugal
 
-This file is the register of Portugal's acts (LexPin LEXPIN-5-07). A numbered act's key comes from its official
-number, by the rules below. Only a code cited by a name, with no number, has a row. The jurisdiction is `pt`. An act of
+This file is the register of Portugal's acts (LexPin LEXPIN-5-07). A numbered act needs no row: its key comes from
+its official number, by the rules below. Nor does a numbered guide of the Instituto da Segurança Social: the register
+names each by a rule and holds the institute's list of them (LEXPIN-4-08). A code cited by a name has a row in a table
+of codes. The jurisdiction is `pt`. An act of
 the Autonomous Region of the Azores is `pt-20`, and an act of Madeira is `pt-30` (ISO 3166-2).
 The default language is Portuguese (`pt`): a reference writes the labels that the Portuguese text prints (LEXPIN-4-12)
 and names no `lang`.
@@ -432,3 +434,5 @@ Worked examples:
 | v0 working draft | 10 December 2026 | The Estatuto da Ordem dos Advogados has its row, `pt:eoa`: the annex of Lei n.º 145/2015, its articles numbered on their own. Its text is held, as the Diário da República consolidates it (edition `2024-01-19`, Lei n.º 6/2024). |
 | v0 working draft | 12 December 2026 | The register says where the text of `pt:eoa@2024-01-19` is not the law. The Diário da República's consolidation still prints the words of 2015 of artigos 192.º, 194.º, 195.º and 196.º, which Lei n.º 6/2024 changed. It also prints a second alínea «j)» in artigo 3.º, n.º 1. A statute of a professional order is enacted by the Assembleia da República, not published by the order, and the sentence on `pt:eocc` and `pt:eoa` now says so. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 15 December 2026 | The head says why a numbered act has no row: its key comes from its official number. A numbered guide of the Instituto da Segurança Social has none either: the register names it by a rule and holds the institute's list. A code cited by a name has a row in a table of codes. Words only: no rule, key or example changed. |
+| v0 working draft | 15 December 2026 | Correction to the second row of 3 December. Of the twenty-three codes that row added, twenty-two have no text held. The text of `pt:eocc` is held: Lei n.º 139/2015, whose annex I it is, whole ([`pt/accounting/occ-estatuto/`](../evidence.md#e-pt-accounting-occ-estatuto)), and the Diário da República's consolidation ([`pt/legal-code/eocc/`](../evidence.md#e-pt-legal-code-eocc)). The row of 3 December stays as it was written: a row of the History is never rewritten, and a later row corrects it. |

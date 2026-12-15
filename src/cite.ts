@@ -247,6 +247,25 @@ const RANGE_JOIN = at(`${_}(?:[-–]|\\s(?:a|to|ate|bis|al|tot${__}en${__}met)\\
 const ART_WORD = at(`(?:artigos?|articulos?|articles?|articol[oi]|artikolu|artikli|artikelen|artikel|sections?|§§?|arts?(?:${_}\\.${_}[º°]s?|${_}[º°]s?|\\.)?)${NOT_LETTER}`);
 const PAR_WORD = at(`(?:(numer[oi]s?)|comm[ai]|n${_}\\.${_}[º°]${_}s?|n${_}[º°]${_}s?|n\\.os?${NOT_LETTER}|n${_}\\.?(?=${_}\\d)|paragraphs?|para\\.|par\\.|subsections?|sub-?articles?|subartikolu|subartikoli|paragrafu|paragrafi|leden|lid|ust\\.|ustepy?|abs\\.|absatz(?:es)?|absatze)${NOT_LETTER}`);
 const APARTADO_WORD = at(`apartados?${NOT_LETTER}`);
+/**
+ * Spain's disposiciones (LexPin Table 1, `dsp`): «disposición adicional sexta», «disposiciones transitorias primera y
+ * segunda», «disposición derogatoria única», «disposición final 2.ª», «disposición adicional primera bis». The label
+ * keeps the word of the series (LEXPIN-4-12): `dsp_adicional-sexta`. The ordinal is read as the cite prints it, word
+ * for word: the acts print one ordinal in more than one form («vigésima primera», «vigesimoprimera», «vigésimo
+ * primera»: all three are in the State journal's consolidated texts), so only the check over the act's text says which
+ * form an act prints; the reader never writes one form for another. A tens word joined to «octava» drops one o
+ * («decimoctava», «vigesimoctava»). A series word with no ordinal is the disposición an act prints with no number
+ * («disposición derogatoria», LEXPIN-4-12), in the singular only: «las disposiciones finales» names no one place. A
+ * word after the series word that starts as an ordinal and is none («vigesimoctavo», «decimonovenísima») or a number
+ * that is none gives no label (`label`): the disposición with no number is never guessed in its place.
+ */
+const DSP_WORD = at(`disposici(?:on|ones)${__}(adicional(?:es)?|transitorias?|final(?:es)?|derogatorias?)${NOT_LETTER}`);
+const DSP_UNIT = '(?:primer|segund|tercer|cuart|quint|sext|septim|setim|octav|noven)a';
+const DSP_TENS_STEM = '(?:decim|vigesim|trigesim|cuadragesim|quincuagesim|sexagesim|septuagesim|octogesim|nonagesim|centesim)';
+const DSP_TENS = `${DSP_TENS_STEM}[ao]`;
+const DSP_ORDINAL = at(`(?:unica|undecima|duodecima|${DSP_TENS_STEM}octava|${DSP_TENS}(?:${_}${DSP_TENS})?(?:${_}${DSP_UNIT})?|${DSP_UNIT}|\\d+(?:${_}\\.?${_}[ªº°])?)(?:${__}${LATIN})?${NOT_WORD}`);
+/** A word that starts as an ordinal of a disposición, or a number: after a series word, it is read as one or refused. */
+const DSP_ORDINAL_LIKE = at(`${_}(?:unic|undecim|duodecim|${DSP_TENS_STEM}|primer|segund|tercer|cuart|quint|sext|septim|setim|octav|noven|\\d)[\\p{L}\\p{N}]*`);
 const PNT_WORD = at(`(?:alineas?|als?${_}\\.|points?|letras?|letter[ae]|pkt|punkt[a-z]{0,2}|lit\\.|litera|nr\\.|nummer[n]?|buchstaben?|onderdelen|onderdeel|letter|sub(?=${__}[a-z0-9]))${NOT_LETTER}`);
 const DOUBLE_LETTER_WORD = at(`doppelbuchstaben?${NOT_LETTER}`);
 const SNT_WORD = at(`(?:satz|satze)${NOT_LETTER}`);
@@ -771,6 +790,22 @@ function phraseAt(f: string, t: string, pos: number, frenchCapitals = false): { 
     const from = skipSpace(f, pos + m[0].length);
     const list = itemsAt(numAt, f, t, from) ?? itemsAt(lettersBy(NUMBER_WORD), f, t, from);
     return list ? { phrase: [{ kind: 'par', level: PAR, items: list.items }], end: list.end } : null;
+  }
+  if ((m = exec(DSP_WORD, f, pos))) {
+    // The series word as one disposición prints it: «adicionales» is the series «adicional».
+    const series = m[1]!.replace(/(?:es|s)$/, '');
+    const plural = m[1] !== series;
+    const ordinalAt: LabelReader = (f2, t2, p2) => {
+      const o = exec(DSP_ORDINAL, f2, p2);
+      return o ? { raw: { text: `${series} ${t2.slice(p2, p2 + o[0].length)}` }, end: p2 + o[0].length } : null;
+    };
+    const list = itemsAt(ordinalAt, f, t, skipSpace(f, pos + m[0].length));
+    if (list) return { phrase: [{ kind: 'dsp', level: TOP, items: list.items }], end: list.end };
+    if (plural) return null;
+    // An ordinal the reader does not know: no label (an empty one is refused, `label`), never the series' disposición.
+    const unknown = exec(DSP_ORDINAL_LIKE, f, pos + m[0].length);
+    if (unknown) return { phrase: [{ kind: 'dsp', level: TOP, items: [{ from: { text: '' } }] }], end: pos + m[0].length + unknown[0].length };
+    return { phrase: [{ kind: 'dsp', level: TOP, items: [{ from: { text: series } }] }], end: pos + m[0].length };
   }
   if ((m = exec(DOUBLE_LETTER_WORD, f, pos))) {
     const list = itemsAt(lettersBy(TWO_LETTERS), f, t, skipSpace(f, pos + m[0].length));

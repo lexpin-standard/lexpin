@@ -12,7 +12,7 @@ The default language is Maltese (`mt`): the Constitution, article 74, enacts eve
 lets the Maltese text prevail in a conflict. The article reads, in part: «every law shall be enacted in both the
 Maltese and English languages and, if there is any conflict between the Maltese and the English texts of any law,
 the Maltese text shall prevail.» A reference writes the labels that the Maltese text prints (LEXPIN-4-12) and names
-no `lang`. A reference to the English text names it with `:en`. The default language of a regulator's Rules is
+no `lang`. A reference to the English text names it with `:en`. The default language of a regulator's codes is
 English (see the codes of the regulators, below).
 
 Malta gives each act an identifier (ELI) on its own site of legislation, and the site lists every identifier in one
@@ -125,6 +125,111 @@ CORRECTED TYPOGRAPHICAL ERRORS»: it is `mt:mfsa-rule-4@2021-07-02`. Rule 3 as h
 OF THE MFSA ACT ISSUED» and «2.00 13 MARCH 2023 UPDATED WITH VARIOUS CHANGES»: it is `mt:mfsa-rule-3@2023-03-13`.
 Each Rule's text as first issued is `@orig`, and neither of those texts is held.
 
+The Central Bank of Malta issues directives under its Act, which defines one: «''directive'' means a directive issued
+by the Bank under this Act». No directive held prints a number of a Legal Notice or an identifier of the State's list
+for itself. Its head prints a number with no year: «DIRECTIVE NO 2», «DIRECTIVE NO. 6», «DIRECTIVE No. 14». The Bank cites its directives
+the same way: «CBM Directive No. 13», «Central Bank of Malta Directive No. 12». The «Ref» line under the title is not
+a number of its own. It has three forms, «Ref: CBM 01/2018», «Ref: CBM 02» and «Ref: CBM/05», Directives No 6 and No
+20 both print «Ref: CBM/23», and four directives print none. So the number with no year is the directive's name. The
+Bank prints «CBM» for itself, so the key is `cbm-directive-` followed by the number, as the Authority's is `mfsa-rule-`.
+Evidence: [`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes).
+
+The Act lets the Bank issue a directive in English alone: «Directives issued by the Bank may be in the English
+language only.» Each directive held is in English, so the default language of the Bank's directives is English.
+
+The head of a directive lists the day it was issued and each day it was amended, and the text is the text as last
+amended. The text as issued is `@orig`. Each day of amendment is an edition, and the text held is the newest one.
+Directive No 2 prints «Issued on 31 October 2002» and twelve days of amendment, the last «9 April 2025»: as held, it
+is `mt:cbm-directive-2@2025-04-09`. Directive No 8 prints its days in one line: «Issued on 1 May 2015, amended 2
+November 2015, 25 January 2016». The list of Directive No 1 is not in order: «15 October 2024, 16 January 2024 and on
+9 April 2025». Each day is still an edition, and the newest is 9 April 2025.
+
+Two directives replace an earlier directive of the same number. The new text is an edition of the same code only when
+its subject is the same, and the register reads each text to decide.
+
+- Directive No 1 prints «Repealing CBM Directive No.1 modelled on the requisites of the Directive (EU) 2007/64». It
+  says of itself: «This Directive is modelled on the requisites of the Directive (EU) 2015/2366». It names that act
+  as the Directive «on payment services in the internal market ... and repealing Directive 2007/64/EC». The subject
+  is the same, so the new text is an edition of `mt:cbm-directive-1`, and the first No 1 is `@orig`. The new text
+  prints no day of issue, only «Ref: CBM 01/2018» and «This Directive shall enter into force on the 13th of January
+  2018». So its first form has no edition that a reference can name. Each later form has one, by its day of
+  amendment.
+- Directive No 6 prints «Repealing CBM Directive No. 6 and Directive No. 7 to implement Guideline ECB/2022/8», and
+  its title is the «NEW GENERATION» of the same settlement system. It prints no subject of the No 6 it repeals. The
+  register reads that No 6 as the earlier generation of the system, so the new text is an edition of
+  `mt:cbm-directive-6`. Its first form prints «Applicable from 20th March 2023» and no day of issue, so it has no
+  edition that a reference can name. Directive No 7 was repealed into No 6, and no text held is a No 7 of its own.
+
+No number held is used again for another subject.
+
+| LexPin | Code | Default language | Editions |
+| --- | --- | --- | --- |
+| `mt:cbm-directive-1` | Central Bank of Malta Directive No 1, The Provision and Use of Payment Services | English (`en`) | `@orig` (the No 1 it repealed); the new text, in force from 13 January 2018 (no day of issue); then `@2019-01-28`, `@2019-08-29`, `@2020-07-03`, `@2021-12-10`, `@2023-01-20`, `@2024-01-16`, `@2024-10-15`, `@2025-04-09` (held) |
+| `mt:cbm-directive-2` | Central Bank of Malta Directive No 2, Payment and Securities Settlement Systems | English (`en`) | `@orig` (issued 31 October 2002); then `@2003-04-15`, `@2003-10-31`, `@2004-01-19`, `@2004-05-31`, `@2005-10-12`, `@2008-10-13`, `@2010-10-07`, `@2012-01-01`, `@2013-01-08`, `@2015-03-12`, `@2021-04-21`, `@2025-04-09` (held) |
+| `mt:cbm-directive-5` | Central Bank of Malta Directive No 5, Statistical Reporting Requirements | English (`en`) | `@orig` (issued 7 March 2005); then `@2008-01-01`, `@2009-01-16`, `@2009-06-05`, `@2010-10-07`, `@2014-07-29`, `@2015-02-19`, `@2016-02-25`, `@2019-09-09` (held) |
+| `mt:cbm-directive-6` | Central Bank of Malta Directive No 6, New Generation Trans-European Automated Real-Time Gross Settlement Express Transfer System (TARGET) | English (`en`) | `@orig` (the No 6 it repealed); the new text, applicable from 20 March 2023 (no day of issue); then `@2023-11-20`, `@2024-12-01`, `@2025-10-06`, `@2026-06-15`, `@2026-11-14` (held) |
+| `mt:cbm-directive-8` | Central Bank of Malta Directive No 8, On Monetary Policy Instruments & Procedures | English (`en`) | `@orig` (issued 1 May 2015); then `@2015-11-02`, `@2016-01-25`, `@2017-01-01`, `@2017-07-21`, `@2018-04-16`, `@2018-10-01`, `@2019-08-05`, `@2020-04-20`, `@2020-04-27`, `@2020-05-18`, `@2021-01-01`, `@2021-06-28`, `@2022-07-08`, `@2023-06-29`, `@2024-05-06`, `@2025-06-16`, `@2026-03-30`, `@2026-11-30` (held) |
+| `mt:cbm-directive-10` | Central Bank of Malta Directive No 10, Authentication, Fitness Checking and Recirculation of Euro Banknotes and Coins | English (`en`) | `@orig` (issued 27 October 2008); then `@2010-10-07`, `@2010-12-31`, `@2013-01-08`, `@2013-11-21`, `@2021-01-13`, `@2022-04-28` (held) |
+| `mt:cbm-directive-11` | Central Bank of Malta Directive No 11, Macro-Prudential Policy | English (`en`) | `@orig` (issued 3 May 2013); then `@2013-11-21`, `@2014-08-27`, `@2018-01-03`, `@2020-12-28`, `@2024-11-05`, `@2025-12-19` (held) |
+| `mt:cbm-directive-12` | Central Bank of Malta Directive No 12, Administrative Measures and Penalties for Infringements under the Central Bank of Malta Act | English (`en`) | `@orig` (issued 21 November 2013); then `@2016-06-13`, `@2018-10-01`, `@2024-10-10` (held) |
+| `mt:cbm-directive-13` | Central Bank of Malta Directive No 13, Approval of Payment Systems | English (`en`) | `@orig` (issued 19 August 2014; held) |
+| `mt:cbm-directive-14` | Central Bank of Malta Directive No 14, Establishment and Operation of the Central Credit Register | English (`en`) | `@orig` (issued 15 February 2016); then `@2018-03-01`, `@2020-10-15`, `@2020-12-22`, `@2024-07-11`, `@2025-10-23` (held) |
+| `mt:cbm-directive-15` | Central Bank of Malta Directive No 15, Supervision of Credit Reference Agencies | English (`en`) | `@orig` (issued 22 December 2020); then `@2025-10-23` (held) |
+| `mt:cbm-directive-16` | Central Bank of Malta Directive No 16, Regulation on Borrower-Based Measures | English (`en`) | `@orig` (issued 29 March 2019); then `@2021-11-29`, `@2026-03-26` (held) |
+| `mt:cbm-directive-19` | Central Bank of Malta Directive No 19, On the Use of Cheques and Bank Drafts | English (`en`) | `@orig` (issued 7 July 2021); then `@2024-09-20`, `@2026-03-26` (held) |
+| `mt:cbm-directive-20` | Central Bank of Malta Directive No 20, On Cross-Border Payments | English (`en`) | `@orig` (issued 10 October 2023); then `@2024-01-04` (held) |
+| `mt:cbm-directive-21` | Central Bank of Malta Directive No 21, A Pan-European Scheme for Peer-to-Peer and Point-of-Interaction Payments | English (`en`) | `@orig` (issued 2 November 2026; held) |
+
+The Accountancy Board issues directives under the Accountancy Profession Act, «with the approval of the Minister»
+(article 8(2)). No directive held prints a number of a Legal Notice or an identifier of the State's list for itself.
+Each prints its number with no year: «Directive Number 1 issued in terms of the Accountancy Profession Act (Cap. 281)», «Directive number 3
+issued in terms of the Accountancy Profession Act 1979 (Cap 281)», «Directive 6 issued by the Accountancy Board».
+The year is printed apart: «2016» or «2022» at the head, «1st February, 2011» at the end of Directive 5. Each
+directive names the title it may be cited by: «This Directive may be cited as the Accountancy Profession (Continued
+Professional Education) Directive». The State's laws cite them by number: «Directive 4 Accountancy Profession
+(Quality Assurance)» in the Act, «rule 6 of Directive 3» in the Accountancy Profession Regulations. So the number is
+the name.
+
+The Board prints no short name for itself. «AAB» in its accreditation rules is «the approved accountancy body, hence
+the Malta Institute of Accountants». A key makes up no short name, so it writes the Board's name in small letters, as
+Ireland's `ie:fitness-and-probity-standards` does: the key is `accountancy-board-directive-` followed by the number.
+Evidence: [`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes).
+
+The Act makes the English text prevail: «In this Act and in any regulations, directives or guidelines made
+thereunder, if there is any conflict between the English and Maltese texts, the English text shall prevail.» So the
+default language of the Board's directives is English.
+
+A new directive keeps the number of the one it replaces, and its subject. Directive 2 says: «This Directive shall
+replace Directive Number 2 previously issued by the Board which was effective from 13 March 2015 (the “Replaced
+Code”), which itself had replaced the previous Directive 2 originally issued on 20 March 2009.» The Board's CPE
+Scheme says of Directive 1: «In 2004, Directive Number 1 ... set out that for the purposes of complying with the
+Statutory CPE requirements, warrant holders must follow the rules of a CPE Scheme approved by the Accountancy Board».
+Directives 3 and 4 name the directive they replace by its number alone («replace Directive 4 previously issued by the
+Board»). No text held shows a number used again for another subject.
+
+So an earlier text is an edition of the same code, and the first text of each directive is `@orig`. The texts of
+Directives 1 to 4 held each replace an earlier text, and they print the year alone, «2016», and no day of their own.
+Directive 2 prints the day it took effect, «This Code is effective on 17 June 2016». That is a day in force, not a
+name of the text (LEXPIN-4-09). So no reference can name the texts of Directives 1 to 4 held yet. Directives 5, 6 and
+7 replace nothing: the text held is the first, `@orig`.
+
+| LexPin | Code | Default language | Editions |
+| --- | --- | --- | --- |
+| `mt:accountancy-board-directive-1` | Accountancy Board Directive 1, Accountancy Profession (Continued Professional Education) Directive | English (`en`) | `@orig` (the Directive Number 1 of 2004); then the text held, of 2016 (no day) |
+| `mt:accountancy-board-directive-2` | Accountancy Board Directive 2, Accountancy Profession (Code of Ethics for Warrant Holders) Directive | English (`en`) | `@orig` (issued 20 March 2009); then a text effective from 13 March 2015; then the text held, of 2016 (no day) |
+| `mt:accountancy-board-directive-3` | Accountancy Board Directive 3, Accountancy Profession (Annual Return and Registration Fees) Directive | English (`en`) | `@orig` (the earlier Directive number 3); then the text held, of 2016 (no day) |
+| `mt:accountancy-board-directive-4` | Accountancy Board Directive 4, Accountancy Profession (Quality Assurance) Directive | English (`en`) | `@orig` (the earlier Directive 4); then the text held, of 2016 (no day) |
+| `mt:accountancy-board-directive-5` | Accountancy Board Directive 5, Statutory Audit Directive Implementation Measures Directive | English (`en`) | `@orig` (1 February 2011; held) |
+| `mt:accountancy-board-directive-6` | Accountancy Board Directive 6, Accountancy Profession (European Single Electronic Format) Assurance Directive | English (`en`) | `@orig` (2022; held) |
+| `mt:accountancy-board-directive-7` | Accountancy Board Directive 7, Accountancy Profession (Local Variant Examinations Delegation of Authority) Directive | English (`en`) | `@orig` (2022; held) |
+
+The Board's other documents have no number. The CPE Scheme is «approved by the Accountancy Board in terms of
+Sub-Rules (3) and (4) of Rule 4 of Directive Number 1» and «Effective as from 20 December 2016». The accreditation
+rules were «approved by the Accountancy Board on 15 April 2020 and updated on 14 January 2021». The register gives
+them no key yet. The regulations on the Board's site are the State's, made by the Minister: «SUBSIDIARY LEGISLATION
+281.01» with «LEGAL NOTICE 18 of 2009», up to «SUBSIDIARY LEGISLATION 281.06» with «LEGAL NOTICE 70 of 2020», and S.L. 281.07, whose
+page alone is held, with no text. Each is named by the rule, from `mt:sl-281-1` to `mt:sl-281-7`. Evidence: [`mt/registers/state-prints/`](../evidence.md#e-mt-registers-state-prints).
+
 ## How a text prints a cite
 
 A Maltese text prints a cite in English or in Maltese. Upper or lower case does not matter, only the form.
@@ -218,3 +323,4 @@ until a reader names the edition (LEXPIN-4-01).
 | v0 working draft | 10 December 2026 | The codes of the regulators: the Rules that the Malta Financial Services Authority issues under its Act, numbered with no year, are codes cited by a name, `mt:mfsa-rule-3` and `mt:mfsa-rule-4` ([`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes)). |
 | v0 working draft | 12 December 2026 | Rule 3 of the MFSA Act as held is `mt:mfsa-rule-3@2023-03-13`, not `@2020-07-22`. Its revisions log lists a second version, «2.00 13 MARCH 2023», and the edition is the newest day it lists. The default language of the two Rules is English (`en`), the language of the texts held: no Maltese text of them is held. The opening says that a code cited by a name has a row. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 13 December 2026 | The codes of two more regulators, from their texts that the editor downloaded by hand: the Central Bank of Malta's directives, numbered with no year, are `mt:cbm-directive-` and the number (15 held, from `mt:cbm-directive-1` to `mt:cbm-directive-21`), and the Accountancy Board's directives are `mt:accountancy-board-directive-1` to `mt:accountancy-board-directive-7`. The Bank prints «CBM» for itself; the Board prints no short name, so its key writes the Board's name. Each code lists its editions: the day of issue is `@orig`, each day of amendment an edition. A directive that replaces one of the same number is a new edition of the same code, since the subject is the same: the Bank's Nos 1 and 6, the Board's Nos 1 to 4. No number held is used again for another subject. A text that prints a year and no day of its own (the Board's texts of 2016) has no edition that a reference can name yet. Their default language is English: the Bank's Act lets a directive be in English only, and the Board's Act makes the English text prevail. The Board's CPE Scheme and accreditation rules have no number and no key yet. The opening and the default language now speak of a regulator's codes, no longer of its Rules. Evidence: [`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes) and [`mt/registers/state-prints/`](../evidence.md#e-mt-registers-state-prints). |

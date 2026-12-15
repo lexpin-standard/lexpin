@@ -19,11 +19,20 @@ describe('the address of the check of one string', () => {
     }
   });
 
-  it('a LexPin stays readable; only `%`, `&`, `#`, `+` and white space are escaped', () => {
+  it('a LexPin stays readable; only `%`, `&`, `#`, `+`, white space and what is outside ASCII are escaped', () => {
     expect(linkOf(LEXPIN_CHECK_ORIGIN, 'eu:dir.2006.112@2025-04-14/art_2/par_1')).toBe('https://lexpin.org/?ref=eu:dir.2006.112@2025-04-14/art_2/par_1');
     expect(linkOf('', 'pt:civa@2026-05-20/art_6!a-contrario')).toBe('?ref=pt:civa@2026-05-20/art_6!a-contrario');
     expect(linkOf('', 'pt:civa@2026-05-20/art_6#q=sha256:abc+def')).toBe('?ref=pt:civa@2026-05-20/art_6%23q=sha256:abc%2Bdef');
     expect(linkOf('', 'a&b%c d')).toBe('?ref=a%26b%25c%20d');
+  });
+
+  it('a word outside ASCII is percent-encoded, so the address is a URI (LEXPIN-4-17), and reads back to the string', () => {
+    const v = 'pt:civa@2026-05-20/art_6/par_6#q=não..imposto:3d2f294cd76009ca';
+    const link = linkOf(LEXPIN_CHECK_ORIGIN, v);
+    expect(link).toBe('https://lexpin.org/?ref=pt:civa@2026-05-20/art_6/par_6%23q=n%C3%A3o..imposto:3d2f294cd76009ca');
+    expect(/^[\x21-\x7e]+$/.test(link)).toBe(true);
+    expect(refParamOf(new URL(link).search)).toBe(v);
+    expect(refParamOf(new URL(linkOf(LEXPIN_CHECK_ORIGIN, 'Art. 53.º, n.º 2, CIVA')).search)).toBe('Art. 53.º, n.º 2, CIVA');
   });
 
   it('an address that names no string gives none', () => {

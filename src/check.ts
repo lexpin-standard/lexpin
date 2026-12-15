@@ -46,7 +46,7 @@
  * A place that the form reaches and does not have is an ERROR (`place_not_in_text`). A deeper segment the form does
  * not reach (a sentence, a sub-paragraph) is not an error: the text stays at the last place found.
  */
-import { countQuote, legalRefWork, parseLegalActKey, parseLegalPath, type LegalQuote, type LegalRef, type LegalRefSegment } from './legalRef.js';
+import { countQuote, findQuoteIn, legalRefWork, parseLegalActKey, parseLegalPath, quoteWordsOf, type LegalQuote, type LegalRef, type LegalRefSegment, type QuoteFound } from './legalRef.js';
 
 /** Why a place has no text. A closed list, in the order the check refuses. */
 export const PLACE_TEXT_ERRORS = Object.freeze([
@@ -520,16 +520,43 @@ export function placeTextOf(ref: LegalRef, library: PlaceLibrary, options: Place
 }
 
 export type QuoteAtPlace =
-  | { ok: true; count: number; edition: string; narrowedBy: number }
+  | { ok: true; count: number; edition: string; narrowedBy: number; sameWords?: boolean }
   | { ok: false; error: PlaceTextError; at: string };
 
 /**
- * How often a quote is in the place a reference names (`countQuote`: both sides normalised the one way). `count` 1 is
- * the only good answer for a pinned quote; 0 says the words are not there, 2 or more that the quote needs a `prefix`
- * or a `suffix`, or a narrower place.
+ * How often a quote is in the place a reference names (`countQuote`: both sides normalised the one way, found at whole
+ * words). `count` 1 is the only good answer for a pinned quote; 0 says the words are not there, 2 or more that the
+ * quote needs a `prefix` or a `suffix`, or a narrower place. Where the reference carries `#q=`, `sameWords` says
+ * whether the first and the last word of `exact` are the ones it carries (LEXPIN-6-04 a); its digest is the caller's
+ * to compare (`quoteDigest`), as this entry loads no hash. Throws a `TypeError` for a reference that holds a digest
+ * with no words, or words with no digest: no reference of this version is so (LEXPIN-4-17), and it is never read as one
+ * with no `#q=`.
  */
 export function quoteAtPlace(ref: LegalRef, quote: LegalQuote, library: PlaceLibrary, options: PlaceCheckOptions = {}): QuoteAtPlace {
+  if ((ref.quoteWords === undefined) !== (ref.quoteDigest === undefined)) throw new TypeError('the reference holds a digest with no words, or words with no digest: it is no reference of LexPin v0');
   const place = placeTextOf(ref, library, options);
   if (!place.ok) return place;
-  return { ok: true, count: countQuote(place.text, quote), edition: place.edition, narrowedBy: place.narrowedBy };
+  const count = countQuote(place.text, quote);
+  if (ref.quoteWords === undefined) return { ok: true, count, edition: place.edition, narrowedBy: place.narrowedBy };
+  const words = quoteWordsOf(quote.exact);
+  const sameWords = words !== null && words.first === ref.quoteWords.first && words.last === ref.quoteWords.last;
+  return { ok: true, count, edition: place.edition, narrowedBy: place.narrowedBy, sameWords };
+}
+
+export type QuoteFoundAtPlace =
+  | ({ ok: true; edition: string; narrowedBy: number } & QuoteFound)
+  | { ok: false; error: PlaceTextError; at: string };
+
+/**
+ * THE QUOTE OF A REFERENCE FOUND FROM THE REFERENCE ALONE (LEXPIN-6-04 b): the place's text cut as `placeTextOf` cuts
+ * it, then each part of it from a word equal to the reference's first word to a word equal to its last word whose
+ * digest is the reference's. `found: 'once'` gives the words found (normalised); `none` and `several` are not quoted.
+ * `digestOf` is the platform's SHA-256 of normalised words (`digestOfNormalised` of the quote-digest entry), so this
+ * entry loads no hash. Throws a `TypeError` for a reference that carries no `#q=`: there is nothing to find by.
+ */
+export function quoteFoundAtPlace(ref: LegalRef, library: PlaceLibrary, digestOf: (normalised: string) => string, options: PlaceCheckOptions = {}): QuoteFoundAtPlace {
+  if (ref.quoteWords === undefined || ref.quoteDigest === undefined) throw new TypeError('the reference carries no #q=: there is no quote to find by it');
+  const place = placeTextOf(ref, library, options);
+  if (!place.ok) return place;
+  return { ok: true, edition: place.edition, narrowedBy: place.narrowedBy, ...findQuoteIn(place.text, { words: ref.quoteWords, digest: ref.quoteDigest }, digestOf) };
 }

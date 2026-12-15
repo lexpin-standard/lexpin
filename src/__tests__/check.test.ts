@@ -9,9 +9,10 @@
 import { describe, it, expect } from 'vitest';
 import {
   PLACE_TEXT_ERRORS, actKindNotInRegister, annexPointsOf, inForceOn, isCivaEntriesText, isEuArticlesText, isPathEntriesText, placeTextOf, quoteAtPlace,
-  type LibraryEdition, type PlaceLibrary,
+  quoteFoundAtPlace, type LibraryEdition, type PlaceLibrary,
 } from '../check.js';
 import { parseLegalRef, type LegalRef } from '../legalRef.js';
+import { digestOfNormalised, quotePartOf } from '../quoteDigest.js';
 
 const ref = (text: string): LegalRef => {
   const parsed = parseLegalRef(text);
@@ -394,6 +395,9 @@ describe('how far a place is narrowed', () => {
     expect((second as { text: string }).text).toContain('2° Le second deuxième.');
     expect(place('fr:cibs@2025-01-03/art_300/pnt_2/pnt_b')).toMatchObject({ ok: true, narrowedBy: 1 });
     expect(quoteAtPlace(ref('fr:cibs@2025-01-03/art_300/pnt_2'), { exact: 'Le second deuxième.' }, LIBRARY)).toMatchObject({ ok: true, count: 1, narrowedBy: 1 });
+    // A reference that holds a digest with no words is no reference of this version (LEXPIN-4-17): refused, never read as one with no `#q=`.
+    const digestAlone = { ...ref('fr:cibs@2025-01-03/art_300/pnt_2'), quoteDigest: digestOfNormalised('le second deuxième') };
+    expect(() => quoteAtPlace(digestAlone, { exact: 'Le second deuxième.' }, LIBRARY)).toThrow(TypeError);
     expect(place('fr:cibs@2025-01-03/art_300/pnt_3')).toMatchObject({ ok: true, narrowedBy: 2, text: '3° Le troisième.' });
     expect(place('fr:cibs@2025-01-03/art_300')).toMatchObject({
       ok: true, text: 'Article 300\n1° Le premier.\n2° Le premier deuxième.\n2° Le second deuxième.\nb) Son point b.\n3° Le troisième.',
@@ -455,6 +459,48 @@ describe('a quote at its place', () => {
   it('with a day, the quote is only counted in an edition that was in force on it', () => {
     expect(quoteAtPlace(ref('pt:civa@2026-05-20/art_53/par_2/pnt_a'), { exact: 'A alínea a.' }, LIBRARY, { on: '2026-06-01' })).toEqual({ ok: true, count: 1, edition: '2026-05-20', narrowedBy: 3 });
     expect(quoteAtPlace(ref('pt:civa@2026-05-20/art_53/par_2/pnt_a'), { exact: 'A alínea a.' }, LIBRARY, { on: '2027-01-01' })).toMatchObject({ ok: false, error: 'edition_not_in_force' });
+  });
+
+  it('is found loosely (case, punctuation at the ends) and at whole words only', () => {
+    expect(quoteAtPlace(ref('eu:dir.2006.112@2025-04-14/art_44'), { exact: '«THE PLACE OF SUPPLY»' }, LIBRARY)).toMatchObject({ ok: true, count: 1 });
+    // `place of suppl` ends inside the word `supply`: not found.
+    expect(quoteAtPlace(ref('eu:dir.2006.112@2025-04-14/art_44'), { exact: 'place of suppl' }, LIBRARY)).toMatchObject({ ok: true, count: 0 });
+  });
+
+  it('with the quote given and a reference that carries `#q=`: whether its first and last words are the reference\'s (LEXPIN-6-04 a)', () => {
+    const words = 'The place of supply of services';
+    const pinned = ref(`eu:dir.2006.112@2025-04-14/art_44#q=${quotePartOf(words)!}`);
+    expect(quoteAtPlace(pinned, { exact: words }, LIBRARY)).toEqual({ ok: true, count: 1, edition: '2025-04-14', narrowedBy: 1, sameWords: true });
+    expect(quoteAtPlace(pinned, { exact: 'place of supply of services' }, LIBRARY)).toMatchObject({ ok: true, count: 1, sameWords: false });
+    // A reference with no `#q=` answers as before, with no `sameWords`.
+    expect(quoteAtPlace(ref('eu:dir.2006.112@2025-04-14/art_44'), { exact: words }, LIBRARY)).toEqual({ ok: true, count: 1, edition: '2025-04-14', narrowedBy: 1 });
+  });
+});
+
+describe('a quote found from the reference alone (LEXPIN-6-04 b)', () => {
+  const found = (text: string) => quoteFoundAtPlace(ref(text), LIBRARY, digestOfNormalised);
+
+  it('finds the words from the first word to the last whose digest is the reference\'s, and gives them', () => {
+    const q = quotePartOf('the place of supply of services');
+    expect(found(`eu:dir.2006.112@2025-04-14/art_44#q=${q!}`)).toEqual({ ok: true, edition: '2025-04-14', narrowedBy: 1, found: 'once', words: 'the place of supply of services' });
+    // One word: that word, once in the place.
+    expect(found(`eu:dir.2006.112@2025-04-14/art_44#q=${quotePartOf('taxable')!}`)).toMatchObject({ ok: true, found: 'once', words: 'taxable' });
+  });
+
+  it('none: words that are not at the place, or words of another place', () => {
+    expect(found(`eu:dir.2006.112@2025-04-14/art_44#q=${quotePartOf('the place of demand of services')!}`)).toMatchObject({ ok: true, found: 'none' });
+    expect(found(`eu:dir.2006.112@2025-04-14/art_45#q=${quotePartOf('the place of supply of services')!}`)).toMatchObject({ ok: true, found: 'none' });
+  });
+
+  it('several: words that are at the place more than once', () => {
+    expect(found(`fr:cibs@2025-01-03/art_300#q=${quotePartOf('second')!}`)).toMatchObject({ ok: true, found: 'once' });
+    const twice = quoteFoundAtPlace(ref(`pt:civa@2026-05-20/art_53/par_2#q=${quotePartOf('alínea')!}`), LIBRARY, digestOfNormalised);
+    expect(twice).toMatchObject({ ok: true, found: 'several' });
+  });
+
+  it('refuses as the place check does, and throws for a reference with no `#q=`', () => {
+    expect(found(`pt:civa@2026-05-20/art_99#q=${quotePartOf('x')!}`)).toEqual({ ok: false, error: 'place_not_in_text', at: 'art_99' });
+    expect(() => quoteFoundAtPlace(ref('pt:civa@2026-05-20/art_53'), LIBRARY, digestOfNormalised)).toThrow(TypeError);
   });
 });
 

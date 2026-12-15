@@ -1,6 +1,6 @@
 # LexPin register: the European Union (`eu`)
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 15 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for the European Union
 
@@ -157,7 +157,7 @@ Worked examples:
 | Directive 2006/112/EC, Annex III, point (10c) | `eu:dir.2006.112@2025-04-14/anx_iii/pnt_10c` |
 | Implementing Regulation (EU) No 282/2011, Article 24b | `eu:reg-impl.2011.282@2025-04-14/art_24b` |
 | Treaty on the Functioning of the European Union, Article 288 | `eu:tfeu@2016-06-07/art_288` |
-| Explanatory Notes of 3 April 2014, point 5.5.2, with the digest of the words meant | `eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=aa276478c65c8e52` |
+| Explanatory Notes of 3 April 2014, point 5.5.2, with the first and last words meant and their digest | `eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..vat:590eee37d18900f8` |
 
 ## History
 
@@ -173,3 +173,4 @@ Worked examples:
 | v0 working draft | 10 December 2026 | Short forms: «TEU», «TFEU» and «the Charter». The texts on disk print each in brackets after the code's title, then in the cite of an article ([`eu/registers/short-forms/`](../evidence.md#e-eu-registers-short-forms)). |
 | v0 working draft | 12 December 2026 | Short forms: each example is now one that an act of the Union prints, and the act is named. «Article 114 TFEU» was printed on disk only by a Commission proposal. «Article 290 TFEU» is printed by Regulation (EU) No 952/2013. The pairing of the two Treaties is now the one of Regulation (EU) 2024/1624. The one quoted before was the Act of accession of Croatia's. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 15 December 2026 | The worked example of point 5.5.2 of the Explanatory Notes carries the first and the last word of the words meant, then their digest, as the quote rule of LexPin's text of 15 December 2026 writes it (LEXPIN-4-17): `eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..vat:590eee37d18900f8`. It carried the digest alone. |

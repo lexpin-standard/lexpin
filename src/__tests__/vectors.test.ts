@@ -17,15 +17,16 @@ import {
   COUNTED_LEGAL_REF_KINDS, LEGAL_REF_ERRORS, LEGAL_REF_KINDS, LEGAL_REF_READINGS, formatLegalRef, legalRefLabel, normaliseQuoteText,
   parseLegalActKey, parseLegalPath, parseLegalRef, type LegalActKey, type LegalRef,
 } from '../index.js';
-import { quoteDigest } from '../quoteDigest.js';
+import { quoteDigest, quotePartOf } from '../quoteDigest.js';
 
 interface Vectors {
   format: string;
   kinds: string[]; counted_kinds: string[]; readings: string[]; errors: string[];
   valid: Array<{ ref: string; note: string; parts: LegalRef }>;
   invalid: Array<{ ref: string; note: string; error: string }>;
+  encoded_words: Array<{ ref: string; reads_as: string; note: string }>;
   labels: Array<{ printed: string; label: string | null }>;
-  quotes: Array<{ text: string; normalised: string; digest: string }>;
+  quotes: Array<{ text: string; note: string; normalised: string; algorithm: string; digest?: string; quote: string | null }>;
   act_keys: Array<{ act: string; parts: LegalActKey | null }>;
   unknown_act_kinds: Array<{ ref: string; note: string; error: string; kind: string }>;
 }
@@ -66,9 +67,42 @@ describe('LexPin v0, step 1: the conformance vectors', () => {
     for (const v of vectors.labels) expect(legalRefLabel(v.printed), JSON.stringify(v.printed)).toBe(v.label);
     for (const v of vectors.quotes) {
       expect(normaliseQuoteText(v.text), JSON.stringify(v.text)).toBe(v.normalised);
-      expect(quoteDigest(v.text), JSON.stringify(v.text)).toBe(v.digest);
+      expect(v.algorithm).toBe('lexpin-q1');
+      expect(quotePartOf(v.text), JSON.stringify(v.text)).toBe(v.quote);
+      if (v.quote === null) expect(v.digest).toBeUndefined();
+      else {
+        expect(quoteDigest(v.text), JSON.stringify(v.text)).toBe(v.digest);
+        expect(v.quote.endsWith(`:${v.digest}`)).toBe(true);
+      }
     }
     for (const v of vectors.act_keys) expect(parseLegalActKey(v.act), v.act).toEqual(v.parts);
+  });
+
+  it('a quote\'s words percent-encoded, as in an address, read as the one spelling: the words in UTF-8', () => {
+    expect(vectors.encoded_words.length).toBeGreaterThan(0);
+    for (const v of vectors.encoded_words) {
+      const read = parseLegalRef(v.ref);
+      expect(read, v.ref).toEqual(parseLegalRef(v.reads_as));
+      expect(read.ok && formatLegalRef(read.ref)).toBe(v.reads_as);
+      expect(v.ref).not.toBe(v.reads_as);
+    }
+  });
+
+  it('the quotes show each step: pairs of texts with one normalised form, and texts that the rule keeps apart', () => {
+    const by = new Map(vectors.quotes.map((v) => [v.text, v]));
+    const sameAs = (a: string, b: string): boolean => by.get(a)!.quote === by.get(b)!.quote && by.get(a)!.quote !== null;
+    expect(sameAs('The place of supply of services to a taxable person', 'THE PLACE OF SUPPLY OF SERVICES TO A TAXABLE PERSON')).toBe(true);
+    expect(sameAs('The place of supply of services to a taxable person', '«(The place of supply of services to a taxable person.)»')).toBe(true);
+    expect(sameAs('le régime «particulier» des petites entreprises', 'le régime “particulier” des petites entreprises')).toBe(true);
+    expect(sameAs('non—taxable – supply − here', 'non-taxable - supply - here')).toBe(true);
+    expect(sameAs('Article 5\u202f; voir\u00a0: ceci\u202f! cela\u202f?', 'Article 5; voir: ceci! cela?')).toBe(true);
+    expect(sameAs('\uff36\uff21\uff34', 'VAT')).toBe(true);
+    expect(sameAs('l’État', "l'État")).toBe(true);
+    expect(sameAs('\ufb01scal', 'fiscal')).toBe(true);
+    expect(sameAs('Informação', 'Informac\u0327a\u0303o')).toBe(true);
+    expect(sameAs('§ 107³', '§ 1073')).toBe(false);
+    expect(sameAs('Informação', 'Informacao')).toBe(false);
+    expect(by.get('« — »')!.quote).toBeNull();
   });
 
   it('a kind of act that its jurisdiction does not have is well formed: step 1 accepts it', () => {

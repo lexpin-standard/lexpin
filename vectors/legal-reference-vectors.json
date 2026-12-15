@@ -1,5 +1,5 @@
 {
- "_about": "Test vectors for the legal reference string, jur:act@edition[:lang][/path][!reading][#q=digest]. An implementation reads each valid string to the parts shown and writes the parts back to the same string; it refuses each invalid string with the error shown; it gives each printed label the label shown; and it gives each text the normalised form and the digest shown, by the algorithm it names (lexpin-q1: the first 16 hexadecimal characters of the SHA-256 of the normalised text in UTF-8; LEXPIN-10-05). One list needs the registers: with each register's closed list of the kinds of act, a resolver refuses each string of unknown_act_kinds with the error shown, at the kind shown; each of these strings is well formed, so the grammar alone accepts it.",
+ "_about": "Test vectors for the legal reference string, jur:act@edition[:lang][/path][!reading][#q=first..last:digest]. An implementation reads each valid string to the parts shown and writes the parts back to the same string; it refuses each invalid string with the error shown; it reads each string of encoded_words, whose quote words come percent-encoded, to the parts of its reads_as string, and writes that string; it gives each printed label the label shown; and it gives each text of quotes the normalised form, the digest and what a reference carries after #q= (its first and last word, and the digest), by the algorithm it names (lexpin-q1: the normalisation of LEXPIN-4-16, then the first 16 hexadecimal characters of the SHA-256 of the normalised text in UTF-8; LEXPIN-4-17, LEXPIN-10-05), or quote null for a text with no word. One list needs the registers: with each register's closed list of the kinds of act, a resolver refuses each string of unknown_act_kinds with the error shown, at the kind shown; each of these strings is well formed, so the grammar alone accepts it.",
  "format": "legal-reference-vectors/v0",
  "kinds": [
   "art",
@@ -20,7 +20,8 @@
   "fn",
   "wrp",
   "cit",
-  "ssct"
+  "ssct",
+  "dsp"
  ],
  "counted_kinds": [
   "sub",
@@ -404,6 +405,21 @@
    }
   },
   {
+   "ref": "pt:portaria.2018.101@orig/anx_unico",
+   "note": "An annex printed «ANEXO ÚNICO»: the word in the place of the number is its label (LEXPIN-4-13), so it is not counted (Portaria n.º 101/2018, as first published)",
+   "parts": {
+    "jur": "pt",
+    "act": "portaria.2018.101",
+    "edition": "orig",
+    "path": [
+     {
+      "kind": "anx",
+      "label": "unico"
+     }
+    ]
+   }
+  },
+  {
    "ref": "pt:at-oc.2012.30135@orig/pnt_8",
    "note": "A circular of a tax authority: the authority is in the kind",
    "parts": {
@@ -468,6 +484,56 @@
      {
       "kind": "pnt",
       "label": "2"
+     },
+     {
+      "kind": "pnt",
+      "label": "a"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "es:l.1992.37@2026-11-25/dsp_adicional-sexta/pnt_2",
+   "note": "Spain: a disposición, outside the law's articles (kind dsp); its label keeps the word of its series (LEXPIN-4-12): «Disposición adicional sexta», its number «2.º». The edition is the day the publisher's page states, «Última actualización publicada el 25/11/2026», not the date of the last act it holds (LEXPIN-4-09)",
+   "parts": {
+    "jur": "es",
+    "act": "l.1992.37",
+    "edition": "2026-11-25",
+    "path": [
+     {
+      "kind": "dsp",
+      "label": "adicional-sexta"
+     },
+     {
+      "kind": "pnt",
+      "label": "2"
+     }
+    ]
+   }
+  },
+  {
+   "ref": "es:riva@2026-11-25/art_26-bis/par_dos/pnt_2/sub_4/pnt_a",
+   "note": "Spain's VAT regulation, art. 26 bis, apartado Dos, number 2: three párrafos of it each print a list from a), so each letra is written with its párrafo, counted (LEXPIN-4-14): the fourth párrafo, letra a)",
+   "parts": {
+    "jur": "es",
+    "act": "riva",
+    "edition": "2026-11-25",
+    "path": [
+     {
+      "kind": "art",
+      "label": "26-bis"
+     },
+     {
+      "kind": "par",
+      "label": "dos"
+     },
+     {
+      "kind": "pnt",
+      "label": "2"
+     },
+     {
+      "kind": "sub",
+      "label": "4"
      },
      {
       "kind": "pnt",
@@ -812,8 +878,8 @@
    }
   },
   {
-   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=aa276478c65c8e52",
-   "note": "A digest of the exact words meant at the place; a document never revised is its text as first published",
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..vat:590eee37d18900f8",
+   "note": "The first and the last word of the exact words meant at the place, and their digest; a document never revised is its text as first published",
    "parts": {
     "jur": "eu",
     "act": "ec-notes.2014.tbe",
@@ -824,7 +890,58 @@
       "label": "5.5.2"
      }
     ],
-    "quoteDigest": "aa276478c65c8e52"
+    "quoteWords": {
+     "first": "outside",
+     "last": "vat"
+    },
+    "quoteDigest": "590eee37d18900f8"
+   }
+  },
+  {
+   "ref": "pt:civa@2026-05-20/art_36/par_5#q=fatura:4d8fe6cbb8351a07",
+   "note": "A quote of one word: the word, then `:` and the digest",
+   "parts": {
+    "jur": "pt",
+    "act": "civa",
+    "edition": "2026-05-20",
+    "path": [
+     {
+      "kind": "art",
+      "label": "36"
+     },
+     {
+      "kind": "par",
+      "label": "5"
+     }
+    ],
+    "quoteWords": {
+     "first": "fatura"
+    },
+    "quoteDigest": "4d8fe6cbb8351a07"
+   }
+  },
+  {
+   "ref": "pt:civa@2026-05-20/art_6/par_6#q=não..imposto:3d2f294cd76009ca",
+   "note": "A word outside ASCII is written as it is, in UTF-8: the one part of a reference outside ASCII",
+   "parts": {
+    "jur": "pt",
+    "act": "civa",
+    "edition": "2026-05-20",
+    "path": [
+     {
+      "kind": "art",
+      "label": "6"
+     },
+     {
+      "kind": "par",
+      "label": "6"
+     }
+    ],
+    "quoteWords": {
+     "first": "não",
+     "last": "imposto"
+    },
+    "quoteDigest": "3d2f294cd76009ca"
    }
   },
   {
@@ -1163,17 +1280,47 @@
   },
   {
    "ref": "pt:civa@2026-05-20/art_6#q=abc",
-   "note": "A digest is 16 hexadecimal characters",
+   "note": "No `:` and digest after the word: `#q=` carries the words, then `:` and the digest",
    "error": "digest"
   },
   {
-   "ref": "pt:civa@2026-05-20/art_6#q2=aa276478c65c8e52",
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q2=outside..vat:590eee37d18900f8",
    "note": "A later algorithm's marker: a reader of version 0 reads #q= only (LEXPIN-10-05)",
    "error": "digest"
   },
   {
-   "ref": "pt:civa@2026-05-20/art_6#aa276478c65c8e52",
-   "note": "A digest is written #q=",
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#outside..vat:590eee37d18900f8",
+   "note": "A digest is written after #q=",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=590eee37d18900f8",
+   "note": "A digest alone: `#q=` carries the first and the last word of the quote before it",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=Outside..vat:590eee37d18900f8",
+   "note": "A word as the normalised quote has it, so in lower case",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..eu..vat:590eee37d18900f8",
+   "note": "Two words at most: the first and the last",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..:590eee37d18900f8",
+   "note": "A word is one letter, mark or digit or more",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..eu-vat:590eee37d18900f8",
+   "note": "A word holds letters, marks and digits only: a hyphen is punctuation",
+   "error": "digest"
+  },
+  {
+   "ref": "pt:civa@2026-05-20/art_6/par_6#q=n%c3..imposto:3d2f294cd76009ca",
+   "note": "A percent-encoded word is decoded first, and these bytes are no UTF-8",
    "error": "digest"
   },
   {
@@ -1200,6 +1347,38 @@
    "ref": "eu:dir.2006.112@2025-04-14/art_54/par_1/sub_a",
    "note": "The label of a counted kind is a whole number from 1",
    "error": "label"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..vat:590eee37",
+   "note": "A digest is 16 hexadecimal characters: these are 8",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..vat:590eee37d18900f80",
+   "note": "A digest is 16 hexadecimal characters: these are 17",
+   "error": "digest"
+  },
+  {
+   "ref": "eu:ec-notes.2014.tbe@orig/pnt_5.5.2#q=outside..vat:590EEE37D18900F8",
+   "note": "A digest is written in lower case",
+   "error": "digest"
+  },
+  {
+   "ref": "pt:civa@2026-05-20/art_6/par_6#q=não..imposto:3d2f294cd76009ca",
+   "note": "A word as the normalised quote has it, so in NFC: «ã» is one code point, never «a» and a combining tilde",
+   "error": "digest"
+  }
+ ],
+ "encoded_words": [
+  {
+   "ref": "pt:civa@2026-05-20/art_6/par_6#q=n%C3%A3o..imposto:3d2f294cd76009ca",
+   "reads_as": "pt:civa@2026-05-20/art_6/par_6#q=não..imposto:3d2f294cd76009ca",
+   "note": "A reference in an address, its word percent-encoded as an IRI is in a URI: a reader decodes it first, and writes the one spelling, the word in UTF-8"
+  },
+  {
+   "ref": "pt:civa@2026-05-20/art_6/par_6#q=n%c3%a3o..imposto:3d2f294cd76009ca",
+   "reads_as": "pt:civa@2026-05-20/art_6/par_6#q=não..imposto:3d2f294cd76009ca",
+   "note": "Lower-case hexadecimal digits read the same"
   }
  ],
  "labels": [
@@ -1386,32 +1565,283 @@
   {
    "printed": "(ċ)",
    "label": "c-dot"
+  },
+  {
+   "printed": "adicional sexta",
+   "label": "adicional-sexta"
+  },
+  {
+   "printed": "final única",
+   "label": "final-unica"
+  },
+  {
+   "printed": "a´)",
+   "label": "a-prime"
   }
  ],
  "quotes": [
   {
    "text": "The place of supply of services to a taxable person",
-   "normalised": "The place of supply of services to a taxable person",
+   "note": "Words as a text prints them",
+   "normalised": "the place of supply of services to a taxable person",
    "algorithm": "lexpin-q1",
-   "digest": "49f8bcb1cb1a761c"
+   "digest": "a6a42e7a798b2e7e",
+   "quote": "the..person:a6a42e7a798b2e7e"
   },
   {
    "text": "  The place\n   of supply\tof services to a taxable person  ",
-   "normalised": "The place of supply of services to a taxable person",
+   "note": "White space: a run is one space, none at the ends",
+   "normalised": "the place of supply of services to a taxable person",
    "algorithm": "lexpin-q1",
-   "digest": "49f8bcb1cb1a761c"
+   "digest": "a6a42e7a798b2e7e",
+   "quote": "the..person:a6a42e7a798b2e7e"
+  },
+  {
+   "text": "THE PLACE OF SUPPLY OF SERVICES TO A TAXABLE PERSON",
+   "note": "Case: capitals are lower case (step 2)",
+   "normalised": "the place of supply of services to a taxable person",
+   "algorithm": "lexpin-q1",
+   "digest": "a6a42e7a798b2e7e",
+   "quote": "the..person:a6a42e7a798b2e7e"
+  },
+  {
+   "text": "«(The place of supply of services to a taxable person.)»",
+   "note": "Punctuation and quotation marks before the first word and after the last are removed (step 5)",
+   "normalised": "the place of supply of services to a taxable person",
+   "algorithm": "lexpin-q1",
+   "digest": "a6a42e7a798b2e7e",
+   "quote": "the..person:a6a42e7a798b2e7e"
+  },
+  {
+   "text": "le régime «particulier» des petites entreprises",
+   "note": "Guillemets are one quotation mark, and white space next to punctuation is removed (steps 3 and 4)",
+   "normalised": "le régime\"particulier\"des petites entreprises",
+   "algorithm": "lexpin-q1",
+   "digest": "dfdf6c0380a4cdb0",
+   "quote": "le..entreprises:dfdf6c0380a4cdb0"
+  },
+  {
+   "text": "le régime “particulier” des petites entreprises",
+   "note": "Curly quotation marks: the same words as with guillemets",
+   "normalised": "le régime\"particulier\"des petites entreprises",
+   "algorithm": "lexpin-q1",
+   "digest": "dfdf6c0380a4cdb0",
+   "quote": "le..entreprises:dfdf6c0380a4cdb0"
+  },
+  {
+   "text": "le régime \"particulier\" des petites entreprises",
+   "note": "Straight quotation marks: the same words again",
+   "normalised": "le régime\"particulier\"des petites entreprises",
+   "algorithm": "lexpin-q1",
+   "digest": "dfdf6c0380a4cdb0",
+   "quote": "le..entreprises:dfdf6c0380a4cdb0"
+  },
+  {
+   "text": "non—taxable – supply − here",
+   "note": "An em dash, an en dash and a minus sign are one hyphen-minus (step 3)",
+   "normalised": "non-taxable-supply-here",
+   "algorithm": "lexpin-q1",
+   "digest": "b53a2d27cb70ff21",
+   "quote": "non..here:b53a2d27cb70ff21"
+  },
+  {
+   "text": "non-taxable - supply - here",
+   "note": "Hyphen-minus, with white space next to it: the same words as with the dashes",
+   "normalised": "non-taxable-supply-here",
+   "algorithm": "lexpin-q1",
+   "digest": "b53a2d27cb70ff21",
+   "quote": "non..here:b53a2d27cb70ff21"
+  },
+  {
+   "text": "Article 5 ; voir : ceci ! cela ?",
+   "note": "French typography: a narrow no-break space or a no-break space before ; : ! ? is white space next to punctuation, so it is removed",
+   "normalised": "article 5;voir:ceci!cela",
+   "algorithm": "lexpin-q1",
+   "digest": "4400235d20de7ea3",
+   "quote": "article..cela:4400235d20de7ea3"
+  },
+  {
+   "text": "Article 5; voir: ceci! cela?",
+   "note": "The same words with no space before the punctuation",
+   "normalised": "article 5;voir:ceci!cela",
+   "algorithm": "lexpin-q1",
+   "digest": "4400235d20de7ea3",
+   "quote": "article..cela:4400235d20de7ea3"
+  },
+  {
+   "text": "l’État",
+   "note": "A right single quotation mark between two letters is an apostrophe (step 3)",
+   "normalised": "l'état",
+   "algorithm": "lexpin-q1",
+   "digest": "aeab2f00fcb3f9f1",
+   "quote": "l..état:aeab2f00fcb3f9f1"
+  },
+  {
+   "text": "l'État",
+   "note": "The typewriter apostrophe: the same words",
+   "normalised": "l'état",
+   "algorithm": "lexpin-q1",
+   "digest": "aeab2f00fcb3f9f1",
+   "quote": "l..état:aeab2f00fcb3f9f1"
+  },
+  {
+   "text": "ﬁscal",
+   "note": "A Latin ligature is its letters (step 1): the same words as «fiscal»",
+   "normalised": "fiscal",
+   "algorithm": "lexpin-q1",
+   "digest": "b65bf95cc4f9b4b3",
+   "quote": "fiscal:b65bf95cc4f9b4b3"
+  },
+  {
+   "text": "fiscal",
+   "note": "The plain letters",
+   "normalised": "fiscal",
+   "algorithm": "lexpin-q1",
+   "digest": "b65bf95cc4f9b4b3",
+   "quote": "fiscal:b65bf95cc4f9b4b3"
+  },
+  {
+   "text": "ＶＡＴ",
+   "note": "Full-width letters are ASCII (step 1): the same words as «VAT»",
+   "normalised": "vat",
+   "algorithm": "lexpin-q1",
+   "digest": "7c512b48ba8aba50",
+   "quote": "vat:7c512b48ba8aba50"
+  },
+  {
+   "text": "VAT",
+   "note": "The plain letters",
+   "normalised": "vat",
+   "algorithm": "lexpin-q1",
+   "digest": "7c512b48ba8aba50",
+   "quote": "vat:7c512b48ba8aba50"
+  },
+  {
+   "text": "§ 107³",
+   "note": "A superscript stays as it is: «107³» is another paragraph than «1073» (no NFKC)",
+   "normalised": "107³",
+   "algorithm": "lexpin-q1",
+   "digest": "bd34ed5c8eec3ccc",
+   "quote": "107³:bd34ed5c8eec3ccc"
+  },
+  {
+   "text": "§ 1073",
+   "note": "Not the words of «§ 107³»",
+   "normalised": "1073",
+   "algorithm": "lexpin-q1",
+   "digest": "be1722b1d104ffb2",
+   "quote": "1073:be1722b1d104ffb2"
+  },
+  {
+   "text": "artigo 9.º",
+   "note": "An ordinal mark stays as it is",
+   "normalised": "artigo 9.º",
+   "algorithm": "lexpin-q1",
+   "digest": "a1d198361f1e7c68",
+   "quote": "artigo..º:a1d198361f1e7c68"
   },
   {
    "text": "Informação",
-   "normalised": "Informação",
+   "note": "An accent stays (NFC)",
+   "normalised": "informação",
    "algorithm": "lexpin-q1",
-   "digest": "20be5de55beb69b7"
+   "digest": "128d0c327712b421",
+   "quote": "informação:128d0c327712b421"
   },
   {
    "text": "Informação",
-   "normalised": "Informação",
+   "note": "The same word with its accents as combining marks: NFC makes it the same",
+   "normalised": "informação",
    "algorithm": "lexpin-q1",
-   "digest": "20be5de55beb69b7"
+   "digest": "128d0c327712b421",
+   "quote": "informação:128d0c327712b421"
+  },
+  {
+   "text": "Informacao",
+   "note": "Without the accents: other words",
+   "normalised": "informacao",
+   "algorithm": "lexpin-q1",
+   "digest": "5d12941ad4d23928",
+   "quote": "informacao:5d12941ad4d23928"
+  },
+  {
+   "text": "«Fatura.»",
+   "note": "A quote of one word: the reference carries the word once",
+   "normalised": "fatura",
+   "algorithm": "lexpin-q1",
+   "digest": "4d8fe6cbb8351a07",
+   "quote": "fatura:4d8fe6cbb8351a07"
+  },
+  {
+   "text": "Não há lugar a imposto.",
+   "note": "A first word outside ASCII: the reference carries it as it is, in UTF-8",
+   "normalised": "não há lugar a imposto",
+   "algorithm": "lexpin-q1",
+   "digest": "3d2f294cd76009ca",
+   "quote": "não..imposto:3d2f294cd76009ca"
+  },
+  {
+   "text": "« — »",
+   "note": "No word (no letter, mark or digit): no fingerprint, and no reference carries one",
+   "normalised": "",
+   "algorithm": "lexpin-q1",
+   "quote": null
+  },
+  {
+   "text": "the ‘reverse charge’ applies",
+   "note": "A single mark with no word character on one side is a quotation mark, and the white space next to it goes (steps 3 a and 4)",
+   "normalised": "the\"reverse charge\"applies",
+   "algorithm": "lexpin-q1",
+   "digest": "6001f8917be41393",
+   "quote": "the..applies:6001f8917be41393"
+  },
+  {
+   "text": "the Member States’ rules",
+   "note": "A single mark after a word and before a space is a quotation mark, also where the text means an apostrophe (step 3 a)",
+   "normalised": "the member states\"rules",
+   "algorithm": "lexpin-q1",
+   "digest": "17c82291b1250908",
+   "quote": "the..rules:17c82291b1250908"
+  },
+  {
+   "text": "5 € por cada factura",
+   "note": "A symbol is no punctuation: the white space next to it stays (step 4)",
+   "normalised": "5 € por cada factura",
+   "algorithm": "lexpin-q1",
+   "digest": "d3f7018f807e5aa4",
+   "quote": "5..factura:d3f7018f807e5aa4"
+  },
+  {
+   "text": "Ϊ́ ΚΑΙ Ϋ́",
+   "note": "NFC again after lower case: a small letter joins a mark that its capital does not (step 2)",
+   "normalised": "ΐ και ΰ",
+   "algorithm": "lexpin-q1",
+   "digest": "e4f01093f1cbc8a6",
+   "quote": "ΐ..ΰ:e4f01093f1cbc8a6"
+  },
+  {
+   "text": "ΤΟΥΣ ΝΟΜΟΥΣ",
+   "note": "A capital sigma at the end of a word is the final sigma ς (step 2, the condition Final_Sigma)",
+   "normalised": "τους νομους",
+   "algorithm": "lexpin-q1",
+   "digest": "fe4f116d8ccad7eb",
+   "quote": "τους..νομους:fe4f116d8ccad7eb"
+  },
+  {
+   "text": "İSTANBUL",
+   "note": "Lower case with no rule of a language: İ is i and a combining dot above, which NFC keeps (step 2)",
+   "normalised": "i̇stanbul",
+   "algorithm": "lexpin-q1",
+   "digest": "4a4df120f7d1f3c2",
+   "quote": "i̇stanbul:4a4df120f7d1f3c2"
+  },
+  {
+   "text": "donʼt aʼʼb",
+   "note": "U+02BC between two letters is an apostrophe; beside another single mark it counts as no word character, so two of them are quotation marks (step 3 a)",
+   "normalised": "don't a\"\"b",
+   "algorithm": "lexpin-q1",
+   "digest": "4b6033306e788de4",
+   "quote": "don..b:4b6033306e788de4"
   }
  ],
  "act_keys": [

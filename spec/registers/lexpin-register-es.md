@@ -1,6 +1,6 @@
 # LexPin register: Spain (`es`)
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 15 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Spain
 
@@ -8,31 +8,31 @@ LEXPIN-5-07: this file is the register of the acts of Spain. Its jurisdiction is
 its official number, by the rule below. A code cited by a name has a row. The default language is Spanish (`es`). So a
 reference writes the labels that the Spanish text prints (LEXPIN-4-12) and names no `lang`.
 
-| Kind | Act | The key from its official number |
-| --- | --- | --- |
-| `lo` | Ley orgánica | Ley Orgánica 8/1980 → `es:lo.1980.8` |
-| `l` | Ley | Ley 35/2006 → `es:l.2006.35` |
-| `rdl` | Real decreto-ley | Real Decreto-ley 35/2020 → `es:rdl.2020.35` |
-| `rdlg` | Real decreto legislativo | Real Decreto Legislativo 5/2004 → `es:rdlg.2004.5` |
-| `dl` | Decreto-ley (of the State: the name it printed before «Real Decreto-ley»; the one held is of 1961) | Decreto-ley 19/1961 → `es:dl.1961.19` |
-| `rd` | Real decreto | Real Decreto 439/2007 → `es:rd.2007.439` |
-| `d` | Decreto (of the State: the name it printed before «Real Decreto»; the one held is of 1975) | Decreto 2181/1975 → `es:d.1975.2181` |
-| `o` | Orden (of a ministry, with a number: the ministry's letters are part of it) | Orden HFP/1335/2021 → `es:o.2021.hfp1335` |
-| `dgt-cv` | Consulta vinculante of the Dirección General de Tributos | the number the ruling prints: V0009-11 → `es:dgt-cv.2011.9` |
-| `dgt-res` | Resolución with a number of the Dirección General de Tributos | Resolución 2/2000 → `es:dgt-res.2000.2` |
-| `bde-cir` | Circular of the Banco de España | Circular 4/2004 → `es:bde-cir.2004.4` |
-| `cnmv-cir` | Circular of the Comisión Nacional del Mercado de Valores | Circular 1/1998 → `es:cnmv-cir.1998.1` |
-| `cnmc-cir` | Circular of the Comisión Nacional de los Mercados y la Competencia | Circular 8/2019 → `es:cnmc-cir.2019.8` |
-| `cne-cir` | Circular of the Comisión Nacional de Energía | Circular 3/2011 → `es:cne-cir.2011.3` |
-| `tc-sentencia` | Sentencia of the Tribunal Constitucional | Sentencia 21/2022 → `es:tc-sentencia.2022.21` |
-| `aeat-ins` | Instrucción of the Dirección General de la Agencia Estatal de Administración Tributaria | Instrucción 1/2008 → `es:aeat-ins.2008.1` |
-| `aeat-gt-res` | Resolución with a number of the Departamento de Gestión Tributaria de la Agencia Estatal de Administración Tributaria | Resolución 1/2004 → `es:aeat-gt-res.2004.1` |
-| `dgt-cir` | Circular of the Dirección General de Tributos | Circular 1/1992 → `es:dgt-cir.1992.1` |
-| `def-om` | Orden Ministerial with a number of the Ministerio de Defensa (its Boletín Oficial de Defensa prints it) | Orden Ministerial 13/2009 → `es:def-om.2009.13` |
-| `aeat-ni-ga` | Nota informativa NI GA of the Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria | NI GA 24/2020 → `es:aeat-ni-ga.2020.24` |
-| `bde-mon-cir` | Circular monetaria of the Banco de España | Circular monetaria 1/1998 → `es:bde-mon-cir.1998.1` |
-| `cgpj-reg` | Reglamento of the Consejo General del Poder Judicial | Reglamento 1/2010 → `es:cgpj-reg.2010.1` |
-| `cnmv-cc` | Carta Circular of the Comisión Nacional del Mercado de Valores | Carta Circular 10/1998 → `es:cnmv-cc.1998.10` |
+| Kind | Act | The key from its official number | Read from |
+| --- | --- | --- | --- |
+| `lo` | Ley orgánica | Ley Orgánica 8/1980 → `es:lo.1980.8` | Spain's table of types (`registers/eli-act-types/`) and a text held that cites it (`tax-code/`) |
+| `l` | Ley | Ley 35/2006 → `es:l.2006.35` | Spain's table of types (`registers/eli-act-types/`) and a text held that cites it (`tax-code/`) |
+| `rdl` | Real decreto-ley | Real Decreto-ley 35/2020 → `es:rdl.2020.35` | Spain's table of types (`registers/eli-act-types/`) and a text held that cites it (`tax-code/`) |
+| `rdlg` | Real decreto legislativo | Real Decreto Legislativo 5/2004 → `es:rdlg.2004.5` | Spain's table of types (`registers/eli-act-types/`) and a text held that cites it (`tax-code/`) |
+| `dl` | Decreto-ley (of the State: the name it printed before «Real Decreto-ley»; the one held is of 1961) | Decreto-ley 19/1961 → `es:dl.1961.19` | the journal's record (`registers/acts-by-type/`) |
+| `rd` | Real decreto | Real Decreto 439/2007 → `es:rd.2007.439` | Spain's table of types (`registers/eli-act-types/`) and a text held that cites it (`tax-code/`) |
+| `d` | Decreto (of the State: the name it printed before «Real Decreto»; the one held is of 1975) | Decreto 2181/1975 → `es:d.1975.2181` | the journal's record (`registers/acts-by-type/`) |
+| `o` | Orden (of a ministry, with a number: the ministry's letters are part of it) | Orden HFP/1335/2021 → `es:o.2021.hfp1335` | Spain's table of types (`registers/eli-act-types/`) and a text held that cites it (`tax-code/`) |
+| `dgt-cv` | Consulta vinculante of the Dirección General de Tributos | the number the ruling prints: V0009-11 → `es:dgt-cv.2011.9` | the rulings (`registers/dgt-consultas-numbers/`) |
+| `dgt-res` | Resolución with a number of the Dirección General de Tributos | Resolución 2/2000 → `es:dgt-res.2000.2` | the journal's record (`registers/acts-by-type/`) |
+| `bde-cir` | Circular of the Banco de España | Circular 4/2004 → `es:bde-cir.2004.4` | the journal's record (`registers/acts-by-type/`) |
+| `cnmv-cir` | Circular of the Comisión Nacional del Mercado de Valores | Circular 1/1998 → `es:cnmv-cir.1998.1` | the journal's record (`registers/acts-by-type/`) |
+| `cnmc-cir` | Circular of the Comisión Nacional de los Mercados y la Competencia | Circular 8/2019 → `es:cnmc-cir.2019.8` | the journal's record (`registers/acts-by-type/`) |
+| `cne-cir` | Circular of the Comisión Nacional de Energía | Circular 3/2011 → `es:cne-cir.2011.3` | the journal's record (`registers/acts-by-type/`) |
+| `tc-sentencia` | Sentencia of the Tribunal Constitucional | Sentencia 21/2022 → `es:tc-sentencia.2022.21` | the journal's record (`registers/acts-by-type/`) |
+| `aeat-ins` | Instrucción of the Dirección General de la Agencia Estatal de Administración Tributaria | Instrucción 1/2008 → `es:aeat-ins.2008.1` | the journal's record (`registers/acts-by-type/`) |
+| `aeat-gt-res` | Resolución with a number of the Departamento de Gestión Tributaria de la Agencia Estatal de Administración Tributaria | Resolución 1/2004 → `es:aeat-gt-res.2004.1` | the journal's record (`registers/acts-by-type/`) |
+| `dgt-cir` | Circular of the Dirección General de Tributos | Circular 1/1992 → `es:dgt-cir.1992.1` | the journal's record (`registers/acts-by-type/`) |
+| `def-om` | Orden Ministerial with a number of the Ministerio de Defensa (its Boletín Oficial de Defensa prints it) | Orden Ministerial 13/2009 → `es:def-om.2009.13` | the body's own copy (`registers/numbered-by-a-body/`) |
+| `aeat-ni-ga` | Nota informativa NI GA of the Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria | NI GA 24/2020 → `es:aeat-ni-ga.2020.24` | the body's own copy (`registers/numbered-by-a-body/`) |
+| `bde-mon-cir` | Circular monetaria of the Banco de España | Circular monetaria 1/1998 → `es:bde-mon-cir.1998.1` | the journal's record (`registers/acts-by-type/`) |
+| `cgpj-reg` | Reglamento of the Consejo General del Poder Judicial | Reglamento 1/2010 → `es:cgpj-reg.2010.1` | the journal's record (`registers/acts-by-type/`) |
+| `cnmv-cc` | Carta Circular of the Comisión Nacional del Mercado de Valores | Carta Circular 10/1998 → `es:cnmv-cc.1998.10` | the commission's yearly reports (`registers/cnmv-cartas-circulares/`) |
 
 Each example is an act that a Spanish text held prints by that name. The judicial council's Reglamento is printed so
 in the State journal's record of the Acuerdo that approves it. The securities commission's own yearly report prints
@@ -42,12 +42,17 @@ Each citation above gives the number first and the year second. Like every numbe
 right after the kind. In the key of an Orden (`o`), the ministry's letters and the number are written together, with
 no slash, in small letters. A Consulta vinculante's key comes from the number the ruling prints. In a number such as
 V0009-11, the letter `V` is the kind's. The four digits are the number, which the key writes with no zero before it.
-The two digits are the number's year, which the key writes in full.
+The two digits are the number's year, which the key writes in full (its century: «On `dgt-cv`», below).
 
+Each kind is read from a text held, the one its row names («Read from», a folder under [`es/`](../evidence.md#e-es)).
 Seventeen acts are held as the Boletín Oficial del Estado records each. A record is the journal's own: it gives the
-body, the rank, the official number and the title ([`es/registers/acts-by-type/`](../evidence.md#e-es-registers-acts-by-type)). The kinds from
-`dl` down the table are read from these records, except `rd`, `o`, `dgt-cv`, `def-om` and `aeat-ni-ga`. One rule gives
-each record its key.
+body, the rank, the official number and the title ([`es/registers/acts-by-type/`](../evidence.md#e-es-registers-acts-by-type)). They give
+thirteen kinds: `dl`, `d`, `dgt-res`, `bde-cir` (three records), `cnmv-cir` (two), `cnmc-cir`, `cne-cir`,
+`tc-sentencia`, `aeat-ins`, `aeat-gt-res`, `dgt-cir`, `bde-mon-cir` and `cgpj-reg` (two). One rule gives each record
+its key. The others are read from: the table of types of Spain's ELI and the texts held that cite them (`lo`, `l`,
+`rdl`, `rdlg`, `rd`, `o`); the rulings (`dgt-cv`, `registers/dgt-consultas-numbers/`); the bodies' own copies
+(`def-om`, `aeat-ni-ga`, `registers/numbered-by-a-body/`); the commission's yearly reports (`cnmv-cc`,
+`registers/cnmv-cartas-circulares/`).
 
 The body of an act is the one that its title names right after the day («Circular 3/2011, de 10 de noviembre, de la
 Comisión Nacional de Energía»). When the title names none there, the body is the record's department. The record's
@@ -147,9 +152,25 @@ The second check is a count of every name of a numbered act or document that a S
 names that the table does not have. Three have their kind: `dgt-res`, `tc-sentencia` and `dgt-cv`.
 
 On `dgt-cv`: the Dirección General de Tributos numbers its own binding rulings, and the rulings held print the number
-(a summary of 73,712 of them: [`es/registers/dgt-consultas-numbers/`](../evidence.md#e-es-registers-dgt-consultas-numbers)). The two digits of a number
-are the year of the number, not of the ruling's day. 73,697 rulings are dated in that year, and one in the next
-(V0091-00, of 26 July 2001, is `es:dgt-cv.2000.91`). A number with no `V` has no rule yet.
+(a summary of all of them: [`es/registers/dgt-consultas-numbers/`](../evidence.md#e-es-registers-dgt-consultas-numbers)). Of the 76,414 rulings held
+(70,800 distinct numbers: the batches hold some rulings twice), 76,403 print a number of the form V0009-11, 1,484 of
+them with a note of the site after it. The other eleven print no capital `V`: three a small `v` (v1649-19, and
+v1735-25 held twice), and eight no letter. Of the 76,406 with a letter, 76,403 are dated in the number's year, one in
+the next (V0091-00, of 26 July 2001, is `es:dgt-cv.2000.91`), and two print no day (V2820-09 and V2821-09).
+
+- **The letter.** `V` or `v` is the kind's. The label rule writes every key in small letters, so the case of the
+  print never decides a key: no number with a small `v` has a twin with a capital `V`.
+- **The year.** The two digits are the year of the number, not of the ruling's day. The key writes the latest year
+  that ends in those two digits and is not after a day known to be on or after the ruling's day. That day is the
+  ruling's own, or else the day of the text that cites it, as a citation prints no ruling's day. So `-99` of a ruling
+  of 1999 or of 2000 is 1999, and V0091-00 of 2001 is 2000, also for a text of 2005 that cites it.
+- **No letter.** A number with no letter is of another series: the Dirección General's database of the rulings that
+  do not bind. `dgt-cv` never keys it. Six of the eight share their digits with a binding ruling that is another
+  ruling (0043-05, of 8 February 2005, and V0043-05, of 18 January 2005).
+- **A note.** A number with a note of the site after it is keyed by its number. The note says what the number names:
+  «Número de consulta anulado» (866 rulings) names no ruling, «Consulta contestada que no es objeto de publicación»
+  (99) names a ruling whose text is not published, and «Consulta no vinculante (ver base de datos no vinculantes)» (8)
+  names a ruling that does not bind, which is no `dgt-cv`.
 
 One of the six had no kind: a Norma Foral of a Historical Territory of the Basque Country. It has its kind since 4
 December 2026, under the Territory's own code, in the register of Spain's regions (`es-bi:nf.2013.11` is the one
@@ -286,6 +307,49 @@ Not listed:
 | LGT | Ley 58/2003, General Tributaria | `es:l.2003.58` |
 | LIP | Ley 19/1991, of the wealth tax | `es:l.1991.19` |
 
+The places of a Spanish act. Most of them are written as in any act (LexPin v0, Table 1): an artículo is `art`, an
+apartado `par` (its label as printed, `par_uno` or `par_1`), a número `pnt` (`pnt_2` for «2.º») and a letra `pnt`.
+Four kinds of place need a rule of their own.
+
+- **A disposición.** An act prints its disposiciones after its articles, in four series: adicionales, transitorias,
+  derogatorias and finales. Each disposición is `dsp`, and its label keeps the word of its series (LEXPIN-4-12):
+  «Disposición adicional sexta» is `dsp_adicional-sexta`, «Disposición derogatoria única» is
+  `dsp_derogatoria-unica`, and a «Disposición derogatoria» with no number is `dsp_derogatoria`. The ordinal is
+  written as the act prints it. The State journal's texts print one ordinal in more than one form («vigésima
+  primera», «vigesimoprimera», «vigésimo primera»), so each act's own print gives its label.
+- **A párrafo before a letra.** A párrafo is `sub`, counted as the law's own notes count it: the párrafo that starts
+  with the label of its place is the first («Se modifica el segundo párrafo del apartado 1.5.º»). A path writes it
+  only where two or more párrafos of one place each print a list from a) (LEXPIN-4-14). Then every letra of these
+  lists is written with its párrafo. The Reglamento's artículo 26 bis, apartado Dos, número 2 prints three such
+  lists, in its second, fourth and fifth párrafos: `es:riva@2026-11-25/art_26-bis/par_dos/pnt_2/sub_2/pnt_a`,
+  `.../sub_4/pnt_a` and `.../sub_5/pnt_a`. A list inside a letra is not a second list of the place: in the
+  Reglamento's artículo 74, apartado 1, the list «a)» to «c)» is in letra b), so its first letra is
+  `es:riva@2026-11-25/art_74/par_1/pnt_b/pnt_a`, and the apartado's own letras are `.../art_74/par_1/pnt_a` and
+  `.../pnt_b`.
+- **An apartado with no number.** Where an act prints one apartado of a place with no number and another with one, the
+  apartado with no number is a counted block, `sub`, and a path always writes it (LEXPIN-4-14, the last sentence). The
+  Reglamento's artículo 20 prints its first apartado with no number and its second «2. (Suprimido)»: the números of
+  the first are `es:riva@2026-11-25/art_20/sub_1/pnt_1` to `.../sub_1/pnt_3`, and the second is
+  `es:riva@2026-11-25/art_20/par_2`.
+- **The annex.** An act's one annex, printed «ANEXO» with no number, is `anx_1`, a counted label (LEXPIN-4-13), as
+  for the one annex of an act of the EU. This register gives no rule yet for the parts of an annex («Primero.»,
+  «Segundo.»): a path to one stops at the annex.
+
+The edition of a consolidated text of the Boletín Oficial del Estado is the day its page states (LEXPIN-4-09). For Ley
+37/1992 that is «Última actualización publicada el 25/11/2026»: `2026-11-25`. The journal's open data text of the
+same act states no such day, and the last act it holds is «Real Decreto-ley 43/2026, de 24 de noviembre». That date
+does not name the edition. Nor does the open data record's `fecha_actualizacion` (2026-12-04): it is the day the data
+were last written, not a day of the text. That Real Decreto-ley puts its changes in force in two stages, on 26
+November 2026 and on 1 January 2027, and the journal's text holds both. So the text of the second stage is a later
+edition, `2027-01-01` (LEXPIN-4-09, LEXPIN-5-03). The page, as read on 14 December 2026, is kept as the record of its
+day ([`es/registers/boe-consolidated-pages/`](../evidence.md#e-es-registers-boe-consolidated-pages)).
+
+The register holds both texts of Ley 37/1992. `es:l.1992.37@2026-11-25` is in force from 26 November 2026 to 31
+December 2026, and `es:l.1992.37@2027-01-01` from 1 January 2027. The open data text holds every version of every
+block; the text of each edition is the journal's version of each block on the days of its stage. The text of 1 January
+2023, which the register holds for its artículo 84 alone, ended on 25 May 2023, the day before Ley 13/2023, de 24
+de mayo, changed the act.
+
 Worked examples:
 
 | Citation | LexPin |
@@ -294,7 +358,9 @@ Worked examples:
 | Reglamento del Impuesto sobre la Renta de las Personas Físicas, artículo 1 | `es:rirpf@2026-02-28/art_1` |
 | texto refundido de la Ley del Impuesto sobre la Renta de no Residentes, artículo 13, apartado 1, letra a) | `es:trlirnr@2023-05-25/art_13/par_1/pnt_a` |
 | Orden HFP/1335/2021, artículo 1, apartado 1 | `es:o.2021.hfp1335@2023-04-25/art_1/par_1` |
-| Ley 37/1992, artículo 84, apartado uno, número 2.º, letra a), the text in force from 1 January 2023 | `es:l.1992.37@2023-01-01/art_84/par_uno/pnt_2/pnt_a` |
+| Ley 37/1992, artículo 84, apartado Uno, número 2.º, letra a), the text in force from 1 January 2023 | `es:l.1992.37@2023-01-01/art_84/par_uno/pnt_2/pnt_a` |
+| Ley 37/1992, disposición adicional sexta, número 2.º, the text of 25 November 2026 | `es:l.1992.37@2026-11-25/dsp_adicional-sexta/pnt_2` |
+| Reglamento del Impuesto sobre el Valor Añadido, artículo 26 bis, apartado Dos, número 2, the fourth párrafo, letra a) | `es:riva@2026-11-25/art_26-bis/par_dos/pnt_2/sub_4/pnt_a` |
 | Constitución Española, artículo 31, apartado 1, the text of 20 May 2026 | `es:ce@2026-05-20/art_31/par_1` |
 
 ## History
@@ -326,3 +392,9 @@ Worked examples:
 | v0 working draft | 12 December 2026 | The «Orden SAN 7/2021» that a ruling cites with no Community named leaves the cited names with no kind, the last of them. The State's database of grants holds the order of Cantabria's department of health whose title is the ruling's word for word. Cantabria's departments number their Órdenes by year with their letters ([`es/registers/cantabria-ordenes/`](../evidence.md#e-es-registers-cantabria-ordenes)). So the cite is `es-cb:o.2021.san7`, in the register of Spain's regions. Spain's open types and names: 3, all types of a Community. |
 | v0 working draft | 12 December 2026 | Navarra's Decreto Foral has its kind, in the register of Spain's regions. Navarra's Ley Foral 14/2004 gives the President's decrees a name of their own («Decretos Forales del Presidente», artículo 32.2). Navarra's own journal numbers them by year apart from the Government's ([`es/registers/bon-decretos-forales/`](../evidence.md#e-es-registers-bon-decretos-forales)). So `es-nc:df` is the Government's series (`es-nc:df.2019.35`), as it is the Diputación's in Bizkaia, and a Decreto Foral of the President has no kind. Spain's open types and names: 2, both types of a Community. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 14 December 2026 | An apartado an act prints with no number, beside one it numbers, is `sub` and always written: the Reglamento's artículo 20 (`art_20/sub_1/pnt_1`, `art_20/par_2`). |
+| v0 working draft | 14 December 2026 | The register holds two texts of Ley 37/1992: `es:l.1992.37@2026-11-25`, in force from 26 November 2026 to 31 December 2026, and `es:l.1992.37@2027-01-01`, the second stage of Real Decreto-ley 43/2026, each with every place of the act. The text of 1 January 2023 ended on 25 May 2023. An act's one annex with no number is `anx_1`. |
+| v0 working draft | 14 December 2026 | The numbers of the rulings of the Dirección General de Tributos, accounted for in full and re-counted over the 76,414 rulings now held (the refresh of 10 December 2026 too): a small `v` is the kind's letter, a number with no letter is of the series of the rulings that do not bind and has no `dgt-cv` key, and each note of the site says what its number names. The century of the two digits: the latest year not after the ruling's own day, or else the day of the text that cites it. |
+| v0 working draft | 14 December 2026 | Each kind names the text it is read from, in a new column of the table of kinds («Read from»). The paragraph on the seventeen records of the State's journal names the thirteen kinds they give, and where each other kind is read from. Before, it left out `cnmv-cc`, read from the commission's yearly reports. |
+| v0 working draft | 14 December 2026 | Three rulings of LexPin's editor, for Spain. A disposición has its kind, `dsp`, and its label keeps the word of its series: «Disposición adicional sexta» is `dsp_adicional-sexta`. A párrafo is written before a letra only where two or more párrafos of one place each print a list from a): the Reglamento's artículo 26 bis, apartado Dos, número 2 is the example, and its artículo 74, apartado 1 is not such a place. A consolidated text of the Boletín Oficial del Estado takes the day its page states, not the date of the last act it holds: Ley 37/1992 is `2026-11-25`, and the parts in force from 1 January 2027 are `2027-01-01`. Two worked examples. |
+| v0 working draft | 15 December 2026 | The example of artículo 84 of Ley 37/1992 names its apartado as the act prints it, «Uno», with a capital. |
