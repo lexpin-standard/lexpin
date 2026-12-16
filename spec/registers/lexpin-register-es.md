@@ -261,6 +261,8 @@ change, 20 May 2026: its edition is `2026-05-20`.
 | `es:trlirpf` | texto refundido de la Ley del Impuesto sobre la Renta de las Personas Físicas | Real Decreto Legislativo 3/2004 (`es:rdlg.2004.3`) |
 | `es:trlrhl` | texto refundido de la Ley Reguladora de las Haciendas Locales | Real Decreto Legislativo 2/2004 (`es:rdlg.2004.2`) |
 | `es:rgat` | Reglamento general de las actuaciones y los procedimientos de gestión e inspección tributaria y de desarrollo de las normas comunes de los procedimientos de aplicación de los tributos | Real Decreto 1065/2007 (`es:rd.2007.1065`) |
+| `es:rof` | Reglamento por el que se regulan las obligaciones de facturación | Real Decreto 1619/2012 (`es:rd.2012.1619`) |
+| `es:rrsif` | Reglamento que establece los requisitos que deben adoptar los sistemas y programas informáticos o electrónicos que soporten los procesos de facturación de empresarios y profesionales, y la estandarización de formatos de los registros de facturación | Real Decreto 1007/2023 (`es:rd.2023.1007`) |
 | `es:ce` | Constitución Española | no act: it has no official number |
 
 Nine of the codes have their row since 4 December 2026, from the short forms that the tax administration prints beside
@@ -268,6 +270,23 @@ an act's number (below). For each, the journal's copy of its act is read. Three 
 the article that approves the code under its title, and the code's own first article
 ([`es/registers/codes-cited-by-name/`](../evidence.md#e-es-registers-codes-cited-by-name)). The texto refundido of the personal income tax law of 2004
 was repealed in 2007, before the State consolidated it. Its copy is the issue of the journal that published it.
+
+Two codes have their row since 15 December 2026, from the short names that the tax administration's own texts print
+([`es/registers/codes-cited-by-name/short-names.json`](../evidence.md#e-es-registers-codes-cited-by-name-short-names-json)). The table of short forms below lists
+neither. The rulings' field «NORMATIVA» prints the decree's number alone («RD 1619/2012»), or a form in four
+spellings, which the count reads apart, and no one spelling is printed in 50 rulings or more («RFact» 33, «Rfact» 15,
+«RFAct» 2, «RFACT» 2: 52 rulings in all, each with Real Decreto 1619/2012).
+
+- The Reglamento of invoicing is `es:rof`. The Dirección General de Tributos defines the name in its answers: «…
+  aprobado por el Real Decreto 1619/2012, de 30 de noviembre, en adelante ROF» (31 rulings, the first V2055-25, of 5
+  November 2025).
+- The Reglamento of the invoicing software is `es:rrsif`. The tax agency's own questions and answers print «… aprobado
+  por el Real Decreto 1007/2023, de 5 de diciembre (RRSIF)», and its VAT manual lists «RRSIF» among its
+  abbreviations.
+
+The journal's copy of each act is read as for the other codes. Each act approves its Reglamento in one article and
+the Reglamento numbers its own articles from 1. So an article of the decree is a place of the decree
+(`es:rd.2012.1619`), and an article of the Reglamento is a place of the code (`es:rof`).
 
 Short forms. The tax administration often cites a law or a code by a short form. Each binding ruling of the Dirección
 General de Tributos prints, in its field «NORMATIVA», the short form beside the act's number («LIVA, Ley 37/1992»). So
@@ -397,4 +416,5 @@ Worked examples:
 | v0 working draft | 14 December 2026 | The numbers of the rulings of the Dirección General de Tributos, accounted for in full and re-counted over the 76,414 rulings now held (the refresh of 10 December 2026 too): a small `v` is the kind's letter, a number with no letter is of the series of the rulings that do not bind and has no `dgt-cv` key, and each note of the site says what its number names. The century of the two digits: the latest year not after the ruling's own day, or else the day of the text that cites it. |
 | v0 working draft | 14 December 2026 | Each kind names the text it is read from, in a new column of the table of kinds («Read from»). The paragraph on the seventeen records of the State's journal names the thirteen kinds they give, and where each other kind is read from. Before, it left out `cnmv-cc`, read from the commission's yearly reports. |
 | v0 working draft | 14 December 2026 | Three rulings of LexPin's editor, for Spain. A disposición has its kind, `dsp`, and its label keeps the word of its series: «Disposición adicional sexta» is `dsp_adicional-sexta`. A párrafo is written before a letra only where two or more párrafos of one place each print a list from a): the Reglamento's artículo 26 bis, apartado Dos, número 2 is the example, and its artículo 74, apartado 1 is not such a place. A consolidated text of the Boletín Oficial del Estado takes the day its page states, not the date of the last act it holds: Ley 37/1992 is `2026-11-25`, and the parts in force from 1 January 2027 are `2027-01-01`. Two worked examples. |
+| v0 working draft | 15 December 2026 | Two codes have their row: the Reglamento of invoicing (`es:rof`, Real Decreto 1619/2012) and the Reglamento of the invoicing software (`es:rrsif`, Real Decreto 1007/2023). The rulings' count names neither, so each key is the short name the tax administration's own texts print. |
 | v0 working draft | 15 December 2026 | The example of artículo 84 of Ley 37/1992 names its apartado as the act prints it, «Uno», with a capital. |

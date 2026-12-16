@@ -48,11 +48,11 @@ issue (`CONTRIBUTING.md`).
 | `mt` Malta | yes | yes | 2 | yes | 34 | `mt` (`en`: 24 acts) | yes | - | 7 of 8 | no |
 | `nl` Netherlands | yes | yes | 10 | yes | 7 | `nl` | yes | yes | 8 of 8 | **yes** |
 | `pl` Poland | yes | yes | 54 | 4 open | 1 | `pl` | yes | - | 6 of 8 | no |
-| `pt` Portugal | yes | yes | 44 | yes | 85 | `pt` | yes | yes | 8 of 8 | **yes** |
+| `pt` Portugal | yes | yes | 44 | yes | 86 | `pt` | yes | yes | 8 of 8 | **yes** |
 | `ro` Romania | - | - | - | - | - | - | - | - | 0 of 8 | no |
 | `sk` Slovakia | - | - | - | - | - | - | - | - | 0 of 8 | no |
 | `si` Slovenia | - | - | - | - | - | - | - | - | 0 of 8 | no |
-| `es` Spain | yes | yes | 33 | 2 open | 13 | `es` | yes | - | 6 of 8 | no |
+| `es` Spain | yes | yes | 33 | 2 open | 15 | `es` | yes | - | 6 of 8 | no |
 | `se` Sweden | - | - | - | - | - | - | - | - | 0 of 8 | no |
 
 ## What is behind a "yes"

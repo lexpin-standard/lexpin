@@ -183,12 +183,14 @@ the RJUE is `pt:dl.1999.555` and the RJRU `pt:dl.2009.307`. The last two are the
 and of urban renewal, and in each the decree-law's own articles are the regime.
 
 A regime that an act approves in its annex, with articles of its own, is such a code. The RITI, the CIMI and the CIMT
-are such codes, and so are these two:
+are such codes, and so are these three:
 
 - The regime of Decreto-Lei n.º 21/2007 is `pt:renuncia` («Regime da Renúncia», as the tax administration calls it).
   The decree-law's own articles stay `pt:dl.2007.21`. So «artigo 6.º, n.º 2, do regime» is
   `pt:renuncia@2013-12-31/art_6/par_2` in its text of 31 December 2013.
 - The special regimes of Lei n.º 47/2020, Anexo I, are `pt:oss`. The law's own articles stay `pt:lei.2020.47`.
+- The regime of investment gold, which Decreto-Lei n.º 362/99 approves and prints in its annex, is `pt:ouro`. The
+  decree-law's own articles stay `pt:dl.1999.362`.
 
 A reference never names such an article through the annex of the act that approves it. Each title is the one that the
 code's own text prints (the Regime Geral das Infracções Tributárias keeps the spelling of 2001).
@@ -223,6 +225,7 @@ words are those of Lei n.º 6/2024 (`pt:lei.2024.6`), whose text is held beside 
 | `pt:riti` | Regime do IVA nas Transações Intracomunitárias |
 | `pt:renuncia` | Regime da renúncia à isenção do IVA nas operações relativas a bens imóveis |
 | `pt:oss` | Regimes especiais do imposto sobre o valor acrescentado aplicáveis aos sujeitos passivos que prestem serviços a pessoas que não sejam sujeitos passivos, efetuem vendas à distância e determinadas transmissões internas de bens |
+| `pt:ouro` | Regime especial aplicável ao ouro para investimento |
 | `pt:cirs` | Código do Imposto sobre o Rendimento das Pessoas Singulares |
 | `pt:ebf` | Estatuto dos Benefícios Fiscais |
 | `pt:circ` | Código do Imposto sobre o Rendimento das Pessoas Coletivas |
@@ -436,3 +439,4 @@ Worked examples:
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
 | v0 working draft | 15 December 2026 | The head says why a numbered act has no row: its key comes from its official number. A numbered guide of the Instituto da Segurança Social has none either: the register names it by a rule and holds the institute's list. A code cited by a name has a row in a table of codes. Words only: no rule, key or example changed. |
 | v0 working draft | 15 December 2026 | Correction to the second row of 3 December. Of the twenty-three codes that row added, twenty-two have no text held. The text of `pt:eocc` is held: Lei n.º 139/2015, whose annex I it is, whole ([`pt/accounting/occ-estatuto/`](../evidence.md#e-pt-accounting-occ-estatuto)), and the Diário da República's consolidation ([`pt/legal-code/eocc/`](../evidence.md#e-pt-legal-code-eocc)). The row of 3 December stays as it was written: a row of the History is never rewritten, and a later row corrects it. |
+| v0 working draft | 15 December 2026 | The regime of investment gold has its row, `pt:ouro`: the annex of Decreto-Lei n.º 362/99, its articles numbered on their own (1.º to 13.º). The decree-law's own four articles stay `pt:dl.1999.362`. Its text is held, as the Diário da República consolidates the decree-law ([`pt/legislation/dl-362-99-consolidado-2026-12-12.txt`](../evidence.md#e-pt-legislation-dl-362-99-consolidado-2026-12-12-txt)). |
