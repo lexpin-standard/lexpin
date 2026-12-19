@@ -1,6 +1,6 @@
 # LexPin register: Spain (`es`)
 
-**Version:** v0 working draft, 18 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 19 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Spain
 
@@ -512,7 +512,15 @@ Four kinds of place need a rule of their own.
   `.../sub_4/pnt_a` and `.../sub_5/pnt_a`. A list inside a letra is not a second list of the place: in the
   Reglamento's artículo 74, apartado 1, the list «a)» to «c)» is in letra b), so its first letra is
   `es:riva@2026-11-25/art_74/par_1/pnt_b/pnt_a`, and the apartado's own letras are `.../art_74/par_1/pnt_a` and
-  `.../pnt_b`.
+  `.../pnt_b`. A list that a párrafo prints after the last letra of a place is the place's where the act's own words
+  say so, and it needs no párrafo, as its labels («a´)», «b´)») are not the first list's. Ley 37/1992, artículo 20,
+  apartado Uno, número 23.º prints «La exención no comprenderá:» after its letra b), then a´) to j´). Its artículo
+  91 cites «artículo 20.Uno.23.º, letra e’)», so that letra is
+  `es:l.1992.37@2026-11-25/art_20/par_uno/pnt_23/pnt_e-prime`. In the same way, artículo 9 bis, apartado Tres
+  prints «No obstante, se entenderán cumplidos …» after its letra c), and its apartado Dos cites «la letra a´) del
+  segundo párrafo del apartado siguiente»: `es:l.1992.37@2026-11-25/art_9-bis/par_tres/pnt_a-prime`. A list whose
+  words name the letra («Lo dispuesto en esta letra», «estos dos últimos guiones») is the letra's: artículo 84,
+  apartado Uno, número 2.º, letra g) holds a´) and b´), `.../art_84/par_uno/pnt_2/pnt_g/pnt_a-prime`.
 - **An apartado with no number.** Where an act prints one apartado of a place with no number and another with one, the
   apartado with no number is a counted block, `sub`, and a path always writes it (LEXPIN-4-14, the last sentence). The
   Reglamento's artículo 20 prints its first apartado with no number and its second «2. (Suprimido)»: the números of
@@ -598,3 +606,4 @@ Worked examples:
 | v0 working draft | 18 December 2026 | The kind `imserso-res`, the Resoluciones of the Instituto de Mayores y Servicios Sociales, which have no number (LEXPIN-4-08), as `tgss-res`. Read from the journal's record of the «Resolución de 21 de mayo de 2009», which the Ley 22/2009 cites ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)). |
 | v0 working draft | 18 December 2026 | The kind `ingesa-res`, the Resoluciones of the Instituto Nacional de Gestión Sanitaria, which have no number (LEXPIN-4-08), as `tgss-res`. Read from the journal's record of the «Resolución de 1 de marzo de 2006», which a ruling of the Dirección General de Tributos cites ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)). |
 | v0 working draft | 18 December 2026 | The kind `delgob-res`, the Resoluciones of the Delegaciones del Gobierno, which have no number (LEXPIN-4-08), one kind for the offices of the 19 places: a closed list of 43 forms of the places, each with a held title; any other form gives no key. Read from the journal's record of the «Resolución de 19 de mayo de 2026» and four answers of its search ([`es/registers/delegaciones-del-gobierno/`](../evidence.md#e-es-registers-delegaciones-del-gobierno)). |
+| v0 working draft | 19 December 2026 | A list that a párrafo prints after the last letra of a place is the place's where the act's own words say so, with no párrafo in its path: Ley 37/1992, artículo 20, apartado Uno, número 23.º, letra e´) is `art_20/par_uno/pnt_23/pnt_e-prime` (artículo 91 cites «artículo 20.Uno.23.º, letra e’)»), and artículo 9 bis, apartado Tres, letra a´) is `art_9-bis/par_tres/pnt_a-prime` (artículo 9 bis, apartados Dos and Cuatro, cite it in «el segundo párrafo del apartado tres»). A list whose words name the letra stays the letra's. |

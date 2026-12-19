@@ -1,6 +1,6 @@
 # LexPin register: Germany (`de`)
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 19 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Germany
 
@@ -166,6 +166,24 @@ Paragraph, the Absatz, the Nummer and the Satz, and under a Nummer there can be 
 `art_13b/par_2/pnt_7` and `art_3g/par_1/snt_1`. The text prints no number on a Satz: a reader counts it, and a count
 holds only in the edition the reference names (LEXPIN-4-13).
 
+The resolver holds the text of the Umsatzsteuergesetz in two editions. Each is one build of the federal portal's XML,
+read as the VAT engine parses it. Both heads print the same last act, the law of 29 June 2026 (BGBl. 2026 I Nr. 197).
+That act's Artikel 5 entered into force on 1 September 2026, and only the later build shows it:
+
+| Edition | The build | In force |
+| --- | --- | --- |
+| `de:ustg@2026-06-29` | 7 August 2026 | 10 February 2026 to 31 August 2026 |
+| `de:ustg@2026-09-01` | 23 November 2026 | 1 September 2026 to 31 December 2027 |
+
+Artikel 27 of the Jahressteuergesetz 2024 (BGBl. 2024 I Nr. 387) changes § 14 Absatz 4, § 15 Absatz 1 and § 27
+Absatz 41 from 1 January 2028, and no text of that day is held yet.
+
+The norm text of the two builds is not the same. Artikel 5 changed § 22a Absatz 2 and § 22e Absatz 1, and the portal
+corrected three prints (§ 4 Nummer 5, § 4 Nummer 7 Buchstabe e, § 27 Absatz 33). A § is `art`, an Absatz `par`, a
+Nummer, a Buchstabe and a Doppelbuchstabe `pnt`, an Anlage `anx`. A Nummer under a Satz is not keyed yet, so it resolves
+to its Absatz: `art_3a/par_5/snt_2/pnt_3` gives the words of § 3a Absatz 5. Where one place prints two lists, two parts
+with one label are not keyed, and a reference to either resolves to the place. The rows of an Anlage are not keyed yet.
+
 Worked examples:
 
 | Citation | LexPin |
@@ -191,3 +209,4 @@ a reader names the edition (LEXPIN-4-01).
 | v0 working draft | 11 December 2026 | The other three series of the State's identifier are kinds too, as LEXPIN-4-08 says the series that numbers the act is the kind. They are `banz` (the Bundesanzeiger before 2012, `de:banz.2010.165-3646`), `banz-at` (its official part from 2012, `de:banz-at.2012.0508v2`) and `hist` (an act the State does not identify by a place of a federal journal, `de:hist.1897.0510-4101-1`). The State's own file of two acts of each is held ([`de/registers/eli-series/records.json`](../evidence.md#e-de-registers-eli-series-records-json)). Every act of the State's whole list now gives a key that gives it back. Three things have no key (four before): a notice of the Bundesanzeiger, an act of a Land, and a letter of the Bundesministerium der Finanzen. |
 | v0 working draft | 12 December 2026 | The lines on what an identifier is made of name every series: a series, a year and an id. A Part, and a number or a page, are only for an act of the gazette. The month and day of an id of `hist` are the one day that the State's list gives the act, as its own day and as its day of publication (174 of 174). The Einführungsgesetz zum Handelsgesetzbuch is of 10 May 1897, and which of the two days the id names is not held. That each act of `banz-at` is a regulation rests on its name. No identifier that the list holds gives a notice its key, and the list does not hold every act. The gazette before 1951 is named BGBl, with no dot, as the head of the Grundgesetz prints it. A number can print other acts after the first. No law held cites a number with a letter; the gazette's own page prints one. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 19 December 2026 | The resolver holds the Umsatzsteuergesetz (`de:ustg`) in two editions, two builds of the federal portal's XML: `@2026-06-29`, in force from 10 February 2026 to 31 August 2026, and `@2026-09-01`, in force from 1 September 2026, when Artikel 5 of the law of 29 June 2026 entered into force, to 31 December 2027: Artikel 27 of the Jahressteuergesetz 2024 (BGBl. 2024 I Nr. 387) changes § 14 Absatz 4, § 15 Absatz 1 and § 27 Absatz 41 from 1 January 2028, and no text of that day is held yet. Their norm text differs in § 22a Absatz 2, § 22e Absatz 1 and three prints. How a place of it is keyed: a Nummer under a Satz is not keyed yet, so it resolves to its Absatz; two parts with one label in two lists are not keyed; the rows of an Anlage are not keyed yet. |

@@ -36,6 +36,10 @@ gives each text it publishes. A kind is the sort that this record gives, in smal
 | `cnsa-decision` | none: a number of the Caisse nationale de solidarité pour l'autonomie | «Décision n° 2026-46 du 10 novembre 2026 du directeur de la Caisse nationale de solidarité pour l'autonomie» → `fr:cnsa-decision.2026.46` |
 | `amf-doc` | none: a number of the Autorité des marchés financiers | «Instruction DOC-2011-20» → `fr:amf-doc.2011.20` |
 | `amf-decision` | none: a number of the Autorité des marchés financiers | «Décision n° 1081 du 21 septembre 2026» → `fr:amf-decision.2026.1081` |
+| `acpr-instruction` | none: a number of the Autorité de contrôle prudentiel et de résolution | «Instruction n° 2024-I-14» → `fr:acpr-instruction.2024.14` |
+| `acpr-decision` | none: a number of the Autorité de contrôle prudentiel et de résolution | «Décision n° 2024-C-10 du 4 mars 2024» → `fr:acpr-decision.2024.c-10` |
+| `acpr-recommandation` | none: a number of the Autorité de contrôle prudentiel et de résolution | «Recommandation 2024-R-03» → `fr:acpr-recommandation.2024.3` |
+| `acpr-position` | none: a number of the Autorité de contrôle prudentiel et de résolution | «Position 2024-P-01» → `fr:acpr-position.2024.1` |
 
 In a row whose kind is a sort, each example is an act whose record is held. The records are in
 [`fr/registers/act-kinds/legi-kind-records-2026-11-08.json`](../evidence.md#e-fr-registers-act-kinds-legi-kind-records-2026-11-08-json), made from the DILA's open-data dump of
@@ -192,7 +196,10 @@ collège de l'Autorité des marchés financiers».
   number is the record's NUM and the title's year is the year of the record's day.
 - A decision with no number takes the decree's form with no number: its day and its NOR. The record holds 8, from
   2003 to 2012, such as «Décision du 31 décembre 2003 portant nomination du secrétaire général de l'Autorité des
-  marchés financiers», `fr:amf-decision.2003.12-31.amfx0400001s`.
+  marchés financiers», `fr:amf-decision.2003.12-31.amfx0400001s`. An act takes the number its body gives it, on the
+  act or in the body's own later act (the ACPR's two decisions of 12 April 2010, below). No later act of the AMF
+  numbers any of the 8: four are cited later, always by their day only («La décision du 31 décembre 2003 portant
+  nomination du secrétaire général de l'Autorité des marchés financiers est abrogée»), and four never.
 - A correction gets no key. The record holds one: «Décision n° 752 du 13 avril 2022 portant délégation du collège de
   l'Autorité des marchés financiers (rectificatif)». It reads «A l'article 2, au lieu de : « cas d'absence », lire : «
   cas d'absence ou d'empêchement ».». The decision n° 752 keeps `fr:amf-decision.2022.752`.
@@ -205,6 +212,77 @@ collège de l'Autorité des marchés financiers».
   of the AMF (records of the sort DECISION whose NOR starts «AMF»): 77 with a number (76 decisions and the
   correction) and 8 with none. [`fr/registers/amf-decisions/`](../evidence.md#e-fr-registers-amf-decisions) holds the records, the decision
   n° 1081 and the correction.
+
+The Autorité de contrôle prudentiel et de résolution (ACPR), which supervises the banks and the insurers, publishes its
+texts in its «Registre officiel». Article L612-35-1 of the Code monétaire et financier: «Les mesures de police
+prononcées par l'Autorité de contrôle prudentiel et de résolution sont publiées au registre officiel de l'autorité».
+The Registre officiel prints nine collections: «Avis Décision Instruction Ligne directrice Liste Notice Position
+Principe d'application sectoriel Recommandation». The Journal officiel publishes some of its decisions too. The ACPR
+numbers each text by year, with a letter for the series, and the count starts again each year. There are four kinds
+in the table of kinds:
+
+- `acpr-instruction`: «Instruction n° 2024-I-14» is `fr:acpr-instruction.2024.14`.
+- `acpr-recommandation`: «Recommandation 2024-R-03» is `fr:acpr-recommandation.2024.3`.
+- `acpr-position`: «Position 2024-P-01» is `fr:acpr-position.2024.1`.
+- `acpr-decision`: «Décision n° 2024-C-10 du 4 mars 2024» is `fr:acpr-decision.2024.c-10`. The letter tells who
+  decides: C the collège de supervision, P the president, SG the secrétaire général, CR the collège de résolution.
+- The letter of an instruction, a recommandation or a position never changes, so it stays out of the key. A decision
+  keeps its letter, because two decisions of a year can share a count: n° 2016-SG-26 of 11 May 2016 and n° 2016-C-26
+  of 20 May 2016; n° 2018-SG-01 and n° 2018-CR-01. A position is no decision, because «Décision n° 2016-P-01 du 12
+  janvier 2016» and «Position 2016-P-01» are two texts. The first decisions, of 2010, print no letter: «Décision
+  n° 2010-04 du 9 mars 2010» is `fr:acpr-decision.2010.4`. The year is the number's (LEXPIN-4-07).
+- A police measure is a decision of the collège or of the president, in the same series: «Décision n° 2021-C-03
+  portant sur la mesure conservatoire …» is `fr:acpr-decision.2021.c-3`. One of them prints «Pt»: «Décision
+  n° 2013-Pt-55 du 15 octobre 2013» is `fr:acpr-decision.2013.pt-55`.
+- An act takes the number its body gives it, on the act or in the body's own later act. The two decisions of 12 April
+  2010 that delegate the collège's powers print no number. The ACPR's own later decisions number them, in their visas
+  and articles: «Vu la décision n° 2010-10 du 12 avril 2010 portant délégation de compétences du collège de l'Autorité
+  de contrôle prudentiel à son président» (n° 2011-C-22), and «Vu la décision n° 2010-11 du 12 avril 2010 portant
+  délégation de compétences du collège de l'Autorité de contrôle prudentiel au secrétaire général» (n° 2011-C-23).
+  Eight of its decisions number the first n° 2010-10, and fifteen number the second n° 2010-11. So they are
+  `fr:acpr-decision.2010.10` and `fr:acpr-decision.2010.11`. The Registre officiel does not hold the two decisions
+  themselves. It has a history page for each delegation, whose last line links to the decision in the Journal
+  officiel. The page of the delegation to the secrétaire général prints «Décision n° 2010-11 du 12 avril 2010». The
+  page of the delegation to the president prints «Décision n° 2010-11 du 12 avril 2010» too, and links to the
+  president's decision. The register follows the acts, because an act is the body's own legal text and a history list
+  is not.
+- The Journal officiel: the DILA's JORF dump of 8 November 2026 and its day files to 19 December 2026 hold 87
+  decisions of the ACPR (records of the sort DECISION whose NOR starts «ACPP» or «ACPX»): 52 of the collège de
+  supervision, 29 of the secrétaire général, 2 of the collège de résolution, 2 of 2010 with no letter, and the two of
+  12 April 2010. None is a correction. Each gets a key, and no two get the same.
+- The edition. LEGI holds no decision of the ACPR, so every edition is `orig`. The ACPR's site also holds
+  consolidated decisions: «Décision consolidée no 2010-04 - Composition de la formation restreinte du Collège de
+  l'Autorité de contrôle prudentiel», and «Décision consolidée : Délégations de signature du Secrétaire général».
+  The register holds this form, but it is not an edition yet. The same holds for the 86 pages whose title prints
+  «(version consolidée)»: the key names the act, and no edition is made from them yet.
+- Its commission des sanctions decides in one case, after a hearing, and its decisions are outside version 0, as the
+  AMF's: «Décision de la Commission des sanctions n° 2023-02 du 9 octobre 2024 à l'égard de la Tunisian Foreign Bank».
+  Article L612-9: «La commission des sanctions est composée de six membres : 1° Deux membres du Conseil d'Etat,
+  désignés par le vice-président du Conseil d'Etat, et un membre de la Cour de cassation». Article L612-16: «Les
+  décisions prononcées par la commission des sanctions peuvent faire l'objet d'un recours de pleine juridiction devant
+  le Conseil d'Etat». Its numbers are a series of their own, by the year the case opened.
+- The texts that print no number have no kind yet (LEXPIN-5-08): the notices («Notice d'extension aux sociétés de
+  financement des orientations de l'Autorité bancaire européenne EBA/GL/2026/05 …»), the lignes directrices, the
+  principes d'application sectoriels, the avis, the lists («L'Autorité de contrôle prudentiel et de résolution établit
+  et publie la liste des personnes suivantes», article L612-21).
+- The Autorité de contrôle des assurances et des mutuelles, the body before it, left 11 decisions in the Journal
+  officiel, from 2006 to 2008, with no number (their NOR starts «ACAX»). They have no kind yet: they are a former
+  body's acts, and the census lists today's bodies.
+- The ACPR's own list. Its sitemap of 19 December 2026 holds 9,287 addresses, and 1,834 of them are publication
+  pages. Of these, 722 have an address that starts with «instruction», «decision», «recommandation» or «position».
+  The title each prints gives 557 of them a key: 346 instructions, 170 decisions, 17 recommandations and 24
+  positions. That is 553 keys, because four acts have two pages each: the original and the amended version of
+  position n° 2013-P-01, and the same title twice for n° 2015-P-40, n° 2014-P-08 and n° 2012-P-02. Six of the
+  decisions are in the Journal officiel too, and each gets the same key there. One page title prints the number in
+  another order: «Décision CR-05-2019 modifiant la décision n° 2017-CR-04 …». The decision itself prints «Décision
+  n° 2019-CR-05 du 13 juin 2019», so its key is `fr:acpr-decision.2019.cr-5`.
+- The other 165 pages get no key: 111 decisions of the commission des sanctions; two decisions that print a day and
+  no number («Décision du 26 juillet 2018, Blâme et sanction pécuniaire de 8 000 000 euros»); the two history pages;
+  the two consolidated decisions; and 48 instructions of the Commission bancaire, the body before the ACPR, from
+  n° 93-01 of 29 January 1993 to n° 2010-08 of 8 March 2010. Their numbers have no letter, and «Instruction
+  n° 2008-05» prints «La Commission bancaire,». They have no kind yet, as the ACAM's decisions.
+- `acpr-pages.json` holds each title up to the words that name whom an act is against («à l'égard de», «à
+  l'encontre de»), because a sanction or a police measure can name a person.
 
 Codes cited by a name:
 
@@ -585,3 +663,4 @@ oil products:
 | v0 working draft | 19 December 2026 | A kind of a body for the financial markets authority: `amf-doc`, the doctrine of the Autorité des marchés financiers, keyed by its number («Instruction DOC-2011-20» → `fr:amf-doc.2011.20`). Its seven types share one series a year, so the type stays out of the key. The edition is the version's first day (`fr:amf-doc.2011.20@2026-07-23`): in 538 of the 542 changes of version its pages print, the version before ends on the day before. Held against all 348 documents of the AMF's sitemap, with their 890 versions. |
 | v0 working draft | 19 December 2026 | A correction of the Journal officiel («rectificatif») gives no key, for every kind: it corrects the published text of an act and is no act, so a reader cites the act by the act's own key, whose edition holds the corrected words. The sign is the DILA's mark «(rectificatif)» or «(rectificatifs)» in the title, not the NOR's last letter. Until now the record alone gave the correction of an act with no number a second key, with its own NOR. |
 | v0 working draft | 19 December 2026 | A kind of a body for the financial markets authority's decisions: `amf-decision`. The AMF numbers its decisions, its collège's and its president's, in one series that runs across the years, so the year is the decision's own day and the count its number («Décision n° 1081 du 21 septembre 2026» → `fr:amf-decision.2026.1081`); a decision with no number takes the decree's form with no number. Held against the 85 decisions the Journal officiel published. |
+| v0 working draft | 19 December 2026 | Four kinds of a body for the prudential supervision and resolution authority: `acpr-instruction`, `acpr-decision`, `acpr-recommandation`, `acpr-position`. The ACPR numbers each text by year with a letter for the series; a decision keeps its letter, as two decisions of a year can share a count («Décision n° 2024-C-10» → `fr:acpr-decision.2024.c-10`). An act takes the number its body gives it, on the act or in the body's own later act: the two decisions of 12 April 2010 are n° 2010-10 and n° 2010-11 by the ACPR's later decisions; no later act of the AMF numbers its 8. A police measure is a decision in the same series. Its commission des sanctions is outside version 0; the Commission bancaire's 48 instructions, as the ACAM's 11 decisions, have no kind yet. Held against the 87 decisions the Journal officiel published and the 722 numbered pages of the ACPR's own list (557 with a key). |
