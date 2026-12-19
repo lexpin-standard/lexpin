@@ -15,7 +15,7 @@ towns and other local authorities are outside version 0 too, so their row never 
 This file is written from what exists: the lists on disk, the census of each jurisdiction and the register of
 LexPin. The editor makes it again from them, never by hand. To propose a change, open an issue (`CONTRIBUTING.md`).
 
-**Today: 23 of 28 censuses closed, 28 started. 189 of 942 bodies listed are done.**
+**Today: 23 of 28 censuses closed, 28 started. 200 of 942 bodies listed are done.**
 
 ## The areas
 
@@ -40,7 +40,7 @@ And **Other**: any further body whose documents a text on disk cites. Not needed
 - **text on disk**: one document it gives out is held on disk, so the key of its kind can be stated. No kind yet.
 - **kind for some**: some of its documents have their kind in the register, not all.
 - **left to ECLI**: a court. Court decisions are outside LexPin version 0; a reference to one uses the ECLI. A kind a register holds for decisions a court numbers itself stays valid, and a court whose documents all have one is done.
-- **outside version 0**: a town or another local authority. Their acts are outside LexPin version 0; the row never holds a census open.
+- **outside version 0**: a town or another local authority, or a body all of whose documents are outside version 0 (clause 1: decisions of a judicial nature by a body that is no court, or documents its body does not publish). Their acts are outside LexPin version 0; the row never holds a census open.
 - **done**: every document it gives out has its kind. LexPin covers the body.
 
 ## The table
@@ -73,7 +73,7 @@ And **Other**: any further body whose documents a text on disk cites. Not needed
 | `ro` Romania | 8 of 9 | 20 | 11 | 0 | 0 | 8 | 1 | 0 | no |
 | `sk` Slovakia | 9 of 9 | 31 | 26 | 0 | 0 | 4 | 1 | 0 | no |
 | `si` Slovenia | 9 of 9 | 17 | 8 | 1 | 0 | 7 | 1 | 0 | no |
-| `es` Spain | 9 of 9 | 76 | 13 | 0 | 4 | 8 | 3 | 48 | no |
+| `es` Spain | 9 of 9 | 76 | 3 | 0 | 3 | 8 | 3 | 59 | no |
 | `se` Sweden | 9 of 9 | 24 | 16 | 0 | 0 | 7 | 1 | 0 | no |
 
 Complete: the census is closed and every body is done or left to ECLI.
@@ -807,7 +807,7 @@ The closed lists:
 | Courts | Courts of local and limited jurisdiction | the courts of local and limited jurisdiction (the Circuit Court and the District Court), one row as the Constitution names them. The courts of summary jurisdiction that try minor offences (Article 38.2) are among them | Decision (no kind) | left to ECLI |
 | Courts | Special courts | the special courts for the trial of offences, one row as the Constitution names them | Decision (no kind) | left to ECLI |
 | Courts | Military tribunals | the military tribunals (courts-martial), one row as the Constitution names them | Decision (no kind) | left to ECLI |
-| Tax | The Revenue Commissioners | the Revenue Commissioners, the tax and customs administration | Regulations (a statutory instrument) (`si`); General guidelines (`ie:tdm-38-02-01`, a code cited by a name) | **done** |
+| Tax | The Revenue Commissioners | the Revenue Commissioners, the tax and customs administration | Regulations (a statutory instrument) (`si`); General guidelines (`ie:tdm-38-02-01`, named by a rule from an official list) | **done** |
 | Social security | Department of Social Protection (an Roinn Coimirce Sóisialaí) | the Department of Social Protection. Its Minister, the Minister for Social Protection, makes its regulations, each a statutory instrument (S.I. No. 535 of 2024, the Social Welfare (Temporary Provisions) Regulations 2024, made under the Social Welfare Consolidation Act 2005) | Regulations (a statutory instrument) (`si`) | **done** |
 | Central bank | Central Bank of Ireland | the Central Bank of Ireland, also the regulator of the financial markets. One row closes two areas: its law gives it the regulation of financial service providers and markets, so it is also the securities supervisor | Regulations (a statutory instrument) (`si`); Code (`ie:fitness-and-probity-standards`, a code cited by a name) | **done** |
 | Accounting | Irish Auditing and Accounting Supervisory Authority (IAASA) | the supervisory authority for auditing and accounting. It co-operates in developing the accounting standards; the body prescribed under section 943(1)(h) issues them | Rules and guidelines (`ie:iaasa-guidelines-quality-assurance`, a code cited by a name); Auditing standards (`ie:isa-700`, a code cited by a name) | **done** |
@@ -1050,7 +1050,7 @@ The closed lists:
 | Area | Body | In English | Gives out | Status |
 | --- | --- | --- | --- | --- |
 | National | Parliament of Malta | the Parliament of Malta (the President and the House of Representatives) | Act of Parliament (`act`) | **done** |
-| National | House of Representatives | the House of Representatives | Standing Orders (`mt:sl-const-2`, a code cited by a name) | **done** |
+| National | House of Representatives | the House of Representatives | Standing Orders (`mt:sl-const-2`, named by a rule from an official list) | **done** |
 | National | President of Malta | the President of Malta | Order (`ln`) | **done** |
 | National | Cabinet | the Cabinet: the Prime Minister and the other Ministers, each of whom makes regulations | Regulations (`ln`); Legal Notice (`ln`) | **done** |
 | Courts | Constitutional Court | the Constitutional Court | Judgment (no kind) | left to ECLI |
@@ -1277,7 +1277,7 @@ The closed lists:
 | Courts | tribunais arbitrais | the arbitration courts (tax arbitration among them) | Decisão (no kind) | left to ECLI |
 | Courts | julgados de paz | the justices of the peace | Decisão (no kind) | left to ECLI |
 | Tax | Autoridade Tributária e Aduaneira | the Tax and Customs Authority | Ofício-Circulado (`at-oc`); Informação vinculativa (`at-fd`); Circular (`at-circ`) | **done** |
-| Social security | Instituto da Segurança Social, I. P. (ISS, I. P.) | the Social Security Institute | Guia Prático (`pt:iss-gp-1009`, a code cited by a name); Perguntas Frequentes (`pt:iss-pf-trabalhadores-independentes`, a code cited by a name); Deliberação (of its Conselho Diretivo, in the 2.ª série) (`deliberacao`) | **done** |
+| Social security | Instituto da Segurança Social, I. P. (ISS, I. P.) | the Social Security Institute | Guia Prático (`pt:iss-gp-1009`, named by a rule from an official list); Perguntas Frequentes (`pt:iss-pf-trabalhadores-independentes`, a code cited by a name); Deliberação (of its Conselho Diretivo, in the 2.ª série) (`deliberacao`) | **done** |
 | Central bank | Banco de Portugal | the Bank of Portugal | Aviso (`bdp-aviso`); Instrução (`bdp-instrucao`) | **done** |
 | Securities | Comissão do Mercado de Valores Mobiliários (CMVM) | the Securities Market Commission | Regulamento da CMVM (`cmvm-regulamento`); Instrução da CMVM (`cmvm-instrucao`) | **done** |
 | Accounting | Comissão de Normalização Contabilística (CNC) | the Accounting Standards Committee. It proposes the standards; the Diário da República publishes each as an Aviso | Aviso (a standard of the SNC) (`aviso`) | **done** |
@@ -1453,10 +1453,10 @@ The closed lists:
 
 | Area | Body | In English | Gives out | Status |
 | --- | --- | --- | --- | --- |
-| National | Cortes Generales | the Cortes Generales (the parliament: the Congreso de los Diputados and the Senado). Each chamber makes its own Reglamento | Ley Orgánica (`lo`); Ley (`l`); Reglamento (of each chamber) (no kind) | kind for some |
+| National | Cortes Generales | the Cortes Generales (the parliament: the Congreso de los Diputados and the Senado). Each chamber makes its own Reglamento | Ley Orgánica (`lo`); Ley (`l`); Reglamento del Congreso de los Diputados (and each reform of it) (`congreso-reg`); Reglamento del Senado (and each reform of it) (`senado-reg`); Acuerdo of the Mesas del Congreso de los Diputados y del Senado (the Estatuto del Personal de las Cortes Generales and each change of it) (`mesas-a`); Reglamento de las Cortes Generales (of the joint sittings) (no kind) | kind for some |
 | National | El Rey | the King, the Head of State. He sanctions and promulgates the laws and issues the decrees agreed in the Consejo de Ministros (artículo 62) | Real Decreto (`rd`) | **done** |
-| National | Gobierno | the Government, with the Consejo de Ministros and each minister. The Consejo de Ministros and the President give out the Reales Decretos; each minister the Órdenes | Real Decreto-ley (`rdl`); Real Decreto Legislativo (`rdlg`); Real Decreto (`rd`); Orden Ministerial (`o`); Orden Ministerial with a number of the Ministerio de Defensa (`def-om`); Acuerdo del Consejo de Ministros (no kind) | kind for some |
-| National | Consejo de Estado | the Council of State (the Government's highest advisory body) | Dictamen (no kind) | listed |
+| National | Gobierno | the Government, with the Consejo de Ministros and each minister. The Consejo de Ministros and the President give out the Reales Decretos; each minister the Órdenes | Real Decreto-ley (`rdl`); Real Decreto Legislativo (`rdlg`); Real Decreto (`rd`); Orden Ministerial (`o`); Orden Ministerial with a number of the Ministerio de Defensa (`def-om`); Acuerdo del Consejo de Ministros (`cm-a`) | **done** |
+| National | Consejo de Estado | the Council of State (the Government's highest advisory body) | Dictamen (`ce-dic`) | **done** |
 | National | Consejo General del Poder Judicial | the General Council of the Judiciary (the governing body of the judiciary, not a court) | Reglamento (`cgpj-reg`) | **done** |
 | Regional | Parlamento de Andalucía (`es-an`) | the Parliament of Andalusia | Ley (`l`) | **done** |
 | Regional | Consejo de Gobierno (Junta de Andalucía) (`es-an`) | the Government of Andalusia | Decreto-ley (`dl`); Decreto legislativo (`dlg`) | **done** |
@@ -1481,28 +1481,28 @@ The closed lists:
 | Regional | Parlamento de las Illes Balears (`es-ib`) | the Parliament of the Balearic Islands. The four Consejos Insulares are local authorities of the islands: the row of the local authorities holds them | Ley (`l`) | **done** |
 | Regional | Gobierno de las Illes Balears (`es-ib`) | the Government of the Balearic Islands. The four Consejos Insulares are local authorities of the islands: the row of the local authorities holds them | Decreto ley (`dl`); Decreto Legislativo (`dlg`) | **done** |
 | Regional | Parlamento de La Rioja (`es-ri`) | the Parliament of La Rioja | Ley (`l`) | **done** |
-| Regional | Gobierno de La Rioja (`es-ri`) | the Government of La Rioja | Decreto Legislativo (no kind) | listed |
+| Regional | Gobierno de La Rioja (`es-ri`) | the Government of La Rioja. Its Statute lets the Parliament delegate the power to make law to it, and La Rioja has made no Decreto Legislativo (the register of Spain's regions), so no person fetches anything. The row changes on the day La Rioja makes its first one: that one gets the kind `dlg`, and the row is done | Decreto Legislativo (no kind) | listed |
 | Regional | Asamblea de Madrid (`es-md`) | the Assembly of Madrid | Ley (`l`) | **done** |
 | Regional | Gobierno de la Comunidad de Madrid (`es-md`) | the Government of the Community of Madrid | Decreto Legislativo (`dlg`) | **done** |
 | Regional | Asamblea Regional (Región de Murcia) (`es-mc`) | the Regional Assembly of Murcia | Ley (`l`) | **done** |
 | Regional | Consejo de Gobierno (Región de Murcia) (`es-mc`) | the Government of the Region of Murcia | Decreto-ley (`dl`); Decreto Legislativo (`dlg`) | **done** |
 | Regional | Parlamento o Cortes de Navarra (`es-nc`) | the Parliament of Navarre. By its foral regime, Navarra's tax activity is ruled by its Convenio Económico with the State (artículo 45) | Ley Foral (`lf`) | **done** |
-| Regional | Gobierno de Navarra o Diputación Foral (`es-nc`) | the Government of Navarre. By its foral regime, Navarra's tax activity is ruled by its Convenio Económico with the State (artículo 45) | Decreto-ley Foral (`dlf`); Decreto Foral Legislativo (`dflg`); Decreto Foral (of the Government; its President numbers the President's own apart) (`df`); Orden Foral (of a Consejero; each department numbers its own) (no kind) | kind for some |
+| Regional | Gobierno de Navarra o Diputación Foral (`es-nc`) | the Government of Navarre. By its foral regime, Navarra's tax activity is ruled by its Convenio Económico with the State (artículo 45) | Decreto-ley Foral (`dlf`); Decreto Foral Legislativo (`dflg`); Decreto Foral (of the Government; its President numbers the President's own apart) (`df`); Orden Foral (of a Consejero; each numbers its own, and the number prints no mark of its office) (no kind, text held) | kind for some |
 | Regional | Parlamento Vasco (`es-pv`) | the Basque Parliament | Ley (`l`) | **done** |
 | Regional | Gobierno Vasco (`es-pv`) | the Basque Government | Decreto Legislativo (`dlg`) | **done** |
 | Regional | Corts Valencianes (`es-vc`) | the Parliament of the Valencian Community | Ley (`l`) | **done** |
 | Regional | Consell (Generalitat) (`es-vc`) | the Government of the Valencian Community | Decreto-ley (`dl`); Decreto Legislativo (`dlg`) | **done** |
 | Regional | Asamblea de Ceuta (`es-ce`) | the Assembly of Ceuta. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (no kind) | listed |
 | Regional | Consejo de Gobierno (Ceuta) (`es-ce`) | the Government of Ceuta. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (no kind) | listed |
-| Regional | Asamblea de Melilla (`es-ml`) | the Assembly of Melilla. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (no kind) | listed |
-| Regional | Consejo de Gobierno (Melilla) (`es-ml`) | the Government of Melilla. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (no kind) | listed |
+| Regional | Asamblea de Melilla (`es-ml`) | the Assembly of Melilla. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (of the Asamblea; it has no number) (`reg`) | **done** |
+| Regional | Consejo de Gobierno (Melilla) (`es-ml`) | the Government of Melilla. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Decreto (of the President; one book for the City, by year) (`d`); Orden (of a Consejería or the Patronato de Turismo; each numbers its own, and the number prints no mark of its body) (no kind, text held); Resolución (of a Consejería or another body; one body's count goes from 704 down to 8 in 2026) (no kind); Decreto del Consejo de Gobierno (it has no number; the Council registers it in its book of Acuerdos) (`dcg`) | kind for some |
 | Regional | Juntas Generales (Territorio Histórico de Álava) (`es-vi`) | the General Assembly of Álava (Araba), a Historical Territory of the Basque Country | Norma Foral (`nf`) | **done** |
 | Regional | Diputación Foral (Territorio Histórico de Álava) (`es-vi`) | the Provincial Council of Álava (Araba), the Territory's government | Decreto Foral (of the Diputación Foral) (`df`); Decreto Normativo de Urgencia Fiscal (`dnuf`) | **done** |
 | Regional | Juntas Generales (Territorio Histórico de Vizcaya) (`es-bi`) | the General Assembly of Bizkaia, a Historical Territory of the Basque Country | Norma Foral (`nf`) | **done** |
 | Regional | Diputación Foral (Territorio Histórico de Vizcaya) (`es-bi`) | the Provincial Council of Bizkaia, the Territory's government | Decreto Foral (of the Diputación Foral) (`df`) | **done** |
 | Regional | Juntas Generales (Territorio Histórico de Guipúzcoa) (`es-ss`) | the General Assembly of Gipuzkoa, a Historical Territory of the Basque Country | Norma Foral (`nf`) | **done** |
 | Regional | Diputación Foral (Territorio Histórico de Guipúzcoa) (`es-ss`) | the Provincial Council of Gipuzkoa, the Territory's government | Decreto Foral (of the Diputación Foral) (`df`) | **done** |
-| Regional | Delegado del Gobierno | the Government Delegate in each Autonomous Community, one row for all of them. A body of the State that heads its administration in a Community | not named by a text on disk yet | listed |
+| Regional | Delegado del Gobierno | the Government Delegate in each Autonomous Community, one row for all of them. A body of the State that heads its administration in a Community. The State journal's titles also name its offices in Ceuta and Melilla | Resolución (`delgob-res`) | **done** |
 | Courts | Tribunal Constitucional | the Constitutional Court | Sentencia (`tc-sentencia`) | **done** |
 | Courts | Tribunal Supremo | the Supreme Court | Sentencia (no kind) | left to ECLI |
 | Courts | Tribunal de Cuentas | the Court of Auditors (it also judges the liability of those who handle public funds) | not named by a text on disk yet | left to ECLI |
@@ -1516,14 +1516,14 @@ The closed lists:
 | Tax | Dirección General de Tributos | the Directorate-General for Taxes of the Ministry of Finance | Consulta vinculante (`dgt-cv`); Resolución (with a number) (`dgt-res`); Circular (`dgt-cir`) | **done** |
 | Tax | Tribunal Económico-Administrativo Central | the Central Economic-Administrative Tribunal (an administrative body that decides tax appeals, not a court) | Resolución (a decision of a judicial nature, outside version 0) | outside version 0 |
 | Tax | los tribunales económico-administrativos regionales y locales | the regional and local economic-administrative tribunals, one row as the law names them | Resolución (a decision of a judicial nature, outside version 0) | outside version 0 |
-| Social security | Instituto Nacional de la Seguridad Social | the National Social Security Institute (the benefits) | not named by a text on disk yet | listed |
-| Social security | Instituto Nacional de Gestión Sanitaria | the National Institute of Health Management | not named by a text on disk yet | listed |
-| Social security | Instituto de Mayores y Servicios Sociales | the Institute for the Elderly and Social Services | not named by a text on disk yet | listed |
-| Social security | Tesorería General de la Seguridad Social | the General Treasury of Social Security (enrolment, contributions, collection) | not named by a text on disk yet | listed |
-| Social security | Instituto Social de la Marina | the Social Institute of the Navy (the special scheme for sea workers) | not named by a text on disk yet | listed |
+| Social security | Instituto Nacional de la Seguridad Social | the National Social Security Institute (the benefits) | Resolución (`inss-res`) | **done** |
+| Social security | Instituto Nacional de Gestión Sanitaria | the National Institute of Health Management | Resolución (`ingesa-res`) | **done** |
+| Social security | Instituto de Mayores y Servicios Sociales | the Institute for the Elderly and Social Services | Resolución (`imserso-res`) | **done** |
+| Social security | Tesorería General de la Seguridad Social | the General Treasury of Social Security (enrolment, contributions, collection) | Resolución (`tgss-res`) | **done** |
+| Social security | Instituto Social de la Marina | the Social Institute of the Navy (the special scheme for sea workers) | Resolución (`ism-res`) | **done** |
 | Central bank | Banco de España | the Bank of Spain | Circular monetaria (`bde-mon-cir`); Circular (`bde-cir`) | **done** |
-| Securities | Comisión Nacional del Mercado de Valores (CNMV) | the National Securities Market Commission | Circular (`cnmv-cir`); Carta Circular (`cnmv-cc`); Guía técnica (no kind) | kind for some |
-| Accounting | Instituto de Contabilidad y Auditoría de Cuentas (ICAC) | the Institute of Accounting and Auditing. The Government approves the Plan General de Contabilidad by Real Decreto; the ICAC approves the binding rules that develop it | Norma de obligado cumplimiento (no kind) | listed |
+| Securities | Comisión Nacional del Mercado de Valores (CNMV) | the National Securities Market Commission | Circular (`cnmv-cir`); Carta Circular (`cnmv-cc`); Guía técnica (`cnmv-gt`) | **done** |
+| Accounting | Instituto de Contabilidad y Auditoría de Cuentas (ICAC) | the Institute of Accounting and Auditing. The Government approves the Plan General de Contabilidad by Real Decreto; the ICAC approves the binding rules that develop it | Resolución (its normas de obligado cumplimiento) (`icac-res`) | **done** |
 | Local | las Entidades Locales (el Municipio, la Provincia, la Isla) | the local authorities (municipalities, provinces, islands and their groupings): one row for all of them | Ordenanza (no kind); Bando (no kind); Ordenanza fiscal (no kind) | outside version 0 |
 | Other | Jefatura del Estado | the Head of State, as the record of a Decreto-ley of 1961 names the body. The record of Decreto-ley 19/1961 names it as the department. The State prints «Real Decreto-ley» today, which is the Gobierno's row | Decreto-ley (`dl`) | **done** |
 | Other | Presidencia del Gobierno | the Presidency of the Government, as the record of a Decreto of 1975 names the body. The record of Decreto 2181/1975 names it as the department. The State prints «Real Decreto» today, which is the Gobierno's row | Decreto (`d`) | **done** |

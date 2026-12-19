@@ -1,6 +1,6 @@
 # LexPin register: Portugal (`pt`, `pt-20`, `pt-30`)
 
-**Version:** v0 working draft, 15 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 18 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Portugal
 
@@ -274,8 +274,11 @@ words are those of Lei n.º 6/2024 (`pt:lei.2024.6`), whose text is held beside 
 | `pt-20:ral` | Regimento da Assembleia Legislativa Regional dos Açores |
 
 The name `crp` is the Constituição da República Portuguesa, as the texts cite it («art.º 227.º n.º 1 al. i) da CRP»).
-The land register code is therefore `crpredial`. The text held is the one that Lei Constitucional n.º 1/2005
-republished in the Diário da República of 12 August 2005, so its edition is `2005-08-12`.
+The land register code is therefore `crpredial`. The text held for `pt:crp@2005-08-12` is the Diário da República's
+consolidation, whose newest change is Lei Constitucional n.º 1/2005, of 12 August 2005; so its edition is `2005-08-12`
+([`pt/dre-versions/constituicao/`](../evidence.md#e-pt-dre-versions-constituicao)). The journal's print of the whole text that this law republished
+is held beside the page ([`pt/legal-code/constituicao/`](../evidence.md#e-pt-legal-code-constituicao)). The two differ in 25 places, none in
+artigo 103.º, and a check reads the page (LEXPIN-5-02).
 
 The accounting standards:
 
@@ -402,6 +405,21 @@ A form that no official text prints is not listed either, however common.
 | Regime Jurídico dos Jogos e Apostas Online | RJO | `pt:rjo` |
 | Decreto-Lei (a kind of act) | DL, D.L. | the kind `dl` |
 
+A first day in force. An edition's first day is the latest of the days on which the changes it holds entered into
+force (LEXPIN-5-03). Where the act that made such a change states no day of its own, the day is given by the lei
+formulário in force then (Lei n.º 74/98, artigo 2.º n.º 2 and n.º 4: the fifth day after publication, counted from the
+next day), and the register holds the mainland's day. In the text Lei n.º 2/2005 republished (in force from 29 January
+2005 to 30 June 2006), artigo 2.º n.º 3 gave the Autonomous Regions the fifteenth day and places abroad the thirtieth;
+Lei n.º 26/2006 repealed it, so since 1 July 2006 the day is the same for the whole territory and abroad. Example: Lei
+Constitucional n.º 1/2005, published on 12 August 2005, states no day, so `pt:crp@2005-08-12` is in force from 17
+August 2005. The evidence: the law as Lei n.º 2/2005 republished it
+([`pt/legal-code/lei-formulario-74-98/lei-2-2005-dr-2005-01-24.reading.txt`](../evidence.md#e-pt-legal-code-lei-formulario-74-98-lei-2-2005-dr-2005-01-24-reading-txt)) and as Lei n.º 43/2014
+republished it ([`pt/legal-code/lei-formulario-74-98/lei-43-2014-dr-2014-07-11.reading.txt`](../evidence.md#e-pt-legal-code-lei-formulario-74-98-lei-43-2014-dr-2014-07-11-reading-txt)); the
+Diário da República's pages of the law and of the Constitution, which give the day each change entered into force
+([`pt/dre-versions/lei-formulario/lei-formulario-dre-2014-07-11.txt`](../evidence.md#e-pt-dre-versions-lei-formulario-lei-formulario-dre-2014-07-11-txt),
+[`pt/dre-versions/constituicao/constituicao-dre-2005-08-12.txt`](../evidence.md#e-pt-dre-versions-constituicao-constituicao-dre-2005-08-12-txt)); and Lei Constitucional n.º 1/2005
+([`pt/legal-code/constituicao/lei-constitucional-1-2005-dr-2005-08-12.reading.txt`](../evidence.md#e-pt-legal-code-constituicao-lei-constitucional-1-2005-dr-2005-08-12-reading-txt)).
+
 Worked examples:
 
 | Citation | LexPin |
@@ -440,3 +458,4 @@ Worked examples:
 | v0 working draft | 15 December 2026 | The head says why a numbered act has no row: its key comes from its official number. A numbered guide of the Instituto da Segurança Social has none either: the register names it by a rule and holds the institute's list. A code cited by a name has a row in a table of codes. Words only: no rule, key or example changed. |
 | v0 working draft | 15 December 2026 | Correction to the second row of 3 December. Of the twenty-three codes that row added, twenty-two have no text held. The text of `pt:eocc` is held: Lei n.º 139/2015, whose annex I it is, whole ([`pt/accounting/occ-estatuto/`](../evidence.md#e-pt-accounting-occ-estatuto)), and the Diário da República's consolidation ([`pt/legal-code/eocc/`](../evidence.md#e-pt-legal-code-eocc)). The row of 3 December stays as it was written: a row of the History is never rewritten, and a later row corrects it. |
 | v0 working draft | 15 December 2026 | The regime of investment gold has its row, `pt:ouro`: the annex of Decreto-Lei n.º 362/99, its articles numbered on their own (1.º to 13.º). The decree-law's own four articles stay `pt:dl.1999.362`. Its text is held, as the Diário da República consolidates the decree-law ([`pt/legislation/dl-362-99-consolidado-2026-12-12.txt`](../evidence.md#e-pt-legislation-dl-362-99-consolidado-2026-12-12-txt)). |
+| v0 working draft | 18 December 2026 | A paragraph says how the register finds an edition's first day in force where the act that made a change it holds states no day of its own: the lei formulário in force then gives the day (Lei n.º 74/98, artigo 2.º n.º 2 and n.º 4), and the register holds the mainland's day. Until 30 June 2006, artigo 2.º n.º 3 gave the Autonomous Regions and places abroad later days. The paragraph names its evidence. The words on `pt:crp@2005-08-12` now name the text its edition reads, the Diário da República's consolidation, and the journal's print held beside it. No key, rule id or example changed. |

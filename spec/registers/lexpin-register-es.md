@@ -1,6 +1,6 @@
 # LexPin register: Spain (`es`)
 
-**Version:** v0 working draft, 15 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 18 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Spain
 
@@ -33,10 +33,24 @@ reference writes the labels that the Spanish text prints (LEXPIN-4-12) and names
 | `bde-mon-cir` | Circular monetaria of the Banco de España | Circular monetaria 1/1998 → `es:bde-mon-cir.1998.1` | the journal's record (`registers/acts-by-type/`) |
 | `cgpj-reg` | Reglamento of the Consejo General del Poder Judicial | Reglamento 1/2010 → `es:cgpj-reg.2010.1` | the journal's record (`registers/acts-by-type/`) |
 | `cnmv-cc` | Carta Circular of the Comisión Nacional del Mercado de Valores | Carta Circular 10/1998 → `es:cnmv-cc.1998.10` | the commission's yearly reports (`registers/cnmv-cartas-circulares/`) |
+| `ce-dic` | Dictamen of the Consejo de Estado | Dictamen 1209/2006 → `es:ce-dic.2006.1209` | the journal's database of the Consejo's dictámenes (`registers/consejo-de-estado-dictamenes/`) |
+| `cnmv-gt` | Guía técnica of the Comisión Nacional del Mercado de Valores | Guía Técnica 4/2017 → `es:cnmv-gt.2017.4` | the commission's own list of its guides (`registers/cnmv-guias-tecnicas/`) |
+| `icac-res` | Resolución of the Instituto de Contabilidad y Auditoría de Cuentas (it has no number) | Resolución de 10 de febrero de 2021 → `es:icac-res.2021.02-10.boe-a-2021-2155` | the journal's record (`registers/acts-with-no-number/`) |
+| `congreso-reg` | Reglamento of the Congreso de los Diputados, or a reform of it (it has no number) | Reglamento del Congreso de los Diputados → `es:congreso-reg.1982.02-10.boe-a-1982-5196` | the journal's records (`registers/cortes-reglamentos/`) |
+| `senado-reg` | Reglamento of the Senado, or a reform of it (it has no number) | Texto refundido del Reglamento del Senado → `es:senado-reg.1994.05-03.boe-a-1994-10830` | the journal's records (`registers/cortes-reglamentos/`) |
+| `cm-a` | Acuerdo of the Consejo de Ministros (it has no number) | Acuerdo del Consejo de Ministros de 21 de junio de 2022 → `es:cm-a.2022.06-21.boe-a-2022-10809` | the journal's records that print them (`registers/consejo-de-ministros-acuerdos/`) |
+| `mesas-a` | Acuerdo of the Mesas del Congreso de los Diputados y del Senado, in a joint meeting or in separate ones (it has no number) | Acuerdo de 20 de noviembre de 2025 → `es:mesas-a.2025.11-20.boe-a-2025-24253` | the journal's records of the Estatuto del Personal de las Cortes Generales and of each change of it (`registers/cortes-mesas-acuerdos/`) |
+| `tgss-res` | Resolución of the Tesorería General de la Seguridad Social (it has no number) | Resolución de 26 de junio de 2008 → `es:tgss-res.2008.06-26.boe-a-2008-11331` | the journal's record (`registers/acts-with-no-number/`) |
+| `inss-res` | Resolución of the Instituto Nacional de la Seguridad Social (it has no number) | Resolución de 5 de marzo de 2024 → `es:inss-res.2024.03-05.boe-a-2024-4781` | the journal's record (`registers/acts-with-no-number/`) |
+| `ism-res` | Resolución of the Instituto Social de la Marina (it has no number) | Resolución de 15 de junio de 2026 → `es:ism-res.2026.06-15.boe-a-2026-13371` | the journal's record (`registers/acts-with-no-number/`) |
+| `imserso-res` | Resolución of the Instituto de Mayores y Servicios Sociales (it has no number) | Resolución de 21 de mayo de 2009 → `es:imserso-res.2009.05-21.boe-a-2009-9385` | the journal's record (`registers/acts-with-no-number/`) |
+| `ingesa-res` | Resolución of the Instituto Nacional de Gestión Sanitaria (it has no number) | Resolución de 1 de marzo de 2006 → `es:ingesa-res.2006.03-01.boe-a-2006-4590` | the journal's record (`registers/acts-with-no-number/`) |
+| `delgob-res` | Resolución of a Delegación del Gobierno, the office of the Delegado del Gobierno in an Autonomous Community or City (it has no number; staff acts too) | Resolución de 19 de mayo de 2026 → `es:delgob-res.2026.05-19.boe-a-2026-12016` | the journal's record (`registers/acts-with-no-number/`) and its search (`registers/delegaciones-del-gobierno/`) |
 
 Each example is an act that a Spanish text held prints by that name. The judicial council's Reglamento is printed so
 in the State journal's record of the Acuerdo that approves it. The securities commission's own yearly report prints
-the Carta Circular so.
+the Carta Circular so, and its own list of its guides the Guía Técnica. The preamble of Real Decreto-ley 3/2020 prints
+the Dictamen so, and the tax agency's own answers the accounting institute's Resolución.
 
 Each citation above gives the number first and the year second. Like every numbered key, the key puts the year second,
 right after the kind. In the key of an Orden (`o`), the ministry's letters and the number are written together, with
@@ -52,7 +66,143 @@ thirteen kinds: `dl`, `d`, `dgt-res`, `bde-cir` (three records), `cnmv-cir` (two
 its key. The others are read from: the table of types of Spain's ELI and the texts held that cite them (`lo`, `l`,
 `rdl`, `rdlg`, `rd`, `o`); the rulings (`dgt-cv`, `registers/dgt-consultas-numbers/`); the bodies' own copies
 (`def-om`, `aeat-ni-ga`, `registers/numbered-by-a-body/`); the commission's yearly reports (`cnmv-cc`,
-`registers/cnmv-cartas-circulares/`).
+`registers/cnmv-cartas-circulares/`); the commission's own list of its guides (`cnmv-gt`,
+`registers/cnmv-guias-tecnicas/`); the journal's database of the Consejo de Estado's dictámenes (`ce-dic`,
+`registers/consejo-de-estado-dictamenes/`); the journal's records of acts with no number (`icac-res`, `tgss-res`,
+`inss-res`, `ism-res`, `imserso-res`, `ingesa-res`, `delgob-res`, `registers/acts-with-no-number/`); the journal's list of the reforms of each chamber's Reglamento and its records of them
+(`congreso-reg`, `senado-reg`, `registers/cortes-reglamentos/`); the journal's records of 2022 whose title names the
+Consejo de Ministros (`cm-a`, `registers/consejo-de-ministros-acuerdos/`); the journal's records of the Estatuto del
+Personal de las Cortes Generales and of each change of it (`mesas-a`, `registers/cortes-mesas-acuerdos/`).
+
+Some bodies give out acts of one rank with no number. Each such body has a kind of its own, and a key of that kind is
+made by LEXPIN-4-08: `id` is the act's month and day, and `extra` is the identifier that the journal's own record gives
+the act, in small letters. The record prints it: «<identificador>BOE-A-2021-2155</identificador>», with the day
+«<fecha_disposicion>20210210</fecha_disposicion>» and no official number («<numero_oficial/>»). So the «Resolución de
+10 de febrero de 2021, del Instituto de Contabilidad y Auditoría de Cuentas», by which the institute gives binding
+accounting rules, is `es:icac-res.2021.02-10.boe-a-2021-2155` ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)).
+The tax agency's own answers cite it: «La Resolución de 10 de febrero de 2021 del ICAC». The Tesorería General de la
+Seguridad Social gives its general acts by Resolución too, with no number. Its «Resolución de 26 de junio de 2008», on
+deferring the contributions of firms of road transport, is `es:tgss-res.2008.06-26.boe-a-2008-11331`. A ruling of the
+Dirección General de Tributos cites it (V1612-09). The journal's collection of consolidated acts holds five acts whose
+title names the Tesorería right after the day: each is a Resolución with no number. So does the Instituto Nacional de
+la Seguridad Social: the collection holds three acts whose title names it right after the day, each a Resolución with
+no number, and its «Resolución de 5 de marzo de 2024» is `es:inss-res.2024.03-05.boe-a-2024-4781`. The rulings of the
+Dirección General de Tributos cite many a «Resolución del Instituto Nacional de la Seguridad Social» on one person's
+benefit; such a decision has no record of the journal, so it has no key. The Instituto Social de la Marina, the same:
+the collection holds ten acts whose title names it right after the day, each a Resolución with no number, and its
+«Resolución de 15 de junio de 2026» is `es:ism-res.2026.06-15.boe-a-2026-13371`. Two of the ten were made on one day,
+15 December 2025; the journal's identifier keeps their keys apart (`es:ism-res.2025.12-15.boe-a-2025-27207`,
+`es:ism-res.2025.12-15.boe-a-2025-27208`). The «ism» of the kind is the institute; the letters ISM in «Orden
+ISM/1178/2020» are a ministry's, inside the Orden's number (`es:o.2020.ism1178`). The Instituto de Mayores y Servicios
+Sociales gives its acts by Resolución with no number too: its «Resolución de 21 de mayo de 2009», which the Ley 22/2009
+cites, is `es:imserso-res.2009.05-21.boe-a-2009-9385`. The collection holds none of its Resoluciones: the three acts
+there that name it are a Real Decreto and two Órdenes. The Instituto Nacional de Gestión Sanitaria, the same: its
+«Resolución de 1 de marzo de 2006», on the prices of the health services it buys, is
+`es:ingesa-res.2006.03-01.boe-a-2006-4590`. A ruling of the Dirección General de Tributos cites it (V0838-17: the 14,13
+euros a month for home oxygen therapy, which the record prints). The collection holds none of its Resoluciones either:
+the four acts there that name it are two Reales Decretos and two Órdenes.
+
+The census of Spain's bodies (`../lexpin-bodies.md`) has one row for the Delegado del Gobierno, whom the Constitution
+names in each Comunidad Autónoma (artículo 154). The acts name the Delegado's office, the Delegación del Gobierno, and
+the kind follows the acts: `delgob-res` holds every Resolución of such an office, staff acts included, with no number.
+«Resolución de 19 de mayo de 2026, de la Delegación del Gobierno en Aragón» is
+`es:delgob-res.2026.05-19.boe-a-2026-12016`. One kind serves the offices of the 19 places (the 17 Autonomous
+Communities, Ceuta and Melilla), and the key does not name the place: the journal's identifier keeps each key apart.
+An office prints its place in more than one form («en Aragón», «en la Comunidad Autónoma de Aragón»), so the rule
+reads a closed list of the forms held in the journal's titles: 19 places, 43 forms, the journal's typos too
+(«Castilla-Mancha»; the list is below). A place in any other form gives no key, never a guess: «en Toledo» and «en
+Valencia» name one province of a larger Community, which has its own Subdelegación. No key either for the Government's
+Delegaciones «en» a company or a board (CAMPSA, Telefónica, the toll-road companies), for the Subdelegaciones in the
+provinces, or for the Delegaciones «para» and «contra» a matter (the Plan Nacional sobre Drogas, the violence against
+women). The journal's search for each, as served, is in [`es/registers/delegaciones-del-gobierno/`](../evidence.md#e-es-registers-delegaciones-del-gobierno).
+A kind of acts with no number never holds a numbered act of the same body and rank. The Dirección General de
+Tributos's Resoluciones with no number have no kind, so the keys of its numbered ones (`dgt-res`) stay as they are.
+
+The places and their forms, each as a title prints it after «Delegación del Gobierno en»:
+
+| Place | Forms |
+| --- | --- |
+| Andalucía | «Andalucía», «la Comunidad Autónoma de Andalucía» |
+| Aragón | «Aragón», «la Comunidad Autónoma de Aragón» |
+| Principado de Asturias | «Asturias», «la Comunidad Autónoma del Principado de Asturias» |
+| Illes Balears | «Illes Balears», «las Illes Balears», «la Comunidad Autónoma de las Illes Balears» |
+| Canarias | «Canarias», «la Comunidad Autónoma de Canarias» |
+| Cantabria | «Cantabria», «la Comunidad Autónoma de Cantabria» |
+| Castilla y León | «Castilla y León», «Castilla-León», «la Comunidad de Castilla y León», «la Comunidad Autónoma de Castilla y León» |
+| Castilla-La Mancha | «Castilla-La Mancha», «Castilla-Mancha», «la Comunidad Autónoma de Castilla-La Mancha» |
+| Cataluña | «Cataluña», «la Comunidad Autónoma de Cataluña» |
+| Comunitat Valenciana | «la Comunitat Valenciana», «la Comunidad Valenciana», «la Comunidad Autónoma Valenciana» |
+| Extremadura | «Extremadura», «la Comunidad Autónoma de Extremadura», «la Comunidad Autónoma Extremadura» |
+| Galicia | «Galicia», «la Comunidad Autónoma de Galicia» |
+| Comunidad de Madrid | «Madrid», «la Comunidad de Madrid», «la Comunidad Autónoma de Madrid» |
+| Región de Murcia | «la Comunidad Autónoma de la Región de Murcia» |
+| Comunidad Foral de Navarra | «Navarra» |
+| País Vasco | «el País Vasco», «la Comunidad Autónoma del País Vasco» |
+| La Rioja | «La Rioja», «la Comunidad Autónoma de La Rioja» |
+| Ceuta | «Ceuta», «la Ciudad de Ceuta» |
+| Melilla | «Melilla», «la Ciudad de Melilla» |
+
+Each chamber of the Cortes Generales makes its own Reglamento and reforms it («Las Cámaras establecen sus propios
+Reglamentos», Constitución, artículo 72.1), with no number. The journal prints each reform as a «Reglamento» of the
+«Cortes Generales», and the title names the chamber's Reglamento. Two reforms of one chamber can share a day, and even a
+title: «Reforma del Reglamento del Congreso de los Diputados de 10 de febrero de 1982.» is the title of BOE-A-2025-15843
+and of BOE-A-2025-15844, both of 22 July 2025. So a key is made as above: `es:congreso-reg.2025.07-22.boe-a-2025-15843`.
+The Congreso's Reglamento in force is printed by a «Resolución de 24 de febrero de 1982 por la que se ordena la
+publicación ... del nuevo Reglamento del Congreso de los Diputados»; its day is the Reglamento's own, which the record's
+text prints («Palacio del Congreso de los Diputados, 10 de febrero de 1982»): `es:congreso-reg.1982.02-10.boe-a-1982-5196`.
+The Senado's is its «Texto refundido» of 3 May 1994: `es:senado-reg.1994.05-03.boe-a-1994-10830`. The journal lists 21
+reforms of the Congreso's and 28 of the Senado's, and each of the 51 records gives a key of its own.
+
+The two chambers also regulate together the Estatuto del Personal de las Cortes Generales: «de común acuerdo»
+(Constitución, artículo 72.1). Their Mesas reach that agreement, nearly always in one joint meeting, and give it no
+number: «las Mesas del Congreso de los Diputados y del Senado, en su reunión conjunta del día 20 de noviembre de 2025,
+han aprobado el siguiente: ESTATUTO DEL PERSONAL DE LAS CORTES GENERALES». The journal prints 16 of its 20 records of
+the Estatuto and of its changes as an «Acuerdo» of the «Cortes Generales», and four as a «Resolución» of them. So a
+key is made as above, with the day of the act that makes the text final: `es:mesas-a.2025.11-20.boe-a-2025-24253`. The
+Estatuto of 2006 is `es:mesas-a.2006.03-27.boe-a-2006-6086`. An Acuerdo printed in a later year keeps its own day: the
+Acuerdo of 21 November 1985 that BOE-A-1986-6441 prints is `es:mesas-a.1985.11-21.boe-a-1986-6441`. So does one that a
+Resolución makes public: the «Resolución de 31 de diciembre de 1996 por la que se hace público el Acuerdo de 19 de
+diciembre de 1996, adoptado por las Mesas del Congreso de los Diputados y del Senado» is
+`es:mesas-a.1996.12-19.boe-a-1997-2162`. In 2016 the Mesas agreed a change in separate meetings: «la Mesa del Senado,
+en su reunión de 26 de abril de 2016; la Mesa del Congreso de los Diputados, en su reunión de 27 de abril de 2016, y
+la de su Diputación Permanente, en su reunión de 10 de mayo de 2016». The two Presidents published it by a joint
+Resolución. That is the same common agreement, and the last meeting makes the text final:
+`es:mesas-a.2016.05-10.boe-a-2016-5272`. The journal holds 20 records of the Estatuto and of its changes, from 1983 to
+2025, and each gives a key of its own; each day is printed in a text of the line. One Mesa's Acuerdo is another body's
+and gives no key («Acuerdo de 21 de diciembre de 2021, de la Mesa del Congreso de los Diputados»). Nor does a
+correction of errors, nor a «Reglamento» that the Mesas approve (another rank: the Defensor del Pueblo's,
+BOE-A-1983-10613).
+
+The Constitution also asks for a Reglamento de las Cortes Generales for the joint sittings of the two chambers
+(artículo 72.2), and it has no kind. The texts held name it only as the rule to follow: «se estará a lo dispuesto en
+el Reglamento de las Cortes Generales a que se refiere el artículo 72 de la Constitución», in the Senado's Reglamento
+and in the Congreso's reform of 22 July 2025 (BOE-A-2025-15844). The journal's record of the Congreso's Reglamento
+prints the same words with a slip («s estará»). Searched: the State journal's collection of consolidated acts has no
+act of that title (the same search finds the Senado's Reglamento), and the index of the journal's Código Parlamentario
+(Normativa estatal) lists none ([`es/registers/cortes-generales-reglamento/`](../evidence.md#e-es-registers-cortes-generales-reglamento)). A search with no
+result does not show that the Reglamento was never made, and no official text held says so. The Senado's own pages
+could not be read. On 18 December 2026 the editor printed the Congreso's page of the article
+(`constitucion.congreso.es`) and read it; the prints are not kept. The page gives the article's text and a link to a
+comment, and the comment was not printed. The Congreso's print of the whole Constitution gives artículo 72.2 with no
+note. So the Cortes Generales still have a kind for some of their documents only.
+
+The Consejo de Ministros decides by Acuerdo, with no number: «Acuerdos del Consejo de Ministros, las decisiones de
+dicho órgano colegiado que no deban adoptar la forma de Real Decreto» (Ley 50/1997, del Gobierno, artículo 24.1 d)).
+In 2022 the journal has no record of an Acuerdo of its own: every title of its summaries of that year was read
+(66,002), and each of the 102 records of acts (`BOE-A-`) whose title names the Consejo de Ministros. It prints each
+inside a Resolución or an Orden «por la que se publica el Acuerdo del Consejo de Ministros de <day>», and it names the
+Acuerdo by that record: «Véase la Resolución de 27 de junio de 2022, por la que se publica el Acuerdo del Consejo de
+Ministros de 21 de junio de 2022, ... Ref. BOE-A-2022-10809». So the key of an Acuerdo is the Acuerdo's own day and
+the identifier of the record that prints it: `es:cm-a.2022.06-21.boe-a-2022-10809`. The year is the Acuerdo's own,
+also when the record is of the next year: the Acuerdo of 7 December 2021 that BOE-A-2022-2 prints is
+`es:cm-a.2021.12-07.boe-a-2022-2`. The record keeps its own key, if it has one: Orden PRE/1230/2009 prints the Acuerdo
+of 8 May 2009, which is `es:cm-a.2009.05-08.boe-a-2009-8327`. The Orden and the Acuerdo are two acts with one record,
+and their keys differ by kind: the Orden is `es:o.2009.pre1230` (the record's ELI ends in «/o/2009/05/18/pre1230»). In
+2022 the journal printed 82 Acuerdos so, made on 32 days, one in each record, and two of one day can share their whole
+title (BOE-A-2022-22087 and BOE-A-2022-22091, two debts of the Región de Murcia). If the journal prints one Acuerdo
+twice, in a second record or in a correction, its key names the record of its first print; in 2022 none was printed
+twice. A title that prints no day of the Acuerdo gives no key, and neither does a correction. An Acuerdo that the
+journal never prints has no key.
 
 The body of an act is the one that its title names right after the day («Circular 3/2011, de 10 de noviembre, de la
 Comisión Nacional de Energía»). When the title names none there, the body is the record's department. The record's
@@ -112,7 +262,25 @@ A ruling cites the «Carta Circular 13/1998, de 28 de diciembre» of the two bod
 as the commission's, as the commission's Carta Circular 3/1999 made known an agreement of the same two bodies:
 `es:cnmv-cc.1998.13`.
 
-Navarra and the 16 other Autonomous Communities each have a jurisdiction of their own (`es-nc`, `es-ct`). Their kinds,
+The commission also makes technical guides («La CNMV podrá elaborar guías técnicas», Ley 6/2023). It lists them on its
+own site under a heading for each year ([`es/registers/cnmv-guias-tecnicas/`](../evidence.md#e-es-registers-cnmv-guias-tecnicas)): «Guías Técnicas
+publicadas en el año 2017», then «Guía Técnica 1/2017» to «Guía Técnica 4/2017». In each year the numbers run from 1
+with no gap: 17 guides from 2016 to 2026. The guide prints its own number: «GUÍA TÉCNICA 1/2026 SOBRE EL CONTROL
+INTERNO EN LA GESTIÓN DE VEHÍCULOS CERRADOS». The kind is `cnmv-gt`, apart from the commission's Circulares and Cartas
+Circulares: «Guía Técnica 4/2017» is `es:cnmv-gt.2017.4`.
+
+The Consejo de Estado, the Government's highest advisory body, numbers its dictámenes by case and year. The preamble
+of Real Decreto-ley 3/2020 cites one: «siguiendo la doctrina del Consejo de Estado, Dictamen 1209/2006». The Boletín
+Oficial del Estado keeps a database of the Consejo's dictámenes, one record for each
+([`es/registers/consejo-de-estado-dictamenes/`](../evidence.md#e-es-registers-consejo-de-estado-dictamenes)). The record of that one prints «Número de
+expediente: 1209/2006 (ECONOMÍA Y HACIENDA) Referencia: 1209/2006», and the Consejo's Pleno gave it. The number is the
+case's («Número de expediente»), and the database names each dictamen by the year and number alone, the Pleno's and
+the Comisión Permanente's alike: `CE-D-2006-1209` (the Pleno), `CE-D-2006-2424` (the Comisión Permanente). The year is
+the case's: the Comisión Permanente's dictamen was approved on 8 February 2007, and its number and the database's
+identifier (`CE-D-2006-2424`) keep 2006. The kind is `ce-dic`, and the cite is `es:ce-dic.2006.1209`.
+
+Navarra and the 16 other Autonomous Communities, the three Historical Territories of the Basque Country and the
+Autonomous City of Melilla each have a jurisdiction of their own (`es-nc`, `es-ct`, `es-bi`, `es-ml`). Their kinds,
 and the rule for their keys, are in the register of Spain's Autonomous Communities (`lexpin-register-es-regions.md`).
 
 Spain's own list of its types of act is the table of types of Spain's ELI, the identifier that the State gives each
@@ -418,3 +586,15 @@ Worked examples:
 | v0 working draft | 14 December 2026 | Three rulings of LexPin's editor, for Spain. A disposición has its kind, `dsp`, and its label keeps the word of its series: «Disposición adicional sexta» is `dsp_adicional-sexta`. A párrafo is written before a letra only where two or more párrafos of one place each print a list from a): the Reglamento's artículo 26 bis, apartado Dos, número 2 is the example, and its artículo 74, apartado 1 is not such a place. A consolidated text of the Boletín Oficial del Estado takes the day its page states, not the date of the last act it holds: Ley 37/1992 is `2026-11-25`, and the parts in force from 1 January 2027 are `2027-01-01`. Two worked examples. |
 | v0 working draft | 15 December 2026 | Two codes have their row: the Reglamento of invoicing (`es:rof`, Real Decreto 1619/2012) and the Reglamento of the invoicing software (`es:rrsif`, Real Decreto 1007/2023). The rulings' count names neither, so each key is the short name the tax administration's own texts print. |
 | v0 working draft | 15 December 2026 | The example of artículo 84 of Ley 37/1992 names its apartado as the act prints it, «Uno», with a capital. |
+| v0 working draft | 17 December 2026 | The kind `ce-dic`: the dictámenes of the Consejo de Estado, numbered by case and year, the Pleno's and the Comisión Permanente's alike (the database names each by its year and number alone). They are read from the Boletín Oficial del Estado's database of them, whose identifier keeps the year of the case («CE-D-2006-2424», approved in 2007). The preamble of Real Decreto-ley 3/2020 cites «Dictamen 1209/2006»: `es:ce-dic.2006.1209`. In the census of Spain's bodies, the Consejo de Estado is done. |
+| v0 working draft | 17 December 2026 | The kind `cnmv-gt`: the Guías Técnicas of the Comisión Nacional del Mercado de Valores, numbered by year from 1. They are read from the commission's own list of them, a heading for each year: 17 guides from 2016 to 2026, with no gap in a year. «Guía Técnica 4/2017» is `es:cnmv-gt.2017.4`. In the census of Spain's bodies, the commission is done. |
+| v0 working draft | 17 December 2026 | Acts with no number (LEXPIN-4-08): the kind `icac-res`, the Resoluciones of the Instituto de Contabilidad y Auditoría de Cuentas, by which it gives binding accounting rules. A key is the act's year, its month and day, and the identifier of the journal's record in small letters: `es:icac-res.2021.02-10.boe-a-2021-2155`, read from that record. A kind of acts with no number never holds a numbered act. In the census of Spain's bodies, the institute is done. |
+| v0 working draft | 17 December 2026 | The kinds `congreso-reg` and `senado-reg`: each chamber's Reglamento and every reform of it, which have no number. A key is the day and the identifier of the journal's record (two reforms of the Congreso of 22 July 2025 share their title): `es:congreso-reg.2025.07-22.boe-a-2025-15843`. The Congreso's Reglamento in force has its own day, 10 February 1982, which its record's text prints. The Cortes Generales still have a kind for some of their documents only: the Acuerdo of the two Mesas that approves the Estatuto del Personal has none yet. |
+| v0 working draft | 17 December 2026 | The kind `cm-a`, the Acuerdos of the Consejo de Ministros, which have no number. The journal prints each inside a Resolución or an Orden, and a key is the Acuerdo's own day and the identifier of that record: `es:cm-a.2022.06-21.boe-a-2022-10809`. Read from every record of 2022 whose title names the Council (82 Acuerdos, 82 keys). In the census of Spain's bodies, the Gobierno is done. |
+| v0 working draft | 17 December 2026 | The kind `mesas-a`: the common agreement of the Mesas del Congreso de los Diputados y del Senado, by which they regulate the Estatuto del Personal de las Cortes Generales (Constitución, artículo 72.1), with no number. A key is the day of the act that makes the text final and the identifier of the journal's record: `es:mesas-a.2025.11-20.boe-a-2025-24253`. The change of 2016, agreed in separate meetings, has the day of the last of them: `es:mesas-a.2016.05-10.boe-a-2016-5272`. Read from the journal's 20 records of the Estatuto and of its changes, 1983 to 2025. The Cortes Generales still have a kind for some of their documents only: the Reglamento de las Cortes Generales has none. Its searches are held: the journal's collection and its parliamentary code hold no such act, and no official text held says it was never made. |
+| v0 working draft | 18 December 2026 | The kind `tgss-res`, the Resoluciones of the Tesorería General de la Seguridad Social, which have no number (LEXPIN-4-08): the day and the journal's identifier, as `icac-res`. Read from the journal's record of the «Resolución de 26 de junio de 2008», which a ruling of the Dirección General de Tributos cites; the journal's collection holds five acts whose title names the Tesorería after the day, each a Resolución with no number ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)). |
+| v0 working draft | 18 December 2026 | The kind `inss-res`, the Resoluciones of the Instituto Nacional de la Seguridad Social, which have no number (LEXPIN-4-08), as `tgss-res`. Read from the journal's record of the «Resolución de 5 de marzo de 2024»; the journal's collection holds three acts whose title names the institute after the day, each a Resolución with no number ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)). |
+| v0 working draft | 18 December 2026 | The kind `ism-res`, the Resoluciones of the Instituto Social de la Marina, which have no number (LEXPIN-4-08), as `tgss-res`. Read from the journal's record of the «Resolución de 15 de junio de 2026»; the journal's collection holds ten acts whose title names the institute after the day, each a Resolución with no number, two of them of one day ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)). |
+| v0 working draft | 18 December 2026 | The kind `imserso-res`, the Resoluciones of the Instituto de Mayores y Servicios Sociales, which have no number (LEXPIN-4-08), as `tgss-res`. Read from the journal's record of the «Resolución de 21 de mayo de 2009», which the Ley 22/2009 cites ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)). |
+| v0 working draft | 18 December 2026 | The kind `ingesa-res`, the Resoluciones of the Instituto Nacional de Gestión Sanitaria, which have no number (LEXPIN-4-08), as `tgss-res`. Read from the journal's record of the «Resolución de 1 de marzo de 2006», which a ruling of the Dirección General de Tributos cites ([`es/registers/acts-with-no-number/`](../evidence.md#e-es-registers-acts-with-no-number)). |
+| v0 working draft | 18 December 2026 | The kind `delgob-res`, the Resoluciones of the Delegaciones del Gobierno, which have no number (LEXPIN-4-08), one kind for the offices of the 19 places: a closed list of 43 forms of the places, each with a held title; any other form gives no key. Read from the journal's record of the «Resolución de 19 de mayo de 2026» and four answers of its search ([`es/registers/delegaciones-del-gobierno/`](../evidence.md#e-es-registers-delegaciones-del-gobierno)). |
