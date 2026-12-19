@@ -36,7 +36,7 @@ issue (`CONTRIBUTING.md`).
 | `dk` Denmark | yes | - | - | - | - | - | - | - | 1 of 8 | no |
 | `ee` Estonia | - | - | - | - | - | - | - | - | 0 of 8 | no |
 | `fi` Finland | - | - | - | - | - | - | - | - | 0 of 8 | no |
-| `fr` France | yes | yes | 18 | 1 open | 40 | `fr` | yes | - | 6 of 8 | no |
+| `fr` France | yes | yes | 23 | 1 open | 40 | `fr` | yes | - | 6 of 8 | no |
 | `de` Germany | yes | yes | 6 | 3 open | 1 | `de` | yes | - | 6 of 8 | no |
 | `gr` Greece | yes | - | - | - | - | - | - | - | 1 of 8 | no |
 | `hu` Hungary | - | - | - | - | - | - | - | - | 0 of 8 | no |

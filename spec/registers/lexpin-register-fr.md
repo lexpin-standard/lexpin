@@ -40,6 +40,11 @@ gives each text it publishes. A kind is the sort that this record gives, in smal
 | `acpr-decision` | none: a number of the Autorité de contrôle prudentiel et de résolution | «Décision n° 2024-C-10 du 4 mars 2024» → `fr:acpr-decision.2024.c-10` |
 | `acpr-recommandation` | none: a number of the Autorité de contrôle prudentiel et de résolution | «Recommandation 2024-R-03» → `fr:acpr-recommandation.2024.3` |
 | `acpr-position` | none: a number of the Autorité de contrôle prudentiel et de résolution | «Position 2024-P-01» → `fr:acpr-position.2024.1` |
+| `bdf-arrete` | none: a number of the Banque de France | «ARRÊTÉ N° A – 2026 – 03 DU CONSEIL GÉNÉRAL» → `fr:bdf-arrete.2026.3` |
+| `bdf-decision-reglementaire` | none: a number of the Banque de France | «D.R. n° 2019-30» → `fr:bdf-decision-reglementaire.2019.30` |
+| `bdf-circulaire` | none: a number of the Banque de France | «CIRCULAIRE 2026-11» → `fr:bdf-circulaire.2026.11` |
+| `bdf-decision` | none: a number of the Banque de France | «Décision n° 2026-10 du 20 novembre 2026» → `fr:bdf-decision.2026.10` |
+| `acoss-lettre-circulaire` | none: a number of the Agence centrale des organismes de sécurité sociale | «LETTRE CIRCULAIRE N° 2002-037» → `fr:acoss-lettre-circulaire.2002.37` |
 
 In a row whose kind is a sort, each example is an act whose record is held. The records are in
 [`fr/registers/act-kinds/legi-kind-records-2026-11-08.json`](../evidence.md#e-fr-registers-act-kinds-legi-kind-records-2026-11-08-json), made from the DILA's open-data dump of
@@ -283,6 +288,96 @@ in the table of kinds:
   n° 2008-05» prints «La Commission bancaire,». They have no kind yet, as the ACAM's decisions.
 - `acpr-pages.json` holds each title up to the words that name whom an act is against («à l'égard de», «à
   l'encontre de»), because a sanction or a police measure can name a person.
+
+The Banque de France publishes its acts in its own list, the Registre officiel: «Registre électronique officiel des
+arrêtés, décisions et autres textes pris par les autorités de la Banque de France». It prints seven sub-collections:
+«Adjudications Arrêtés du Conseil général Circulaires Décisions Décisions du Gouverneur prises dans le cadre du SEBC
+Décisions réglementaires Délégations de pouvoirs et de signature». Four of them number their acts by year, and the count
+starts again each year. The four share their numbers: 2023-01 is an arrêté, a décision réglementaire, a circulaire and
+an SEBC decision, and 99 numbers of the Registre are in two series or more. So each series has its kind, read from the
+heading's words and never from the number. There are four kinds in the table of kinds:
+
+- `bdf-arrete`: the arrêtés of the conseil général, which «délibère des statuts du personnel» (article L142-2 of the
+  Code monétaire et financier). «ARRÊTÉ N° A – 2026 – 03 DU CONSEIL GÉNÉRAL DU 16 JUIN 2026» is `fr:bdf-arrete.2026.3`.
+- `bdf-decision-reglementaire`: the décisions réglementaires of the governor or of the secrétaire général. «DÉCISION DU
+  GOUVERNEUR D.R. n° 2019-30 du 31 décembre 2019» is `fr:bdf-decision-reglementaire.2019.30`. Before 2008 the D.R. had
+  one count with no year: «DR n° 2267 … du 23 novembre 2007» cites «décision réglementaire n° 2240 du 16 juillet
+  2007». Such a number takes the year of its day, as the AMF's decisions do: `fr:bdf-decision-reglementaire.2007.2267`.
+- `bdf-circulaire`: «CIRCULAIRE 2026-11», «Circulaire C-2026-11» on the Registre's page, is `fr:bdf-circulaire.2026.11`.
+- `bdf-decision`: the governor's decisions in the frame of the SEBC. The governor «adopte les mesures nécessaires pour
+  transposer et mettre en œuvre les orientations, décisions et tout autre acte juridique de la Banque centrale
+  européenne» (article L142-8). «Décision n° 2026-10 du 20 novembre 2026» is `fr:bdf-decision.2026.10`.
+- The year is the number's (LEXPIN-4-07). The Registre's titles print the number in many forms («A-2013-04»,
+  «Arrêté 2025-08», «ARRÊTÉ N° 2018 - 01», «Publication de la D-2023-01», «DR N° 2011- 22», «n° 2016-06»); each
+  pattern reads the forms its collection's titles print.
+- An act takes the number it prints. Two titles print the number of the page beside them: the page «Arrêté du Conseil
+  général A-2026-02 relatif à la prime de mission …» holds an act that prints «ARRÊTÉ N° A – 2026 – 03», and the page
+  «Publication de la D-2019-28 relative à l'organisation de la DDSA» an act that prints «D.R. n° 2019-30». Seven titles
+  print the number of the decision changed («Modification de la décision n° 2020-01 du 1er janvier 2020 …»), and their
+  acts print their own («Décision n° 2023-04 du 28 août 2023»). Two titles print no number, and their acts print D.R.
+  n° 2021-09 and n° 2021-10. One title prints «Décision n° 2013-01», and its act prints «DR n° 2013-01». For each of
+  these the list holds the act's own heading, read from its file.
+- Where a body prints one number on two acts, each takes its month and day as `extra`, and the key with no day names
+  neither. Two SEBC decisions print 2026-04: «Décision n° 2026-04 du 25 mars 2026 modifiant la décision n°2025-02 …»
+  and «Décision 2026-04 du 16 avril 2026 modifiant la décision 2021-01 …». They are `fr:bdf-decision.2026.4.03-25`
+  and `fr:bdf-decision.2026.4.04-16` (LEXPIN-4-05: a month and day may be the extra). The day alone would not do:
+  2026-01 to 2026-04 are all of 25 March. No later act of the Banque on the Registre (2026-05 to 2026-10, C-2026-11)
+  cites a decision n° 2026-04, so none numbers either of them another way.
+- The Registre on 19 December 2026: 3,704 pages. The four collections hold 385 pages with an act (128 arrêtés, 150
+  décisions réglementaires, 27 circulaires, 80 SEBC decisions). 382 get a key, and they give 378 keys: 125 arrêtés,
+  147 décisions réglementaires, 26 circulaires, 80 SEBC decisions. Three acts have more than one page, each page with
+  the act's day and subject: A-2010-01 and its «version consolidée», A-2012-03 (three pages, two of them «version
+  consolidée»), and C-2023-01, whose second file prints «Version consolidée au 1er novembre 2023». The key names the act, and no edition is made from them yet.
+- Three pages among the décisions réglementaires print a title «DR n° 2016-303», «DR n° 2015-336» and «DR n° 2015-337».
+  Their acts print «Décision n° 2016-303 du 26 juillet 2016 relative à la désignation des membres de la Commission de
+  réforme de la Banque de France», with no D.R., in a count that no D.R. reaches. They are of a series of their own,
+  whose other acts are not on the Registre: no kind yet.
+- The Journal officiel published nine decisions of the Banque (records of the sort DECISION whose NOR starts «BDF»).
+  Six are numbered, with a year of two digits, which is of the 1900s, as in any record of the State: «BANQUE DE FRANCE
+  Décision no 94-1 du 24 mars 1994 définissant le régime des réserves obligatoires en France métropolitaine» is
+  `fr:bdf-decision.1994.1`; the others are 94-2 to 94-5 and 97-2. They join `bdf-decision`; the key names no organ
+  that the text does not name. Three print no number, each naming the Banque's representative at the Institut
+  d'émission d'outre-mer (2012, 2022, 2023). They take the decree's form with no number: «Décision du 10 avril 2012
+  portant nomination du représentant de la Banque de France au conseil de surveillance de l'Institut d'émission
+  d'outre-mer» is `fr:bdf-decision.2012.04-10.bdfx1220798s`. None is a correction.
+- No kind yet (LEXPIN-5-08): the délégations de pouvoirs et de signature (3,181 pages, and 4 among the décisions
+  réglementaires; their titles name the Banque's staff, so the register counts them and holds none), the collection
+  «Décisions» (44 pages: lists, nominations, désignations, règlements intérieurs, norms; no title prints a number),
+  the two instructions of 10 January 1967 in the Journal officiel («DE LA BANQUE DE FRANCE PRISE EN APPLICATION DE LA
+  DECISION 6701»), with no number and no NOR, and an act of the Registre that prints no number. The Registre is the
+  body's own list, not the State's legal database, so the form with no number, made from a record's id (LEXPIN-4-08),
+  does not apply to it. The 90 adjudications are tables of the results of the State's bond auctions, not acts. The
+  Banque's recommandations (article L141-4) have no kind yet: the Registre holds none.
+- `registre-pages.json` holds no title of the délégations, and cuts a title that names a person at the name.
+
+The Agence centrale des organismes de sécurité sociale (the ACOSS) heads the network of the Urssaf, the bodies that
+collect the contributions. The code gives it the task «D'assurer l'application homogène des lois et des règlements
+relatifs aux cotisations et aux contributions de sécurité sociale recouvrées par les organismes de recouvrement»
+(article L225-1-1, 3° bis, of the Code de la sécurité sociale). It does so by its lettres circulaires to the network,
+numbered by year in one series; the count starts again each year. Its letters' page foot names it «Urssaf Caisse
+nationale - Acoss Etablissement public à caractère administratif»; the kind keeps the name the code gives it. There is
+one kind in the table of kinds:
+
+- `acoss-lettre-circulaire`: the number at the head of the letter's first page, the count with no leading zero.
+  «LETTRE CIRCULAIRE N° 2002-037» is `fr:acoss-lettre-circulaire.2002.37`, «LETTRE CIRCULAIRE N° 2004150»
+  `fr:acoss-lettre-circulaire.2004.150`, and «LETTRE CIRCULAIRE n° 1986-0000017» `fr:acoss-lettre-circulaire.1986.17`.
+  The heads print the number in other forms too: «LETTRE CIRCULAIRE VM LCIRC-2024-0000001», «LETTRE CIRCULAIRE -
+  1989-0000005», «LETTRE CIRCULAIRE OBJET : N° 2009-055», and once the number first, «n° 2017-0000019 LETTRE
+  CIRCULAIRE».
+- A later text of one number prints a stroke and its count: «ANNULE ET REMPLACE LA LETTRE CIRCULAIRE N°2001-124 DU
+  30/11/2001. LETTRE CIRCULAIRE N° 2001-124/1». The stroke is written as a hyphen (Annex A, step 9):
+  `fr:acoss-lettre-circulaire.2001.124-1`, and the first text keeps `fr:acoss-lettre-circulaire.2001.124`. A «LETTRE
+  CIRCULAIRE RECTIFICATIVE» keeps its own number.
+- One letter prints «LETTRE COLLECTIVE N° 2002-157». It is of the same series: no other text of 2002 prints 157, and
+  «ANNULE ET REMPLACE LA LETTRE COLLECTIVE N°2002-157. LETTRE CIRCULAIRE N° 2002-157/1» replaces it. It is
+  `fr:acoss-lettre-circulaire.2002.157`.
+- The editor saved 2,027 letters on 19 December 2026, as many as the Urssaf's own list counts («2 027 lettres
+  circulaires»), with the ten letters of the list's first page among them. They give 2,011 numbers; 16 numbers have two
+  texts, and 16 more letters are a later text whose first is not among them. Every letter prints its number at its
+  head, and each is the number its file name gives: the 2,027 keys are all different. 15 letters of 2012 and 2013 have
+  no text that pdftotext can read (a scan, or a font with no map to its letters): the number of those 15 was read by
+  OCR of the first page, and that text is held beside the PDFs, the tools and their versions named.
+- The held texts leave out the case handler that a letter names after «Affaire suivie par».
 
 Codes cited by a name:
 
@@ -664,3 +759,5 @@ oil products:
 | v0 working draft | 19 December 2026 | A correction of the Journal officiel («rectificatif») gives no key, for every kind: it corrects the published text of an act and is no act, so a reader cites the act by the act's own key, whose edition holds the corrected words. The sign is the DILA's mark «(rectificatif)» or «(rectificatifs)» in the title, not the NOR's last letter. Until now the record alone gave the correction of an act with no number a second key, with its own NOR. |
 | v0 working draft | 19 December 2026 | A kind of a body for the financial markets authority's decisions: `amf-decision`. The AMF numbers its decisions, its collège's and its president's, in one series that runs across the years, so the year is the decision's own day and the count its number («Décision n° 1081 du 21 septembre 2026» → `fr:amf-decision.2026.1081`); a decision with no number takes the decree's form with no number. Held against the 85 decisions the Journal officiel published. |
 | v0 working draft | 19 December 2026 | Four kinds of a body for the prudential supervision and resolution authority: `acpr-instruction`, `acpr-decision`, `acpr-recommandation`, `acpr-position`. The ACPR numbers each text by year with a letter for the series; a decision keeps its letter, as two decisions of a year can share a count («Décision n° 2024-C-10» → `fr:acpr-decision.2024.c-10`). An act takes the number its body gives it, on the act or in the body's own later act: the two decisions of 12 April 2010 are n° 2010-10 and n° 2010-11 by the ACPR's later decisions; no later act of the AMF numbers its 8. A police measure is a decision in the same series. Its commission des sanctions is outside version 0; the Commission bancaire's 48 instructions, as the ACAM's 11 decisions, have no kind yet. Held against the 87 decisions the Journal officiel published and the 722 numbered pages of the ACPR's own list (557 with a key). |
+| v0 working draft | 19 December 2026 | Four kinds of a body for the central bank: `bdf-arrete`, `bdf-decision-reglementaire`, `bdf-circulaire`, `bdf-decision`. Four series of the Banque de France's Registre officiel number their acts by year and share their numbers, so each has its kind, read from the heading's words. A D.R. of the count before 2008, with no year, takes the year of its day (`fr:bdf-decision-reglementaire.2007.2267`). Where a body prints one number on two acts, each takes its month and day as `extra`, and the key with no day names neither (`fr:bdf-decision.2026.4.03-25`, `fr:bdf-decision.2026.4.04-16`). An act takes the number it prints, where its page title gives another. The Journal officiel's decisions of 1994 to 1997 join `bdf-decision`; its three with no number take the decree's form with no number. The délégations, the «Décisions» collection, the instructions of 1967 and an act of the Registre with no number have no kind yet: the Registre is the body's own list, not the State's legal database. Held against the Registre's 3,704 pages (385 with an act, 378 keys) and the Journal officiel's nine decisions. |
+| v0 working draft | 19 December 2026 | A kind of a body for the national body of the Urssaf: `acoss-lettre-circulaire`. The ACOSS numbers its lettres circulaires by year in one series; the key is the number at the letter's head, the count with no leading zero (`fr:acoss-lettre-circulaire.2002.37`), and a later text of one number writes its stroke as a hyphen (`fr:acoss-lettre-circulaire.2001.124-1`). A «LETTRE CIRCULAIRE RECTIFICATIVE» keeps its number, and the one «LETTRE COLLECTIVE» is of the same series. Held against the 2,027 letters that the Urssaf's own list counts: every one prints its number, the one its file name gives; 15 were read by OCR. |
