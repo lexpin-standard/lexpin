@@ -15,7 +15,7 @@ towns and other local authorities are outside version 0 too, so their row never 
 This file is written from what exists: the lists on disk, the census of each jurisdiction and the register of
 LexPin. The editor makes it again from them, never by hand. To propose a change, open an issue (`CONTRIBUTING.md`).
 
-**Today: 23 of 28 censuses closed, 28 started. 200 of 942 bodies listed are done.**
+**Today: 23 of 28 censuses closed, 28 started. 205 of 942 bodies listed are done.**
 
 ## The areas
 
@@ -57,7 +57,7 @@ And **Other**: any further body whose documents a text on disk cites. Not needed
 | `dk` Denmark | 9 of 9 | 25 | 17 | 0 | 0 | 7 | 1 | 0 | no |
 | `ee` Estonia | 9 of 9 | 16 | 9 | 2 | 0 | 4 | 1 | 0 | no |
 | `fi` Finland | 9 of 9 | 26 | 16 | 0 | 0 | 9 | 1 | 0 | no |
-| `fr` France | 9 of 9 | 56 | 26 | 1 | 0 | 24 | 1 | 4 | no |
+| `fr` France | 9 of 9 | 56 | 21 | 1 | 1 | 24 | 1 | 8 | no |
 | `de` Germany | 9 of 9 | 76 | 61 | 0 | 2 | 12 | 1 | 0 | no |
 | `gr` Greece | 9 of 9 | 26 | 10 | 2 | 0 | 13 | 1 | 0 | no |
 | `hu` Hungary | 5 of 9 | 11 | 7 | 0 | 0 | 3 | 1 | 0 | no |
@@ -66,7 +66,7 @@ And **Other**: any further body whose documents a text on disk cites. Not needed
 | `lv` Latvia | 9 of 9 | 14 | 7 | 1 | 0 | 5 | 1 | 0 | no |
 | `lt` Lithuania | 7 of 9 | 17 | 5 | 4 | 0 | 7 | 1 | 0 | no |
 | `lu` Luxembourg | 9 of 9 | 34 | 21 | 0 | 0 | 12 | 1 | 0 | no |
-| `mt` Malta | 9 of 9 | 23 | 1 | 0 | 1 | 8 | 7 | 6 | no |
+| `mt` Malta | 9 of 9 | 23 | 0 | 0 | 1 | 8 | 7 | 7 | no |
 | `nl` Netherlands | 9 of 9 | 44 | 0 | 0 | 0 | 6 | 2 | 36 | **yes** |
 | `pl` Poland | 9 of 9 | 77 | 16 | 0 | 10 | 6 | 1 | 44 | no |
 | `pt` Portugal | 9 of 9 | 33 | 0 | 0 | 0 | 5 | 2 | 26 | **yes** |
@@ -594,16 +594,16 @@ The closed lists:
 | Courts | la Cour des comptes | the Court of Audit | Arrêt (no kind) | left to ECLI |
 | Courts | les chambres régionales et territoriales des comptes | the regional and territorial audit chambers, one row as the code names them | Arrêt (no kind) | left to ECLI |
 | Courts | la Cour d'appel financière | the Financial Court of Appeal | not named by a text on disk yet | left to ECLI |
-| Tax | la direction générale des finances publiques | the Directorate General of Public Finances (the tax administration) | Instruction (Bulletin officiel des finances publiques-impôts) (no kind, text held) | text on disk |
-| Tax | la direction générale des douanes et droits indirects | the Directorate General of Customs and Excise | Instruction (no kind) | listed |
+| Tax | la direction générale des finances publiques | the Directorate General of Public Finances (the tax administration) | Instruction (Bulletin officiel des finances publiques-impôts) (`fr:bofip-849`, named by a rule from an official list) | **done** |
+| Tax | la direction générale des douanes et droits indirects | the Directorate General of Customs and Excise | Instruction (Bulletin officiel des douanes) (`dgddi-bod`) | **done** |
 | Social security | la Caisse nationale de l'assurance maladie | the National Health Insurance Fund | not named by a text on disk yet | listed |
 | Social security | la Caisse nationale d'assurance vieillesse | the National Old-Age Insurance Fund | not named by a text on disk yet | listed |
-| Social security | la Caisse nationale des allocations familiales | the National Family Allowance Fund | not named by a text on disk yet | listed |
-| Social security | la Caisse nationale de solidarité pour l'autonomie | the National Solidarity Fund for Autonomy | not named by a text on disk yet | listed |
+| Social security | la Caisse nationale des allocations familiales | the National Family Allowance Fund | Instruction au réseau (`cnaf-instruction`) | **done** |
+| Social security | la Caisse nationale de solidarité pour l'autonomie | the National Solidarity Fund for Autonomy | Décision du directeur (`cnsa-decision`) | **done** |
 | Social security | l'Agence centrale des organismes de sécurité sociale | the Central Agency of Social Security Bodies (it heads the network of the Urssaf, which collect the contributions) | not named by a text on disk yet | listed |
-| Social security | les organismes locaux et régionaux | the local and regional social security bodies (the primary health insurance funds, the family allowance funds, the Urssaf, the regional pension funds): one row as the code names them | not named by a text on disk yet | listed |
+| Social security | les organismes locaux et régionaux | the local and regional social security bodies (the primary health insurance funds, the family allowance funds, the Urssaf, the regional pension funds): one row as the code names them. No kind yet. Each fund's règlement intérieur (L217-1) follows the State's model, annexed to the arrêté of 19 June 1947; LEGI holds the arrêtés that change the model (NOR SPSS9300551A, of 23 February 1993), not that arrêté itself. Each CAF publishes a règlement intérieur d'action sociale that prints no number; the CPAM, CARSAT, URSSAF and CGSS are not checked yet. Mayotte's fund is under the ordonnance n° 96-1122, not this code, so this row does not list it | Décision individuelle (not published by its body, outside version 0); Rescrit (not published by its body, outside version 0); Délégation de signature (no kind); Règlement intérieur d'action sociale (no kind, text held) | text on disk |
 | Central bank | la Banque de France | the Bank of France | Recommandation (no kind) | listed |
-| Securities | l'Autorité des marchés financiers | the Financial Markets Authority | Règlement général (no kind) | listed |
+| Securities | l'Autorité des marchés financiers | the Financial Markets Authority. Its commission des sanctions decides in one case, after a rapporteur and a hearing (art. L621-15); among its twelve members are two of the Conseil d'Etat and two of the Cour de cassation, and its president is one of them (art. L621-2); its decisions go to the courts on appeal (art. L621-30). So its decisions, and the agreements it homologates (art. L621-14-1), are decisions of a judicial nature by a body that is no court: outside version 0 (clause 1). Both are published | Règlement général (no kind); Instruction, position, recommandation (doctrine) (`amf-doc`); Décision (du collège ou du président) (`amf-decision`); Décision de la commission des sanctions (a decision of a judicial nature, outside version 0); Accord de composition administrative, homologué (a decision of a judicial nature, outside version 0) | kind for some |
 | Accounting | l'Autorité des normes comptables (ANC) | the Accounting Standards Authority. Its regulations take effect once the ministers approve them by arrêté and the Journal officiel publishes them (art. 4) | Règlement (`anc-reglement`); Avis (`anc-avis`) | **done** |
 | Local | les communes, les départements, les régions, les collectivités à statut particulier | the local authorities: the communes, the départements, the régions and the collectivités with a special status (Corsica among them): one row for all of them. Article 72 names them in one list and gives each the same power to make rules for its own tasks; no région makes law, so the régions are here and not regional rows | Délibération (no kind) | outside version 0 |
 | Other | l'Autorité de contrôle prudentiel et de résolution | the Prudential Supervision and Resolution Authority (banks and insurers) | not named by a text on disk yet | listed |
@@ -1061,7 +1061,7 @@ The closed lists:
 | Courts | Court of Criminal Appeal | the Court of Criminal Appeal | Judgment (no kind) | left to ECLI |
 | Courts | Court of Magistrates (Malta) | the Court of Magistrates for the Island of Malta, in civil and in criminal matters | Judgment (no kind) | left to ECLI |
 | Courts | Court of Magistrates (Gozo) | the Court of Magistrates for the Islands of Gozo and Comino, in civil and in criminal matters | Judgment (no kind) | left to ECLI |
-| Tax | Commissioner for Tax and Customs | the Commissioner for Tax and Customs, head of the Malta Tax and Customs Administration. The office was called the Commissioner for Revenue; the Act now reads every reference to it as one to the Commissioner for Tax and Customs | Guidelines (no kind) | listed |
+| Tax | Commissioner for Tax and Customs | the Commissioner for Tax and Customs, head of the Malta Tax and Customs Administration. The office was called the Commissioner for Revenue; the Act now reads every reference to it as one to the Commissioner for Tax and Customs | Guidelines (`cftc-gl`) | **done** |
 | Central bank | Central Bank of Malta | the Central Bank of Malta | Directive (`mt:cbm-directive-1`, a code cited by a name) | **done** |
 | Securities | Malta Financial Services Authority | the Malta Financial Services Authority, the supervisor of the financial markets, securities among them | Rules (`mt:mfsa-rule-4`, a code cited by a name); Guidelines (no kind) | kind for some |
 | Accounting | Accountancy Board | the Accountancy Board. It recommends; the Minister makes the regulations that define the accounting standards (article 8) | Directives (`mt:accountancy-board-directive-1`, a code cited by a name) | **done** |
@@ -1492,9 +1492,9 @@ The closed lists:
 | Regional | Gobierno Vasco (`es-pv`) | the Basque Government | Decreto Legislativo (`dlg`) | **done** |
 | Regional | Corts Valencianes (`es-vc`) | the Parliament of the Valencian Community | Ley (`l`) | **done** |
 | Regional | Consell (Generalitat) (`es-vc`) | the Government of the Valencian Community | Decreto-ley (`dl`); Decreto Legislativo (`dlg`) | **done** |
-| Regional | Asamblea de Ceuta (`es-ce`) | the Assembly of Ceuta. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (no kind) | listed |
+| Regional | Asamblea de Ceuta (`es-ce`) | the Assembly of Ceuta. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations. It also holds a town council's powers (its Statute, artículo 12.2), and the City's taxes are a town's (artículo 36): its Ordenanza, the ordenanzas fiscales among them, is an act of a municipality, outside version 0 (the register of Spain's regions) | Reglamento (no kind) | listed |
 | Regional | Consejo de Gobierno (Ceuta) (`es-ce`) | the Government of Ceuta. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (no kind) | listed |
-| Regional | Asamblea de Melilla (`es-ml`) | the Assembly of Melilla. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Reglamento (of the Asamblea; it has no number) (`reg`) | **done** |
+| Regional | Asamblea de Melilla (`es-ml`) | the Assembly of Melilla. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations. It also holds a town council's powers (its Statute, artículo 12.2), and the City's taxes are a town's (artículo 36): its Ordenanza, the ordenanzas fiscales among them, is an act of a municipality, outside version 0 (the register of Spain's regions) | Reglamento (of the Asamblea; it has no number) (`reg`) | **done** |
 | Regional | Consejo de Gobierno (Melilla) (`es-ml`) | the Government of Melilla. A city with a Statute of Autonomy and no power to make laws: its Statute gives it a power to make regulations | Decreto (of the President; one book for the City, by year) (`d`); Orden (of a Consejería or the Patronato de Turismo; each numbers its own, and the number prints no mark of its body) (no kind, text held); Resolución (of a Consejería or another body; one body's count goes from 704 down to 8 in 2026) (no kind); Decreto del Consejo de Gobierno (it has no number; the Council registers it in its book of Acuerdos) (`dcg`) | kind for some |
 | Regional | Juntas Generales (Territorio Histórico de Álava) (`es-vi`) | the General Assembly of Álava (Araba), a Historical Territory of the Basque Country | Norma Foral (`nf`) | **done** |
 | Regional | Diputación Foral (Territorio Histórico de Álava) (`es-vi`) | the Provincial Council of Álava (Araba), the Territory's government | Decreto Foral (of the Diputación Foral) (`df`); Decreto Normativo de Urgencia Fiscal (`dnuf`) | **done** |

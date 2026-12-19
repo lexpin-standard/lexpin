@@ -36,7 +36,7 @@ issue (`CONTRIBUTING.md`).
 | `dk` Denmark | yes | - | - | - | - | - | - | - | 1 of 8 | no |
 | `ee` Estonia | - | - | - | - | - | - | - | - | 0 of 8 | no |
 | `fi` Finland | - | - | - | - | - | - | - | - | 0 of 8 | no |
-| `fr` France | yes | yes | 9 | 1 open | 40 | `fr` | yes | - | 6 of 8 | no |
+| `fr` France | yes | yes | 14 | 1 open | 40 | `fr` | yes | - | 6 of 8 | no |
 | `de` Germany | yes | yes | 6 | 3 open | 1 | `de` | yes | - | 6 of 8 | no |
 | `gr` Greece | yes | - | - | - | - | - | - | - | 1 of 8 | no |
 | `hu` Hungary | - | - | - | - | - | - | - | - | 0 of 8 | no |
@@ -45,7 +45,7 @@ issue (`CONTRIBUTING.md`).
 | `lv` Latvia | yes | - | - | - | - | - | - | - | 1 of 8 | no |
 | `lt` Lithuania | - | - | - | - | - | - | - | - | 0 of 8 | no |
 | `lu` Luxembourg | - | - | - | - | - | - | - | - | 0 of 8 | no |
-| `mt` Malta | yes | yes | 2 | yes | 34 | `mt` (`en`: 24 acts) | yes | - | 7 of 8 | no |
+| `mt` Malta | yes | yes | 3 | yes | 34 | `mt` (`en`: 52 acts) | yes | - | 7 of 8 | no |
 | `nl` Netherlands | yes | yes | 10 | yes | 7 | `nl` | yes | yes | 8 of 8 | **yes** |
 | `pl` Poland | yes | yes | 54 | 4 open | 1 | `pl` | yes | - | 6 of 8 | no |
 | `pt` Portugal | yes | yes | 44 | yes | 86 | `pt` | yes | yes | 8 of 8 | **yes** |

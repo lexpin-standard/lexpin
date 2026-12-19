@@ -1,12 +1,13 @@
 # LexPin register: France (`fr`)
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 19 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for France
 
 LEXPIN-5-07: this file is the register of the acts of France. The jurisdiction is `fr`. A numbered act's key comes
 from its official number, by the rule below. An act with no number has a key by the rule of LEXPIN-4-08. A code cited
-by a name has a row. The default language is French (`fr`): a reference writes the labels that the French text prints
+by a name has a row. A document of the BOFiP has a name made by a rule from the number the DGFiP gives it (the section
+on the BOFiP). The default language is French (`fr`): a reference writes the labels that the French text prints
 (LEXPIN-4-12) and names no `lang`.
 
 France's own list of its acts is its law on what the Journal officiel publishes, article L221-9 of the Code des
@@ -30,11 +31,18 @@ gives each text it publishes. A kind is the sort that this record gives, in smal
 | `arrete` | `ARRETE` | none numbered: «Arrêté du 8 septembre 2025», NOR ECOR2524069A → `fr:arrete.2025.09-08.ecor2524069a` |
 | `anc-reglement` | none: a number of the Autorité des normes comptables | «Règlement N° 2025-03 du 4 avril 2025» → `fr:anc-reglement.2025.3` |
 | `anc-avis` | none: a number of the Autorité des normes comptables | «Avis n° 2026-02 du 6 mars 2026» → `fr:anc-avis.2026.2` |
+| `dgddi-bod` | none: a number of the Direction générale des douanes et droits indirects | «24-055 - Circulaire du 19 août 2024» → `fr:dgddi-bod.2024.55` |
+| `cnaf-instruction` | none: a number of the Caisse nationale des allocations familiales | «Numéro de l’instruction : C-2025-158» → `fr:cnaf-instruction.2025.158` |
+| `cnsa-decision` | none: a number of the Caisse nationale de solidarité pour l'autonomie | «Décision n° 2026-46 du 10 novembre 2026 du directeur de la Caisse nationale de solidarité pour l'autonomie» → `fr:cnsa-decision.2026.46` |
+| `amf-doc` | none: a number of the Autorité des marchés financiers | «Instruction DOC-2011-20» → `fr:amf-doc.2011.20` |
+| `amf-decision` | none: a number of the Autorité des marchés financiers | «Décision n° 1081 du 21 septembre 2026» → `fr:amf-decision.2026.1081` |
 
 In a row whose kind is a sort, each example is an act whose record is held. The records are in
 [`fr/registers/act-kinds/legi-kind-records-2026-11-08.json`](../evidence.md#e-fr-registers-act-kinds-legi-kind-records-2026-11-08-json), made from the DILA's open-data dump of
-LEGI of 8 November 2026. Each example of a body's number is a copy on the body's own site. The folder
-[`fr/registers/numbered-by-a-body/`](../evidence.md#e-fr-registers-numbered-by-a-body) keeps the page that prints its heading.
+LEGI of 8 November 2026. Each example of a body's number is a copy on the body's own site. The folders
+[`fr/registers/numbered-by-a-body/`](../evidence.md#e-fr-registers-numbered-by-a-body) (the ANC), [`fr/registers/cnaf-instructions/`](../evidence.md#e-fr-registers-cnaf-instructions)
+(the CNAF), [`fr/registers/cnsa-decisions/`](../evidence.md#e-fr-registers-cnsa-decisions) (the CNSA) and
+[`fr/registers/amf-doctrine/`](../evidence.md#e-fr-registers-amf-doctrine) (the AMF) keep the page that prints its heading.
 
 The key rule:
 
@@ -63,6 +71,25 @@ The key rule:
   dated after the last day of its kind's list, gives no key.
 - **A record's fault gives no key.** A number of another form («2024-») gives no key, and neither does an act with no
   number and no day, until the record is corrected.
+- **A correction of the Journal officiel gives no key.** A «rectificatif» corrects the published text of an act. It
+  is no act, for every kind. The Journal officiel publishes it as a text of its own, with a record of its own, the
+  act's sort, number and day, and most often the act's NOR with another last letter. A reader cites the act, by the
+  act's own key.
+  LEGI's consolidated text of the act carries the correction from the act's first day. The rectificatif of the «LOI
+  n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026» reads «au II de l'article 18, au
+  lieu de : « loi n° 2025-1403 du 30 décembre 2025 de finances pour 2026. », lire : « loi n° 2026-103 du 19 février
+  2026 de finances pour 2026. »», and LEGI's article 18, in force from 31 December 2025, reads the second. So the
+  act's edition holds the corrected words. The sign of a correction is the DILA's mark in the title,
+  «(rectificatif)» or «(rectificatifs)». In the JORF dump of 8 November 2026, 4 526 records carry the mark (4 501
+  «(rectificatif)», 25 «(rectificatifs)»). The NOR's last letter is no sign: 111 of them have a NOR whose last letter
+  is not «Z», and 2 have no NOR. The DILA's link from a correction to the text it corrects is no sign either: only
+  633 of the 4 526 carry it. The record alone does not show a correction: it would give the correction of a numbered
+  act the act's own key (965 such corrections), and the correction of an act with no number a second key, with its
+  own NOR (2 213 arrêtés and 436 decrees). So the key rule reads the mark. The records and the example are in
+  [`fr/registers/rectificatifs/`](../evidence.md#e-fr-registers-rectificatifs). The rule is the Journal officiel's: a body's own text that
+  corrects another and prints its own number is a document of that body, with its key (the Bulletin officiel des
+  douanes' «00-231 - Taxe générale sur les activités polluantes. décollages d’aéronefs (rectificatif)» is
+  `fr:dgddi-bod.2000.231`).
 
 The other administrative acts of article L221-9 that are not arrêtés have no kind yet. The record gives them as
 décisions, délibérations, avis, accords of the civil service and their avenants, circulaires, instructions,
@@ -83,6 +110,101 @@ numbered act. The site of the Autorité des normes comptables lists 41 of its re
 The ministers approve each regulation by an arrêté that the Journal officiel publishes («Homologué par arrêté du 28
 juillet 2025 publié au Journal officiel du 31 juillet 2025»). That arrêté is an act of its own, with its own key.
 «Avis n° 2026-02» alone does not say whose opinion it is, so the body is read from the text that cites it.
+
+The customs administration, the Direction générale des douanes et droits indirects (DGDDI), numbers each text of its
+Bulletin officiel des douanes: `dgddi-bod` in the table of kinds. Its rule is in «The texts of the Bulletin officiel
+des douanes» below.
+
+The Caisse nationale des allocations familiales (CNAF) gives instructions to its network of local funds and publishes
+them on caf.fr: `cnaf-instruction` in the table of kinds. Article L224-11 of the Code de la sécurité sociale lets a
+national fund do so: «Les organismes nationaux peuvent prescrire aux organismes de base mentionnés au titre Ier du
+livre II toutes mesures tendant à améliorer leur gestion». Each instruction prints its type and its number on its
+first page: «Numéro de l’instruction : C-2025-158». The type is a circular (C), a letter to the network (LR) or a
+technical note (IT).
+
+- The three types share one series a year. The four instructions of 31 July 2025 print «IT 2025-157», «C-2025-158»,
+  «LR 2025-160» and «IT 2025-161»: the numbers run across the three types. So the id is the year and the count, and
+  the type stays out of it: «C-2025-158» is `fr:cnaf-instruction.2025.158`.
+- A change takes a new number: «Cette circulaire annule et remplace la circulaire 2025-115» (C 2025-206). So the
+  edition is `orig`.
+- The CNAF's list of its instructions is not held: caf.fr answers a program that asks for it with a check for robots.
+  So the type of a number cannot be checked against a list yet.
+
+The director of the Caisse nationale de solidarité pour l'autonomie (CNSA) takes decisions and numbers each by year:
+`cnsa-decision` in the table of kinds. Article L223-7 of the Code de la sécurité sociale gives the power: «A ces
+titres, il prend toutes décisions nécessaires». The Journal officiel publishes some decisions. The CNSA's own site
+publishes others in the same series: «N° 2026-22 du directeur de la Caisse nationale de solidarité pour l’autonomie»,
+and «DECISION MODIFICATIVE N° 2026-28», which corrects it. The Journal officiel holds neither.
+
+- A numbered decision is keyed by its number, as a numbered act is: «Décision n° 2026-46 du 10 novembre 2026» is
+  `fr:cnsa-decision.2026.46`. The State's record holds the same number.
+- A decision with no number takes the form of a decree with no number: its day, and its NOR in small letters.
+  «Décision du 16 mars 2026 portant délégation de signature (Caisse nationale de solidarité pour l'autonomie)», NOR
+  SFHA2607696S, is `fr:cnsa-decision.2026.03-16.sfha2607696s`.
+- The DILA's dump of the Journal officiel of 8 November 2026, and its day files to 19 December 2026, hold 88 decisions
+  of the CNSA. 72 are numbered, from 2012 to 2026. 16 have no number: 14 delegations of signature, one delegation
+  of the director's functions, and one that gives those functions to the deputy (22 June 2011). The last with no
+  number is of 7 August 2026. No number is on two decisions, and no decision's day is in another year than its
+  number.
+- Within a year the numbers do not follow the days («Décision n° 2026-19 du 15 juin 2026», «Décision n° 2026-09 du
+  19 juin 2026»), and the Journal officiel does not publish every number.
+- A change is a new decision with its own number: «Décision n° 2026-48 du 17 novembre 2026 du directeur de la CNSA
+  modifiant la décision n° 2026-46 du 10 novembre 2026». The DILA's dump of the consolidated texts (LEGI) of
+  8 November 2026 holds no decision of the CNSA. So the edition is `orig`.
+
+The Autorité des marchés financiers (AMF) publishes its doctrine and numbers each document by year in one series:
+`amf-doc` in the table of kinds. Article L621-6 of the Code monétaire et financier gives the power: «Elle peut
+également publier des instructions et des recommandations aux fins de préciser l'interprétation du règlement général».
+The page of each document prints a type and a number: «Instruction DOC-2011-20».
+
+- The types share one series a year. The pages print seven types: «Instruction», «Position», «Recommandation»,
+  «Position - Recommandation», «Instruction - Position - Recommandation», «Pratique de marché admise» and «Rescrit».
+  Eight numbers change type from one version to the next: DOC-2020-07 is a «Position», then a «Recommandation». So
+  the id is the year and the count, and the type stays out of it: «Instruction DOC-2011-20» is `fr:amf-doc.2011.20`.
+- A number keeps its versions. The page prints the version in force as «Applicable au 23 juillet 2026», and each
+  earlier version under «Archives»: «Du 18 décembre 2025 au 22 juillet 2026 | Instruction DOC-2011-20». The edition
+  is the version's first day: `fr:amf-doc.2011.20@2026-07-23`.
+- Why the first day: in 538 of the 542 changes of version that the pages print, the version before ends on the day
+  before the next one starts. So «Applicable au 23 juillet 2026» names the day the version starts. In the other four
+  (DOC-2006-15 twice, DOC-2007-10 and DOC-2008-02, from 2006 to 2013), the version before ends on the next one's first
+  day. Each version still has its own first day, so the edition still names one version.
+- A document no longer in force prints its last version as «Applicable du 24 juin 2011 au 21 octobre 2016»
+  (DOC-2005-11).
+- The year is the number's (LEXPIN-4-07). In 14 documents the first version starts in a later year than the number:
+  DOC-2014-05's first version starts on 1 January 2015.
+- The list is held. The AMF's sitemap lists 348 documents, from DOC-1986-01 to DOC-2026-07, with 890 versions: 210
+  documents are in force and 138 are not. [`fr/registers/amf-doctrine/documents.json`](../evidence.md#e-fr-registers-amf-doctrine-documents-json) holds each
+  with its versions, read from its page on 19 December 2026.
+
+The AMF also takes decisions, its collège's and its president's, and numbers them in one series: `amf-decision` in
+the table of kinds. Article L621-3 of the Code monétaire et financier: «Les décisions de chaque formation de
+l'Autorité des marchés financiers sont prises à la majorité des voix». The Journal officiel publishes some: the
+collège's delegations to its president, the composition of the commissions spécialisées, the règlement intérieur, the
+nominations. The title prints the number and the day: «Décision n° 1081 du 21 septembre 2026 portant délégation du
+collège de l'Autorité des marchés financiers».
+
+- The number runs across the years and never starts again: from n° 7 of 26 November 2003 to n° 1081 of
+  21 September 2026. No number repeats, and no year's numbers overlap another year's. Inside a year the order can
+  break, as in four pairs: n° 1035 is of 26 November 2025 and n° 1034 of 18 December 2025.
+- So the number has no year of its own. The year is the decision's own day, as its title prints it, and the count is
+  the number: «Décision n° 1081 du 21 septembre 2026» is `fr:amf-decision.2026.1081`. The year adds no meaning, as
+  the number never repeats, but the grammar needs it (LEXPIN-4-05). In each of the 76 numbered decisions, the title's
+  number is the record's NUM and the title's year is the year of the record's day.
+- A decision with no number takes the decree's form with no number: its day and its NOR. The record holds 8, from
+  2003 to 2012, such as «Décision du 31 décembre 2003 portant nomination du secrétaire général de l'Autorité des
+  marchés financiers», `fr:amf-decision.2003.12-31.amfx0400001s`.
+- A correction gets no key. The record holds one: «Décision n° 752 du 13 avril 2022 portant délégation du collège de
+  l'Autorité des marchés financiers (rectificatif)». It reads «A l'article 2, au lieu de : « cas d'absence », lire : «
+  cas d'absence ou d'empêchement ».». The decision n° 752 keeps `fr:amf-decision.2022.752`.
+- The edition. LEGI consolidates two of them: n° 745, annulled, and n° 752, in force, whose article 3 «annule et
+  remplace la décision n° 745 du 15 mars 2022». LEGI's article 2 of n° 752, in force from 18 April 2022, reads the
+  corrected words («En cas d'absence ou d'empêchement du président de l'Autorité des marchés financiers») and links
+  back to the correction. So the edition of n° 752 is LEGI's day, `fr:amf-decision.2022.752@2022-04-18`, and it
+  holds the corrected words. A decision that LEGI does not hold has the edition `orig`.
+- The list is held. The DILA's JORF dump of 8 November 2026 and its day files to 19 December 2026 hold 85 decisions
+  of the AMF (records of the sort DECISION whose NOR starts «AMF»): 77 with a number (76 decisions and the
+  correction) and 8 with none. [`fr/registers/amf-decisions/`](../evidence.md#e-fr-registers-amf-decisions) holds the records, the decision
+  n° 1081 and the correction.
 
 Codes cited by a name:
 
@@ -272,6 +394,178 @@ Worked examples:
 
 In the Conseil d'État example, the reference names the edition that the register holds.
 
+## The documents of the BOFiP, named by a rule
+
+The doctrine of the DGFiP, the tax administration, is the Bulletin officiel des finances publiques - Impôts (BOFiP).
+The decree on the DGFiP gives it «les instructions générales interprétatives nécessaires à leur application» (Décret
+n° 2008-310, article 2, 1°). The BOFiP holds two types of document: a «Contenu» (a comment, an annex, a model letter, a
+form, a scale, a map) and an «Actualité». A document has no year, so it is no kind (LEXPIN-4-07).
+
+LEXPIN-4-08: the register names each document by a rule made from the number the DGFiP gives it, in place of a row for
+each, as it names Ireland's Tax and Duty Manuals.
+
+| The DGFiP's number | The name | What it is |
+| --- | --- | --- |
+| `849-PGP` | `fr:bofip-849` | A document of the BOFiP: `849-PGP` is BOI-TVA-DECLA-40-10-10, a Contenu; `14233-PGP` is ACTU-2024-00100, an Actualité (`fr:bofip-14233`) |
+
+The number is the DGFiP's own. The permanent link of each document prints it
+(«https://bofip.impots.gouv.fr/bofip/849-PGP.html/identifiant=BOI-TVA-DECLA-40-10-10-20260701»). The DGFiP's archive
+gives it in the field `dc:identifier` («849-PGP»).
+
+A citation prints the identifier, and the list gives the key. The doctrine cites a document by its identifier with no
+day («BOI-TVA-DECLA-40-10-10»): 27 266 times in the texts of the archive, and 70 times with the day. The key is not
+made from the identifier, because the identifier does not always name one document:
+
+- 23 identifiers each name two documents with two titles. In 9 of them the two documents also have one day:
+  BOI-IS-GPE-20-20-40 is 5028-PGP and 5031-PGP, both of 15 April 2020.
+- The DGFiP's own record gives two identifiers for 7 documents: one in the permanent link and another in the field
+  `identifiant_juridique`, with one day. One more prints a space in its link. The table below lists the eight.
+- 40 Actualités print a part number in their link: «ACTU-2020-00195-8» for ACTU-2020-00195.
+
+The list gives each of these documents both forms, so a citation of either form finds its key.
+
+| Number | The identifier in the link | The identifier in the field | Day |
+| --- | --- | --- | --- |
+| 467-PGP | BOI-ANNX-000216 | BOI-ANNX-000499 | 2 January 2019 |
+| 2165-PGP | BOI-LETTRE-000264 | BOI-LETTRE-000064 | 6 July 2022 |
+| 4480-PGP | BOI-ANNX-000162 | BOI-ANNX-000496 | 3 June 2015 |
+| 4482-PGP | BOI-FORM-000071 | BOI-FORM-000096 | 3 June 2015 |
+| 7305-PGP | BOI-FORM-000093 | BOI-FORM-000018 | 22 June 2022 |
+| 8333-PGP | BOI-ANNX-000460 | BOI-ANNX-000498 | 18 October 2013 |
+| 9089-PGP | BOI-ANNX-000459 | BOI-ANNX-000497 | 27 May 2020 |
+| 13659-PGP | BOI-IS-RICI-20-40-20-20%20 (a space, written «%20») | BOI-IS-RICI-20-40-20-20 | 28 June 2023 |
+
+The number names one document. No two documents of the list have one number, and a document keeps its number from one
+version to the next: 849-PGP is BOI-TVA-DECLA-40-10-10 of 24 May 2023 in the archive and of 1 July 2026 in the list.
+
+The edition is the day of the version, the field `debut_de_validite` (LEXPIN-4-09): `fr:bofip-849@2026-07-01`. The
+permanent link of a Contenu ends with that day («-20260701»), in each of the 6 373. The PDF that the BOFiP's site
+makes of a Contenu prints it as the «Date de publication» ([`fr/tax-code/bofip/`](../evidence.md#e-fr-tax-code-bofip), the two PDFs held).
+
+The rule:
+
+- A name is in the register only when the list has its number. The list is
+  [`fr/registers/bofip-documents/documents.json`](../evidence.md#e-fr-registers-bofip-documents-documents-json): the 9 188 documents in force (6 373 Contenu and
+  2 815 Actualités), each with its number, its type, its identifier, its day and its title. It is made from one answer
+  of the State's open-data set «bofip-vigueur», asked on 19 December 2026 (UTC) and kept as served
+  ([`fr/tax-code/bofip/source/bofip-vigueur-ids-2026-12-19.json`](../evidence.md#e-fr-tax-code-bofip-source-bofip-vigueur-ids-2026-12-19-json)). So the list is of 19 December
+  2026, and a document published after that day needs the list made again. A name that the list does not have is not
+  in the register: `fr:bofip-99999` is refused.
+- The name writes the number with no «-PGP».
+- A second witness is the DGFiP's archive of the BOFiP in force on 24 December 2025
+  ([`fr/registers/bofip-documents/archive-witness.json`](../evidence.md#e-fr-registers-bofip-documents-archive-witness-json)). Each of its 6 251 documents is in the list
+  under its number. For 5 826 of them the list has the same day, and the link gives the same identifier. The other 425
+  have a newer version in the list, under the same identifier.
+- The list is made again each quarter, because the DGFiP publishes new documents each week. The check says which
+  numbers are new, gone or changed.
+
+## The texts of the Bulletin officiel des douanes
+
+The DGDDI makes «des instructions nécessaires à leur application» (Décret n° 2007-1664, article 1). It publishes them,
+its decisions and its circulars, in its Bulletin officiel des douanes (BOD), on its own site. It numbers each text by
+year, in one series for decisions and circulars, and prints the number before the title on the bulletin's page:
+«24-055 - Circulaire du 19 août 2024 - Vente à des voyageurs résidant dans un pays tiers à l'Union Européenne […]»
+(BOD N° 7527). The kind `dgddi-bod` names the issuer and the bulletin.
+
+- The key is the year and the count of the number, with no leading zero: «24-055» → `fr:dgddi-bod.2024.55`.
+- The number prints a year of two digits. A year from 70 to 99 is of the 1900s, and a year from 00 to 69 is of the
+  2000s. The index of the bulletin's pages holds 4 366 numbers, of the years 1970 to 2026, and no number has a year
+  from 27 to 69. The year is the year of the number (LEXPIN-4-07): 43 texts have a day of another year.
+- 12 numbers carry «S-», a second series: «25-S-011», a circular of 7 November 2025, is another text than «25-011», a
+  circular of 27 January 2025. Its key writes `s-` before the count: `fr:dgddi-bod.2025.s-11`.
+- 9 numbers carry a letter after the count: «98-141a» and «98-141b» are two texts of July 1998. The key writes the
+  letter after a `-`: `fr:dgddi-bod.1998.141-a` and `fr:dgddi-bod.1998.141-b`.
+- Two numbers are listed twice, 24-070 and 25-047: each is in its own bulletin and again in BOD n° 7705, with one day
+  and one subject. Each is one text.
+- The edition is `orig`. No number has two days, and a text that changes, replaces or repeals another has a number of
+  its own.
+- Evidence: the index of the bulletin's pages ([`fr/customs-guidance/bod-index.tsv`](../evidence.md#e-fr-customs-guidance-bod-index-tsv), 4 368 rows), and
+  the page of BOD n° 7527 as served ([`fr/registers/dgddi-bod/bod-7527.html`](../evidence.md#e-fr-registers-dgddi-bod-bod-7527-html)). The page prints the
+  number in its HTML, with no script.
+
+**The texts that are themselves a law, a decree or an arrêté.** A text the BOD prints that the State's record holds
+as a law, a decree or an arrêté keeps the key of that record, and its BOD number gives it no second name. A text the
+record does not hold is named by its BOD number. A key, once given, never changes, so each such text is settled now
+(19 December 2026), not later when a reference names it.
+
+38 texts of the index are themselves a law, a decree or an arrêté, of the years 1970 to 2020. 19 subjects start with
+the act's title, and 19 name a topic and then the act ([`fr/registers/dgddi-bod/bod-acts-wanted.json`](../evidence.md#e-fr-registers-dgddi-bod-bod-acts-wanted-json)).
+Each was checked against the DILA's open data, the dumps of the State's legal databases of 8 November 2026:
+
+- LEGI: `https://echanges.dila.gouv.fr/OPENDATA/LEGI/Freemium_legi_global_20261108-140000.tar.gz`, 1 260 809 118 bytes,
+  sha256 `90c9dc4a0a362943eef055881f00a727ac5d5f08fb9b4ec472e9da6da572bda2`.
+- JORF: `https://echanges.dila.gouv.fr/OPENDATA/JORF/Freemium_jorf_global_20261108-140000.tar.gz`, 1 754 209 938 bytes,
+  sha256 `6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a`.
+
+The dumps are not kept. A script reads each one whole, as a stream, and keeps the records of the acts' 29 days
+(`legi-records.json`, `jorf-records.json`), and the words of 21 records (`jorf-texts.json`).
+
+- A record matches an act when its nature and its day are the act's, and its number where the act prints one, and
+  when its title holds at least half of the words of the text's subject. A day alone matches nothing.
+- Where a second record of that day holds half of the words too, the match stands only when one word of the subject
+  decides it. The act's own text holds the word (its articles, visas and signatures, not its title), the rival's own
+  text does not, and no other record of that day holds it. The third test reads the titles of the day's other records,
+  because their texts are not held, and a title holds fewer words than a text.
+- Where no title matches, a record found by reading every record of that day stands only when its own text holds
+  the BOD's words. An old record of the JORF gives index words for a title («Décret n°70-536 du 12 juin
+  1970 AGRICULTURE, FOM»), and its text is a summary.
+- A text that prints several acts is no one record, so the rule does not reach it. It keeps its BOD number, and each
+  act keeps its own key.
+
+Of the 38, 18 keep the key of the State's record, and 20 are named by their BOD number
+([`fr/registers/dgddi-bod/bod-acts.json`](../evidence.md#e-fr-registers-dgddi-bod-bod-acts-json), made by `scripts/match.py`).
+
+| BOD number | The act, as the subject prints it | The State's record | Key |
+| --- | --- | --- | --- |
+| 70-406 | «Décret n° 70.536 du 12 juin 1970» | `JORFTEXT000000857207` (JORF): number and day; its own text holds «nomenclatures» | `fr:decret.1970.536` |
+| 70-447 | «Loi n°70.616 du 10 juillet 1970» | `JORFTEXT000000693670` (JORF): number, day and title | `fr:loi.1970.616` |
+| 73-566 | «Décret n°73-1036 du 9 novembre 1973» | `JORFTEXT000000514722` (JORF): number and day; its own text holds «nomenclatures» | `fr:decret.1973.1036` |
+| 75-251 | «Arrêté du 1°mars 1975» | none: the one arrêté of 1 March 1975 that changes «l'arrêté du 1 mars 1957» is about the model of an electoral card, so it is another act | `fr:dgddi-bod.1975.251` |
+| 77-S-133 | «Décret n° 77.588 du 9.6.77» | `JORFTEXT000000338099` (JORF): number, day and title | `fr:decret.1977.588` |
+| 78-373 | «Arrêté du 15 novembre 1978» | none: none of the 14 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.1978.373` |
+| 83-188 | «décret n°83-589 du 4 juillet 1983» | `JORFTEXT000000507431` (JORF): number and day; its own text holds «annexe II du decret 60516» | `fr:decret.1983.589` |
+| 84-042 | «arrêté du 23 janvier 1982» | none: the record holds no arrêté of that day | `fr:dgddi-bod.1984.42` |
+| 84-061 | «arrêté du 13 février 1984» | none: none of the 21 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.1984.61` |
+| 90-089 | «Arrêté du 12 juin 1990» | `JORFTEXT000000716047` (LEGI): day and title | `fr:arrete.1990.06-12.budd9070007v` |
+| 93-019 | «arrêté du 3 décembre 1992» | none: two records of that day hold half of the subject's words, `JORFTEXT000000360798` and `JORFTEXT000000177762`, and no one word decides. «délimités», «qualité» and «supérieure» are also in the title of the arrêté of that day on the VDQS «volumes maximum labellisables» (`JORFTEXT000000178242`), and that arrêté's own text also holds all 7 words of the subject that the text of `JORFTEXT000000360798` holds. So no text tells them apart; only the title does | `fr:dgddi-bod.1993.19` |
+| 93-018 | «arrêté du 3 décembre 1992» | `JORFTEXT000000543847` (JORF): day and title, and «coefficient» decides it over `JORFTEXT000000543846` («liquoreux» is only in its title) | `fr:arrete.1992.12-03.ecoc9200169a` |
+| 93-017 | «arrêté du 3 décembre 1992» | `JORFTEXT000000178242` (JORF): day and title, and «labellisables», «volumes» decide it over `JORFTEXT000000360798` | `fr:arrete.1992.12-03.ecoc9200167a` |
+| 93-016 | «arrêté du 3 décembre 1992» | none: two records of that day hold half of the subject's words, `JORFTEXT000000177762` and `JORFTEXT000000360915`, and no one word decides. «conditions» is in the title of `JORFTEXT000000360798` (the record of 93-019's subject), and the text of `JORFTEXT000000360915` holds «production». The pair would decide: no other record holds all 8 words that the text of `JORFTEXT000000177762` holds | `fr:dgddi-bod.1993.16` |
+| 93-015 | «arrêté du 3 décembre 1992» | `JORFTEXT000000543846` (JORF): day and title, and «classement» decides it over `JORFTEXT000000543847` | `fr:arrete.1992.12-03.ecoc9200168a` |
+| 93-039 | «décret n°93.79 du 15 janvier 1993» | `JORFTEXT000000726827` (LEGI): number, day and title | `fr:decret.1993.79` |
+| 93-038 | «décret n°93.83 du 15 janvier 1993» | `JORFTEXT000000176812` (LEGI): number, day and title | `fr:decret.1993.83` |
+| 93-037 | «arrêté du 5 janvier 1993» | `JORFTEXT000000361323` (JORF): day and title | `fr:arrete.1993.01-05.agrp9202619a` |
+| 94-026 | «arrêté du 31.12.93» | none: none of the 195 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.1994.26` |
+| 94-053 | «arrêté du 20 décembre 1993» | `JORFTEXT000000301197` (LEGI): day and title | `fr:arrete.1993.12-20.budd9370029a` |
+| 94-060 | «arrêtés du 24.01.94» | several: the text prints five arrêtés of the State's record (below) | `fr:dgddi-bod.1994.60` |
+| 94-118 | «arrêté du 11.6.94» | none: the record holds no arrêté of that day | `fr:dgddi-bod.1994.118` |
+| 94-157 | «arrêté du 10/8/94» | `JORFTEXT000000732410` (JORF): day and title | `fr:arrete.1994.08-10.ecoc9400115a` |
+| 94-156 | «arrêté du 10/8/94» | `JORFTEXT000000184640` (JORF): day and title, and «primeurs» decides it over `JORFTEXT000000713952` | `fr:arrete.1994.08-10.ecoc9400114a` |
+| 94-154 | «décret du 10/8/94» | `JORFTEXT000000184031` (JORF): day and title, and «cotes», «jura» decide it over `JORFTEXT000000184030` | `fr:decret.1994.08-10.ecoc9400056d` |
+| 94-151 | «décret du 10.8.94» | `JORFTEXT000000549433` (JORF): day and title, and «hermitage» decides it over `JORFTEXT000000184030` | `fr:decret.1994.08-10.ecoc9400053d` |
+| 09-044 | «arrêté interministériel du 4 juin 2009» | none: none of the 58 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2009.44` |
+| 12-037 | «Arrêté du 25 septembre 2012» | none: none of the 24 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2012.37` |
+| 13-024 | «Arrêté du 14 juin 2013» | none: none of the 49 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.24` |
+| 13-031 | «Arrêté du 6 septembre 2013» | none: none of the 54 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.31` |
+| 13-030 | «Arrêté du 6 septembre 2013» | none: none of the 54 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.30` |
+| 13-032 | «Arrêté du 16 septembre 2013» | none: none of the 38 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.32` |
+| 13-036 | «Arrêté du 2 octobre 2013» | none: none of the 74 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.36` |
+| 13-040 | «Arrêté du 20 novembre 2013» | none: none of the 46 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.40` |
+| 13-044 | «Arrêté du 3 décembre 2013» | none: none of the 76 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.44` |
+| 13-043 | «Arrêté du 3 décembre» | none: none of the 76 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2013.43` |
+| 20-030 | «Arrêté du 19 juin 2020» | `JORFTEXT000042025763` (JORF): day; its own text holds «Tain» | `fr:arrete.2020.06-19.cpad2007406a` |
+| 20-034 | «Arrêté du 29 juin 2020» | none: none of the 77 arrêtés of that day holds half of the subject's words | `fr:dgddi-bod.2020.34` |
+
+BOD 94-060 prints «arrêtés du 24.01.94 et du 11.03.94», several acts, so `fr:dgddi-bod.1994.60` names the BOD text,
+and each arrêté keeps its own key. The State's record holds five arrêtés of those two days on the characteristics of
+oil products:
+
+- «Arrêté du 24 janvier 1994 relatif aux caractéristiques du gazole grand froid» → `fr:arrete.1994.01-24.indh9400121a`
+- «Arrêté du 24 janvier 1994 relatif aux caractéristiques du supercarburant sans plomb» → `fr:arrete.1994.01-24.indh9400123a`
+- «Arrêté du 24 janvier 1994 relatif aux caractéristiques du gazole» → `fr:arrete.1994.01-24.indh9400122a`
+- «Arrêté du 24 janvier 1994 relatif aux caractéristiques du gaz de pétrole liquéfié carburant (G.P.L.-c.)» → `fr:arrete.1994.01-24.indh9400120a`
+- «Arrêté du 11 mars 1994 modifiant les arrêtés du 24 janvier 1994 relatifs aux caractéristiques du gazole et du gazole grand froid» → `fr:arrete.1994.03-11.indh9400354a`
+
 ## History
 
 | Version | Date | Change |
@@ -284,3 +578,10 @@ In the Conseil d'État example, the reference names the edition that the registe
 | v0 working draft | 10 December 2026 | Short forms for 25 codes: the short forms that the BOFiP prints in brackets after the code's title («code général des impôts (CGI)»). They are counted over every document of the DGFiP's archive of the BOFiP in force on 24 December 2025 ([`fr/registers/short-forms/`](../evidence.md#e-fr-registers-short-forms)). |
 | v0 working draft | 12 December 2026 | The key rule of a code: two words joined by a hyphen are one word. Whether a title has one word after «Code» is decided once the small words are left out. Over the State's 108 titles, the rule gives ten keys that two titles or more share, not four. They are the four of the rows and six with no row yet (`fr:cdm`, `fr:cjm`, `fr:cmp`, `fr:code-minier`, `fr:code-route`, `fr:cpc`). Of the titles that share a key, the first to get a row has it. Short forms: «C. for.» names `fr:code-forestier`, so the table has 26 codes now. The BOFiP prints it after «code forestier», the title of the old code in the State's list. But its 15 documents are of 2022 to 2025 and cite the code in force since 1 July 2012. The administration cites a code «often» by a short form, not «more often than by its title»: it prints «code civil» more often than «C. civ.». |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
+| v0 working draft | 18 December 2026 | The documents of the BOFiP, the DGFiP's doctrine, are named by a rule from the number the DGFiP gives each (`849-PGP` → `fr:bofip-849`), not from the identifier a citation prints: 23 identifiers each name two documents, and the DGFiP's own record gives two identifiers for 7 documents. The edition is the version's day (`fr:bofip-849@2026-07-01`). The register holds the list of the 9 188 documents in force on 19 December 2026 (6 373 Contenu and 2 815 Actualités), each with both its identifiers where they differ. The DGFiP's archive of 24 December 2025 is a second witness. |
+| v0 working draft | 19 December 2026 | A kind of a body for the customs administration: `dgddi-bod`, the texts of the DGDDI's Bulletin officiel des douanes, keyed by the bulletin's text number («24-055» → `fr:dgddi-bod.2024.55`). A year of two digits is of the 1900s from 70 to 99 and of the 2000s from 00 to 69; the second series «S-» and a letter after the count are part of the id (`fr:dgddi-bod.2025.s-11`, `fr:dgddi-bod.1998.141-b`); the edition is `orig`. The 4 366 numbers of the bulletin's index each give one key. 38 texts of the BOD are themselves a law, a decree or an arrêté: each was matched against the DILA's dumps of LEGI and JORF of 8 November 2026, by its day, its number and its title, and by the act's own text where a title cannot decide. 18 keep the key of the State's record and 20 their BOD number, each listed with what matched. The census row of the DGDDI is done. |
+| v0 working draft | 19 December 2026 | A kind of a body for the family allowance fund: `cnaf-instruction`, the instructions of the Caisse nationale des allocations familiales to its network, keyed by the number each prints («Numéro de l’instruction : C-2025-158» → `fr:cnaf-instruction.2025.158`). Circulars, letters to the network and technical notes share one series a year, so the type stays out of the key; a change takes a new number, so the edition is `orig`. The CNAF's list is not held (a check for robots), so the type of a number cannot be checked against a list yet. |
+| v0 working draft | 19 December 2026 | A kind of a body for the autonomy fund: `cnsa-decision`, the decisions of the director of the Caisse nationale de solidarité pour l'autonomie, keyed by their number («Décision n° 2026-46 du 10 novembre 2026» → `fr:cnsa-decision.2026.46`) or, with none, as a decree with no number, by the same rule (`fr:cnsa-decision.2026.03-16.sfha2607696s`). Held against the State's record of all 88 the Journal officiel published (the DILA's dump of 8 November 2026 and its day files to 19 December 2026) and two that only cnsa.fr serves (2026-22, 2026-28). No decision's day is in another year than its number; a change takes a new number and LEGI holds none, so the edition is `orig`. |
+| v0 working draft | 19 December 2026 | A kind of a body for the financial markets authority: `amf-doc`, the doctrine of the Autorité des marchés financiers, keyed by its number («Instruction DOC-2011-20» → `fr:amf-doc.2011.20`). Its seven types share one series a year, so the type stays out of the key. The edition is the version's first day (`fr:amf-doc.2011.20@2026-07-23`): in 538 of the 542 changes of version its pages print, the version before ends on the day before. Held against all 348 documents of the AMF's sitemap, with their 890 versions. |
+| v0 working draft | 19 December 2026 | A correction of the Journal officiel («rectificatif») gives no key, for every kind: it corrects the published text of an act and is no act, so a reader cites the act by the act's own key, whose edition holds the corrected words. The sign is the DILA's mark «(rectificatif)» or «(rectificatifs)» in the title, not the NOR's last letter. Until now the record alone gave the correction of an act with no number a second key, with its own NOR. |
+| v0 working draft | 19 December 2026 | A kind of a body for the financial markets authority's decisions: `amf-decision`. The AMF numbers its decisions, its collège's and its president's, in one series that runs across the years, so the year is the decision's own day and the count its number («Décision n° 1081 du 21 septembre 2026» → `fr:amf-decision.2026.1081`); a decision with no number takes the decree's form with no number. Held against the 85 decisions the Journal officiel published. |

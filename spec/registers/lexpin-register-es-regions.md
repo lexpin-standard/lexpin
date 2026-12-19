@@ -276,6 +276,17 @@ Council's decrees, every bulletin of 2019 to 2025 is read too.
   julio de 2026»). Spain's specification has a rule for a repeat (a suffix in brackets, from the letter «b»: see
   Navarra's Orden Foral, above). LexPin v0 does not use it (the editor's decision of 18 December 2026).
 - The Resolución has no kind. Of 70 in 2026, the count of one body goes from 704 down to 8.
+- An Ordenanza has no kind: it is an act Melilla makes as a municipality, and the acts of towns and other local
+  authorities are outside version 0 (clause 1). The Statute gives the Asamblea «las restantes atribuciones que, de
+  acuerdo con la Ley reguladora de las bases de régimen local, corresponden al Pleno de los Ayuntamientos» (artículo
+  12.2). The City's own taxes «serán los previstos en la legislación del Estado para los municipios y provincias»
+  (artículo 36). The ordinance of the IPSI, the City's tax on production, services and imports, says: «El Impuesto
+  sobre la Producción, los Servicios y la Importación es un Impuesto indirecto de carácter municipal» (artículo 1, as
+  «Decreto nº 584 de fecha 30 de abril de 2021» prints it whole: BOME-A-2021-410). The Statute never names the
+  Ordenanza. It gives the Asamblea the tax function («La determinación y ordenación de los recursos propios de
+  carácter tributario», artículo 12.1 j); artículo 39), but «en los términos establecidos en el presente Estatuto»,
+  and those are the municipal taxes of artículo 36, in a form the Statute does not name. Ceuta's Statute (Ley Orgánica
+  1/1995) prints the same articles and no «Ordenanza», so Ceuta's Ordenanza is outside version 0 too.
 
 | Jurisdiction | City | Kinds |
 | --- | --- | --- |
@@ -345,3 +356,4 @@ until a reader names the edition (LEXPIN-4-01).
 | v0 working draft | 18 December 2026 | The Decreto Legislativo (`dlg`) is no longer open: fifteen Communities have the kind, Navarra's is its Decreto Foral Legislativo (`dflg`), and La Rioja has made none, read from the State journal ([`es/registers/bor-la-rioja/`](../evidence.md#e-es-registers-bor-la-rioja)). A Decreto Legislativo is made only by a Ley that delegates (the Constitution, artículo 82.2, whose requirements La Rioja's Statute applies, artículo 19.3), and the Statute orders each Ley printed in the State journal too (artículo 21.1). The journal's search of the acts of La Rioja whose text holds «decreto legislativo», «decretos legislativos», «texto refundido», «texto articulado», «ley de bases» or «delegación legislativa» finds 122 acts. The 26 numbered Decretos Legislativos they name (397 times) are all Reales Decretos Legislativos of the State, and the words of a grant to the Government are only in the rule on delegation of Ley 4/1983 (artículo 42). |
 | v0 working draft | 18 December 2026 | Navarra's Orden Foral and Melilla's Orden and Resolución stay without a kind. The register names the rule of Spain's specification for a repeat of the same type, day and number (a suffix in brackets, from the letter «b»: Navarra's two «Orden Foral 8/2015, de 4 de febrero» are `8` and `8(b)`), which LexPin v0 does not use. |
 | v0 working draft | 18 December 2026 | Melilla's Decreto del Consejo de Gobierno gets the kind `dcg` (LEXPIN-4-08): its title prints no number of the decree, and the number of the Council's book of Acuerdos in which it is registered is an Acuerdo's, of another series. Its key is the day of the Council's session that adopted it and the article's CVE: `es-ml:dcg.2021.04-30.bome-a-2021-524`, `es-ml:dcg.2020.09-03.bome-a-2020-628` (the session line prints no year, so the year is the signed line's). Every bulletin of 2019 to 2025 is read for them ([`es/registers/melilla-bome/`](../evidence.md#e-es-registers-melilla-bome)): two titles name one, in 2020 and in 2021. |
+| v0 working draft | 18 December 2026 | Melilla's Ordenanza, its ordenanzas fiscales and that of the IPSI among them, has no kind: it is an act Melilla makes as a municipality (Statute, artículos 12.2 and 36; the IPSI ordinance, artículo 1: «de carácter municipal»), outside version 0 (clause 1). The Statute's tax function of the Asamblea (artículo 12.1 j), artículo 39) is «en los términos establecidos en el presente Estatuto», the municipal taxes. Ceuta's Statute prints the same, so Ceuta's Ordenanza is outside too. The IPSI ordinance is held as BOME-A-2021-410 prints it ([`es/registers/melilla-bome/`](../evidence.md#e-es-registers-melilla-bome)). |

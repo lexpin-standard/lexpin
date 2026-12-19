@@ -1,12 +1,13 @@
 # LexPin register: Malta (`mt`)
 
-**Version:** v0 working draft, 13 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 18 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Malta
 
 LEXPIN-5-07: this file is the register of the acts of Malta. The jurisdiction is `mt`. A numbered act's key comes
 from the State's own identifier of the act, by the rule below. An act of a series with no year has a name, made by a
-rule from that identifier. A code cited by a name has a row.
+rule from that identifier. A code cited by a name has a row, and so has a guideline of the Commissioner for Tax and
+Customs.
 
 The default language is Maltese (`mt`): the Constitution, article 74, enacts every law in Maltese and English and
 lets the Maltese text prevail in a conflict. The article reads, in part: «every law shall be enacted in both the
@@ -230,6 +231,80 @@ them no key yet. The regulations on the Board's site are the State's, made by th
 281.01» with «LEGAL NOTICE 18 of 2009», up to «SUBSIDIARY LEGISLATION 281.06» with «LEGAL NOTICE 70 of 2020», and S.L. 281.07, whose
 page alone is held, with no text. Each is named by the rule, from `mt:sl-281-1` to `mt:sl-281-7`. Evidence: [`mt/registers/state-prints/`](../evidence.md#e-mt-registers-state-prints).
 
+## The guidelines of the Commissioner for Tax and Customs
+
+The Value Added Tax Act gives the Commissioner's published guidelines the effect of regulations: «Any guidelines,
+explanations or instructions relating to this ... Act or to any regulations prescribed in terms of sub-article (1)
+contained in a publication or circular by or under the authority of the Commissioner and distributed or made available
+to taxable persons in general, shall be read and construed as one with such regulations and shall have the same effect
+as the regulations» (article 75(2); the words that follow say how far). The Commissioner lists 29 of them on its page
+of VAT guidelines, and the editor downloaded each by hand on 13 December 2026. 22 of them say they are issued «in
+conformity with article 75(2)» of the Act. The office printed three names over the years: «VAT Department» (in
+2013), «Commissioner for Revenue» and «Commissioner for Tax and Customs». The Commissioner for Tax and Customs Act
+reads «the Commissioner for Revenue» as one name of the office: references to it «shall be read and construed as
+references to the Commissioner for Tax and Customs» (article 3(3A)).
+
+No guideline prints a number of its own: its title, and all it prints before its title, name no number, no Legal
+Notice and no identifier of the State's list. One was printed as a Government Notice, «Avviż Nru. 1621» and «Govt.
+Notice No. 1621». That number is the notice's number in the Gazette, and a Government Notice is none of the five
+types of the State's list. So a guideline is a guidance document
+with no number. Its key is the year and a short name of its subject (LEXPIN-4-08), under a kind named after its
+issuer: `cftc-gl`, from the «CfTC» that the guidelines print for the Commissioner (72 times in the 29 texts). Each key
+has a row in the table below. A short name that the table does not have is not in the register.
+
+The year is the year of the first day that a guideline prints, the day it was first issued. A later «Updated» or «Last
+Updated» day is an edition of the same guideline (LEXPIN-4-09): the text held is that edition, and the first text is
+`@orig`. The guidelines on electronically supplied services were «Issued on 4th February 2015»: the key has the year
+2015, and the text held is `@2026-04-07`. Two guidelines print a first day that does not exist, «31 November 2022» and
+«31st November 2022». Their year is 2022, as printed, and the text held is the edition of the later day that each
+prints.
+
+Every guideline held is in English. The one printed as a Government Notice prints a Maltese text too (two others
+print one Maltese word, in the label of a telephone line: «(Citizens / Ċittadini)»). The Constitution makes the Maltese
+text of a law prevail: «if there is any conflict between the Maltese and the English texts of any law, the Maltese text
+shall prevail» (article 74). For the Constitution, «"law" includes any instrument having the force of law» (article
+124(1)), and the Value Added Tax Act gives a published guideline «the same effect as the regulations» (article 75(2)).
+So the default language of the guideline printed in both languages is Maltese (`mt`):
+`mt:cftc-gl.2021.compromise-arrangements`. A reference to its English text names it with `:en`. The 28 others are
+held in English only, and no record says that a Maltese text of them was made: their default language is English, the
+language of the text held (LEXPIN-5-07). If a Maltese text of one is made, it prevails by the same article 74. The
+default language of its key stays English (LEXPIN-5-07), the row notes that the Maltese text prevails, and a reference
+to the Maltese text names `:mt`. A reference to one of the 28 writes the labels of the English text and names no `lang`. Evidence:
+[`mt/tax-code/vat-act-cap-406-guidelines/`](../evidence.md#e-mt-tax-code-vat-act-cap-406-guidelines) (the README lists each file, its title, its days and its
+SHA-256).
+
+| LexPin | Guideline | Default language | Editions |
+| --- | --- | --- | --- |
+| `mt:cftc-gl.2013.refunds-to-eu-taxable-persons` | Guide on the rules for VAT Refunds to Taxable Persons not established in the Member State of Refund but established in another Member State | English (`en`) | `@orig` («11th September 2013»; held) |
+| `mt:cftc-gl.2013.refunds-to-non-eu-taxable-persons` | Guidelines regarding VAT refunds to taxable person not established in the territory of the EU Community and not registered for VAT in Malta | English (`en`) | `@orig` («11th September 2013»; held) |
+| `mt:cftc-gl.2014.bad-debt-relief` | Bad Debt Relief Guidelines | English (`en`) | `@orig` («Issued on 30th November 2014»; held) |
+| `mt:cftc-gl.2015.electronically-supplied-services` | Guidelines on the VAT treatment of Electronically Supplied Services | English (`en`) | `@orig` («Issued on 4th February 2015»); then `@2026-04-07` («Last Updated: 07/04/2026»; held) |
+| `mt:cftc-gl.2016.educational-services` | Guidance for Interpretation – Exempt Educational Services | English (`en`) | `@orig` («20th July 2016»; held) |
+| `mt:cftc-gl.2018.dlt-assets` | GUIDELINES for the VAT Treatment of transactions or arrangements involving DLT assets | English (`en`) | `@orig` («Issued on: 01/11/2018»; held) |
+| `mt:cftc-gl.2021.compromise-arrangements` | Guidelines on article 84 of the Value Added Tax Act – Compromise Arrangements | Maltese (`mt`) | `@orig` («17th December, 2021»; held) |
+| `mt:cftc-gl.2022.importation-of-bank-notes` | Guidelines – Importation of Bank Notes (CN 49070030) | English (`en`) | `@orig` («Published Date: 31st November 2022», a day that does not exist); then `@2026-03-30` («Last Updated On: 30th March 2026»; held) |
+| `mt:cftc-gl.2022.refunds-to-non-eu-travellers` | Guidelines – VAT Refunds for non-EU travellers | English (`en`) | `@orig` («Published Date: 31 November 2022», a day that does not exist); then `@2025-10-15` («Last Updated On: 15 October 2025»; held) |
+| `mt:cftc-gl.2023.third-schedule-part-two-item-12` | Guidelines regarding Item 12 of Part Two of the Third Schedule to the Value Added Tax Act | English (`en`) | `@orig` («Date: 2nd November 2023»; held) |
+| `mt:cftc-gl.2024.care-of-the-human-body` | Guidelines on the application of the 12% VAT rate on the care of the human body | English (`en`) | `@orig` («Date: 5th February 2024»; held) |
+| `mt:cftc-gl.2024.custody-of-securities` | Guidelines on the application of the 12% VAT rate on the supply of custody of securities | English (`en`) | `@orig` («Date: 01/04/2024»; held) |
+| `mt:cftc-gl.2024.devices-and-aids-for-disability` | Guidelines on the application of the 0% VAT rate on devices and aids, including related goods, which are essential to compensate or overcome disability in humans | English (`en`) | `@orig` («Publication Date: 05/03/2024»); then `@2026-06-11` («Last Updated: 11/06/2026»; held) |
+| `mt:cftc-gl.2024.hiring-of-pleasure-boats` | Guidelines for the application of the 12% VAT rate on the hiring of pleasure boats | English (`en`) | `@orig` («Date: 31/01/2024»; held) |
+| `mt:cftc-gl.2024.management-of-credit` | Guidelines on the application of the 12% VAT rate on the supply of management of credit and credit guarantees | English (`en`) | `@orig` («Date: 8th February 2024»); then `@2025-10-08` («Updated: 8th October 2025»; held) |
+| `mt:cftc-gl.2024.management-of-securities` | Guidelines on the application of the 12% VAT rate on the supply of management of securities | English (`en`) | `@orig` («Date: 12/03/2024»; held) |
+| `mt:cftc-gl.2024.sanitary-and-cancer-items` | Guidelines on the application of the 0% VAT rate on sanitary items used for female sanitary protection and certain medical items used to compensate and overcome cancer in humans | English (`en`) | `@orig` («Publication Date: 23/12/2024»; held) |
+| `mt:cftc-gl.2024.sea-transport-of-passengers` | Guidelines on the VAT exemption on other scheduled sea transport of passengers | English (`en`) | `@orig` («Date: 1st August 2024»); then `@2026-04-24` («Last Updated: 24th April 2026»; held) |
+| `mt:cftc-gl.2025.small-enterprises` | Guidelines in relation to the VAT rules applicable to small enterprises | English (`en`) | `@orig` («Date of publication: 7th April 2025»; held) |
+| `mt:cftc-gl.2025.sporting-facilities` | Guidelines on Item 11 of the Eighth Schedule to the Value Added Tax Act. | English (`en`) | `@orig` («Date: 22nd January 2025»; held) |
+| `mt:cftc-gl.2025.sports` | Guidelines on Item 5, Part Two of the Fifth Schedule to the VAT Act Sports | English (`en`) | `@orig` («Date: 21st January 2025»; held) |
+| `mt:cftc-gl.2025.trusts` | Guidelines – Trusts | English (`en`) | `@orig` («Date: 7th February 2025»; held) |
+| `mt:cftc-gl.2025.welfare-services` | Guidelines on Item 11(4), Part Two of the Fifth Schedule to the VAT Act – Welfare Services | English (`en`) | `@orig` («Date: 21st January 2025»; held) |
+| `mt:cftc-gl.2026.fiscal-receipt-exempt-sme` | Guidelines on Issuing a Fiscal Receipt using a Fiscal Cash Register as an Article 11 Exempt SME | English (`en`) | `@orig` («Date of Publication: 13/07/2026»; held) |
+| `mt:cftc-gl.2026.gambling` | Guidelines on Item 9 of Part Two of the Fifth Schedule to the Value Added Tax Act | English (`en`) | `@orig` («Date: 6th April 2026»; held) |
+| `mt:cftc-gl.2026.monthly-tax-periods` | Guideline on Applications for Monthly Tax Periods in Accordance with Regulation 4(1) of S.L. 406.02 | English (`en`) | `@orig` («Date of Publication: 27 July 2026»); then `@2026-09-10` («Last Updated: 10 September 2026»; held) |
+| `mt:cftc-gl.2026.public-lift` | Guidelines – Exemption on Passenger Transport Services by Means of a Public Lift | English (`en`) | `@orig` («Date: 2nd April 2026»; held) |
+| `mt:cftc-gl.2026.streamed-and-virtual-activities` | Guidelines on the place of supply of streamed and virtual activities | English (`en`) | `@orig` («Date: 07/04/2026»; held) |
+| `mt:cftc-gl.2026.transitory-measures` | Guidelines on Transitory Measures for Input and Output VAT Pursuant to a Change in the VAT Act in the VAT Treatment of a Supply | English (`en`) | `@orig` («Date: 30th September 2026»; held) |
+
 ## How a text prints a cite
 
 A Maltese text prints a cite in English or in Maltese. Upper or lower case does not matter, only the form.
@@ -286,10 +361,11 @@ name with no key.
 
 ## The kinds
 
-| Kind | Act | The key from the State's identifier |
+| Kind | Act | Its key |
 | --- | --- | --- |
 | `act` | Act | `eli/act/1998/23` → `mt:act.1998.23`; `eli/act/2026/3` → `mt:act.2026.3` |
 | `ln` | Legal Notice | `eli/ln/2012/89` → `mt:ln.2012.89`; `eli/ln/2026/75` → `mt:ln.2026.75` |
+| `cftc-gl` | Guidelines of the Commissioner for Tax and Customs (VAT Act, article 75(2); no number) | no identifier of the State: the year and a short name of its subject (the table of the guidelines) → `mt:cftc-gl.2025.small-enterprises`; `mt:cftc-gl.2015.electronically-supplied-services` |
 
 A new kind is put at the end of this table.
 
@@ -324,3 +400,4 @@ until a reader names the edition (LEXPIN-4-01).
 | v0 working draft | 12 December 2026 | Rule 3 of the MFSA Act as held is `mt:mfsa-rule-3@2023-03-13`, not `@2020-07-22`. Its revisions log lists a second version, «2.00 13 MARCH 2023», and the edition is the newest day it lists. The default language of the two Rules is English (`en`), the language of the texts held: no Maltese text of them is held. The opening says that a code cited by a name has a row. |
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
 | v0 working draft | 13 December 2026 | The codes of two more regulators, from their texts that the editor downloaded by hand: the Central Bank of Malta's directives, numbered with no year, are `mt:cbm-directive-` and the number (15 held, from `mt:cbm-directive-1` to `mt:cbm-directive-21`), and the Accountancy Board's directives are `mt:accountancy-board-directive-1` to `mt:accountancy-board-directive-7`. The Bank prints «CBM» for itself; the Board prints no short name, so its key writes the Board's name. Each code lists its editions: the day of issue is `@orig`, each day of amendment an edition. A directive that replaces one of the same number is a new edition of the same code, since the subject is the same: the Bank's Nos 1 and 6, the Board's Nos 1 to 4. No number held is used again for another subject. A text that prints a year and no day of its own (the Board's texts of 2016) has no edition that a reference can name yet. Their default language is English: the Bank's Act lets a directive be in English only, and the Board's Act makes the English text prevail. The Board's CPE Scheme and accreditation rules have no number and no key yet. The opening and the default language now speak of a regulator's codes, no longer of its Rules. Evidence: [`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes) and [`mt/registers/state-prints/`](../evidence.md#e-mt-registers-state-prints). |
+| v0 working draft | 18 December 2026 | The guidelines of the Commissioner for Tax and Customs, which the Value Added Tax Act gives the effect of regulations (article 75(2)), have the kind `cftc-gl`. A guideline prints no number, so its key is the year of the first day it prints and a short name of its subject (LEXPIN-4-08), and each of the 29 held has a row (`mt:cftc-gl.2025.small-enterprises`). A later «Updated» day is an edition (`mt:cftc-gl.2015.electronically-supplied-services@2026-04-07`). The default language is English for the 28 held in English only, and Maltese for the one printed in both languages, a Government Notice: the Constitution's article 74 makes the Maltese text of any law prevail, and its «law» includes «any instrument having the force of law» (article 124(1)). The kind's name comes from the «CfTC» the guidelines print. The table of kinds now heads its last column "Its key". Evidence: [`mt/tax-code/vat-act-cap-406-guidelines/`](../evidence.md#e-mt-tax-code-vat-act-cap-406-guidelines). |
