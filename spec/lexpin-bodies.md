@@ -15,7 +15,7 @@ towns and other local authorities are outside version 0 too, so their row never 
 This file is written from what exists: the lists on disk, the census of each jurisdiction and the register of
 LexPin. The editor makes it again from them, never by hand. To propose a change, open an issue (`CONTRIBUTING.md`).
 
-**Today: 23 of 28 censuses closed, 28 started. 206 of 942 bodies listed are done.**
+**Today: 23 of 28 censuses closed, 28 started. 207 of 942 bodies listed are done.**
 
 ## The areas
 
@@ -57,7 +57,7 @@ And **Other**: any further body whose documents a text on disk cites. Not needed
 | `dk` Denmark | 9 of 9 | 25 | 17 | 0 | 0 | 7 | 1 | 0 | no |
 | `ee` Estonia | 9 of 9 | 16 | 9 | 2 | 0 | 4 | 1 | 0 | no |
 | `fi` Finland | 9 of 9 | 26 | 16 | 0 | 0 | 9 | 1 | 0 | no |
-| `fr` France | 9 of 9 | 56 | 18 | 1 | 3 | 24 | 1 | 9 | no |
+| `fr` France | 9 of 9 | 56 | 17 | 1 | 3 | 24 | 1 | 10 | no |
 | `de` Germany | 9 of 9 | 76 | 61 | 0 | 2 | 12 | 1 | 0 | no |
 | `gr` Greece | 9 of 9 | 26 | 10 | 2 | 0 | 13 | 1 | 0 | no |
 | `hu` Hungary | 5 of 9 | 11 | 7 | 0 | 0 | 3 | 1 | 0 | no |
@@ -596,8 +596,8 @@ The closed lists:
 | Courts | la Cour d'appel financière | the Financial Court of Appeal | not named by a text on disk yet | left to ECLI |
 | Tax | la direction générale des finances publiques | the Directorate General of Public Finances (the tax administration) | Instruction (Bulletin officiel des finances publiques-impôts) (`fr:bofip-849`, named by a rule from an official list) | **done** |
 | Tax | la direction générale des douanes et droits indirects | the Directorate General of Customs and Excise | Instruction (Bulletin officiel des douanes) (`dgddi-bod`) | **done** |
-| Social security | la Caisse nationale de l'assurance maladie | the National Health Insurance Fund | not named by a text on disk yet | listed |
-| Social security | la Caisse nationale d'assurance vieillesse | the National Old-Age Insurance Fund | not named by a text on disk yet | listed |
+| Social security | la Caisse nationale de l'assurance maladie | the National Health Insurance Fund. Its circulaires have no kind yet (lexpin-master, 19 December 2026): as of 20 octobre 2026, the day its page of circulaires prints, the application that serves them is stopped for maintenance, and a copy is sent on request by e-mail. That is a closed service, not a rule of the body: the kind waits for a text held. | Circulaire (no kind) | listed |
+| Social security | la Caisse nationale d'assurance vieillesse | the National Old-Age Insurance Fund. Its circulaires to the pension funds: one series a year, keyed by the number, the year being the part that is the year of the circulaire's day, two digits as 19YY (lexpin-master, 19 December 2026). Each PDF held prints its «Référence», the number of its file name. The site's own page id is not the key, and its lettres ministérielles are not of this kind. | Circulaire (`cnav-circulaire`) | **done** |
 | Social security | la Caisse nationale des allocations familiales | the National Family Allowance Fund | Instruction au réseau (`cnaf-instruction`) | **done** |
 | Social security | la Caisse nationale de solidarité pour l'autonomie | the National Solidarity Fund for Autonomy | Décision du directeur (`cnsa-decision`) | **done** |
 | Social security | l'Agence centrale des organismes de sécurité sociale | the Central Agency of Social Security Bodies (it heads the network of the Urssaf, which collect the contributions). Its lettres circulaires to the Urssaf: one series a year, each keyed by the number it prints, a later text of one number with a hyphen (lexpin-master, 19 December 2026). All 2,027 that the Urssaf's own list counts print their number, each the one its file name gives; 15 were read by OCR. Its letters name it «Urssaf Caisse nationale - Acoss»; the kind keeps the code's name. | Lettre circulaire (`acoss-lettre-circulaire`) | **done** |

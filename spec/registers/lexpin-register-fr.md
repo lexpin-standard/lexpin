@@ -45,6 +45,7 @@ gives each text it publishes. A kind is the sort that this record gives, in smal
 | `bdf-circulaire` | none: a number of the Banque de France | «CIRCULAIRE 2026-11» → `fr:bdf-circulaire.2026.11` |
 | `bdf-decision` | none: a number of the Banque de France | «Décision n° 2026-10 du 20 novembre 2026» → `fr:bdf-decision.2026.10` |
 | `acoss-lettre-circulaire` | none: a number of the Agence centrale des organismes de sécurité sociale | «LETTRE CIRCULAIRE N° 2002-037» → `fr:acoss-lettre-circulaire.2002.37` |
+| `cnav-circulaire` | none: a number of the Caisse nationale d'assurance vieillesse | «Référence : 2026 – 38» → `fr:cnav-circulaire.2026.38` |
 
 In a row whose kind is a sort, each example is an act whose record is held. The records are in
 [`fr/registers/act-kinds/legi-kind-records-2026-11-08.json`](../evidence.md#e-fr-registers-act-kinds-legi-kind-records-2026-11-08-json), made from the DILA's open-data dump of
@@ -378,6 +379,71 @@ one kind in the table of kinds:
   no text that pdftotext can read (a scan, or a font with no map to its letters): the number of those 15 was read by
   OCR of the first page, and that text is held beside the PDFs, the tools and their versions named.
 - The held texts leave out the case handler that a letter names after «Affaire suivie par».
+
+The Caisse nationale d'assurance vieillesse (the CNAV) heads the pension funds of the régime général. The code gives it
+the task «De définir les orientations de la gestion de l'assurance retraite des travailleurs salariés et non-salariés,
+et d'en assurer la coordination» (article L222-1, 2°, of the Code de la sécurité sociale). It does so by its circulaires
+to the funds, numbered by year; the count starts again each year. It publishes them on its site «Législation de
+l'Assurance retraite». There is one kind in the table of kinds:
+
+- `cnav-circulaire`: the number, the year first. The PDF's first page prints «Référence : 2026 – 38» and «Date : 4
+  décembre 2026», the site's page «Circulaire n° 2007/15 du 1er février 2007», and the site's title «Circulaire Cnav
+  2026/38 du 04/12/2026». So the circulaire is `fr:cnav-circulaire.2026.38`, and 2007/15 is `fr:cnav-circulaire.2007.15`.
+- Until 1997 the site's titles put the count first and the year in two digits, «Circulaire Cnav 12/85 du 28/01/1985»;
+  in 2000 they print both orders, «Circulaire Cnav 23/2000 du 10/03/2000» and «Circulaire Cnav 2000/42 du
+  16/06/2000». The part that is the year of the day the title prints is the year, two digits as 19YY:
+  `fr:cnav-circulaire.1985.12`, `fr:cnav-circulaire.2000.23`. A title where neither part is that year gives no key and
+  is flagged.
+- The site's own id of a page («CR_CN_2007015_01022007») is not the key. The site's two lettres ministérielles are
+  letters of the ministry, not of this kind: they have no kind yet.
+- The editor saved 30 circulaires on 19 December 2026; the site's feed lists 38 and its interface's list of the latest
+  14. Together they are 53 circulaires, of 2025 and 2026; the 23 that the editor did not save were fetched once from the
+  feed's own address and are held beside the others. Every PDF prints a «Référence» that is the number its file name
+  gives, and every title the same number: the 53 keys are all different. One file name of the site prints 2025 in its
+  day (`circulaire_cnav_2026_05_06022025.pdf`), where the PDF and the title print 6 February 2026.
+- The site's search has no list of all its circulaires and no date filter, and answers at most 250 results. So a sweep
+  asked it for the texts in force holding one year as a word, 1970 to 2026, one year a request, on 19 December 2026,
+  and kept the titles «Circulaire Cnav …». It found 1,721 pages of circulaires, from «Circulaire Cnav 50/68 du
+  22/10/1968» on; the answers of 46 of the 57 years reached the cap, so the list is not whole. Every title of the feed
+  is among them. By the rule for the year, two titles give no key and are flagged:
+  «Circulaire Cnav 2006/7 du 21/01/2016» and «Circulaire Cnav 2001/72 du 18/01/2002». Four numbers have two pages of
+  one circulaire (a PDF and a page, or an annex). Five numbers have two titles with two days: 26/82, 48/82, 102/83,
+  95/88 and 45/99.
+- Each of these seven was settled from its own text, read from the site and held. The PDF of «2006/7» prints
+  «Référence: 2016-7» and «Date : 21 janvier 2016»: the title's year is a slip, and it is `fr:cnav-circulaire.2016.7`.
+  Each other one is a first text and a later text under the same number, which names the first: «Circulaire
+  rectificative n° 26/82 du 14 avril 1982», «Circulaire n° 48/82 (complémentaire) du 23 septembre 1982», «Circulaire
+  n° 102/83 (rectificative) du 26 octobre 1983», «Circulaire n° 95/88 du 3 août 1988» («complémentaire à la circulaire
+  n° 95/88 du 2 août 1988»), «Circulaire rectificative n° 45/99 du 12 novembre 1999» and «Circulaire n° 2001/72
+  rectificative du 18 janvier 2002» («Annule et remplace la circulaire 2001/72 du 5 décembre 2001»).
+- A later text under the same number is a new edition of the circulaire, not another act. LexPin v0 says so of a
+  document that is not law: «A text its body revises under the same number is a new edition of it. One issued under a
+  new number is another act.» (LEXPIN-5-03). So each number has one key; its first text is `@orig`, and the later text
+  is the edition of the day it prints for itself (LEXPIN-4-09): `fr:cnav-circulaire.1982.26@1982-04-14`,
+  `fr:cnav-circulaire.1982.48@1982-09-23`, `fr:cnav-circulaire.1983.102@1983-10-26`,
+  `fr:cnav-circulaire.1988.95@1988-08-03`, `fr:cnav-circulaire.1999.45@1999-11-12` and
+  `fr:cnav-circulaire.2001.72@2002-01-18`. The number's year is the year of the act's day, the day of its first text:
+  2001/72 is `fr:cnav-circulaire.2001.72`, and its title is no longer flagged. Its first text, of 5 December 2001, is
+  not held. This differs from the Banque de France's acts, which take their day as `extra` when two acts that do not
+  name each other print one number, and from the ACOSS's «/1», a new number and so another act.
+- A later text that states only a change or an addition holds some places of the circulaire only, so its entry names
+  the paths of those places (LEXPIN-5-02), where they can be named. 102/83 of 26 October 1983 says «la présente
+  circulaire annule et remplace le point 6 de la circulaire précitée», whose part «6 - Pensions de réversion
+  attribuées à compter du 1er avril 1983 -» it replaces: it holds `fr:cnav-circulaire.1983.102@1983-10-26/pnt_6`. A
+  numbered part of a body's guidance is a `pnt`, as in LexPin's own example of a point of a Commission guidance
+  document, `eu:ec-notes.2014.tbe@orig/pnt_5.5.2`. Its part on the limit of cumul is an addition with no place in the
+  first text. The two complémentaires are additions with no place in the first text, and 45/99 of 12 November 1999
+  changes one sentence of a paragraph that no number or heading names: none of the three holds a path.
+- Each text's first day is its issue day, as none states a day for its own force (LEXPIN-5-03), with one exception.
+  The rectificative of 26/82 says «Il convient donc de considérer la circulaire susvisée comme nulle et non avenue»: it
+  replaces the first text from that text's own first day. So `fr:cnav-circulaire.1982.26@orig` has no period, and
+  `fr:cnav-circulaire.1982.26@1982-04-14` takes its first day, 3 March 1982.
+
+The Caisse nationale de l'assurance maladie (the CNAM) gives out circulaires too. They have no kind yet: no circulaire
+of the CNAM is held. As of 20 octobre 2026, the day its page «Les circulaires de l’Assurance Maladie» prints, the
+page says: «Une opération de maintenance sur l’application des circulaires de l'Assurance Maladie nécessite l’arrêt
+temporaire de cette application.» A copy of a circulaire is sent on request by e-mail. That is a closed service, not a
+rule of the body: the kind waits for a text held. Evidence: [`fr/registers/cnam-circulaires/`](../evidence.md#e-fr-registers-cnam-circulaires).
 
 Codes cited by a name:
 
@@ -761,3 +827,6 @@ oil products:
 | v0 working draft | 19 December 2026 | Four kinds of a body for the prudential supervision and resolution authority: `acpr-instruction`, `acpr-decision`, `acpr-recommandation`, `acpr-position`. The ACPR numbers each text by year with a letter for the series; a decision keeps its letter, as two decisions of a year can share a count («Décision n° 2024-C-10» → `fr:acpr-decision.2024.c-10`). An act takes the number its body gives it, on the act or in the body's own later act: the two decisions of 12 April 2010 are n° 2010-10 and n° 2010-11 by the ACPR's later decisions; no later act of the AMF numbers its 8. A police measure is a decision in the same series. Its commission des sanctions is outside version 0; the Commission bancaire's 48 instructions, as the ACAM's 11 decisions, have no kind yet. Held against the 87 decisions the Journal officiel published and the 722 numbered pages of the ACPR's own list (557 with a key). |
 | v0 working draft | 19 December 2026 | Four kinds of a body for the central bank: `bdf-arrete`, `bdf-decision-reglementaire`, `bdf-circulaire`, `bdf-decision`. Four series of the Banque de France's Registre officiel number their acts by year and share their numbers, so each has its kind, read from the heading's words. A D.R. of the count before 2008, with no year, takes the year of its day (`fr:bdf-decision-reglementaire.2007.2267`). Where a body prints one number on two acts, each takes its month and day as `extra`, and the key with no day names neither (`fr:bdf-decision.2026.4.03-25`, `fr:bdf-decision.2026.4.04-16`). An act takes the number it prints, where its page title gives another. The Journal officiel's decisions of 1994 to 1997 join `bdf-decision`; its three with no number take the decree's form with no number. The délégations, the «Décisions» collection, the instructions of 1967 and an act of the Registre with no number have no kind yet: the Registre is the body's own list, not the State's legal database. Held against the Registre's 3,704 pages (385 with an act, 378 keys) and the Journal officiel's nine decisions. |
 | v0 working draft | 19 December 2026 | A kind of a body for the national body of the Urssaf: `acoss-lettre-circulaire`. The ACOSS numbers its lettres circulaires by year in one series; the key is the number at the letter's head, the count with no leading zero (`fr:acoss-lettre-circulaire.2002.37`), and a later text of one number writes its stroke as a hyphen (`fr:acoss-lettre-circulaire.2001.124-1`). A «LETTRE CIRCULAIRE RECTIFICATIVE» keeps its number, and the one «LETTRE COLLECTIVE» is of the same series. Held against the 2,027 letters that the Urssaf's own list counts: every one prints its number, the one its file name gives; 15 were read by OCR. |
+| v0 working draft | 19 December 2026 | A kind of a body for the national old-age insurance fund: `cnav-circulaire`. The CNAV numbers its circulaires by year; the key is the number, the year first (`fr:cnav-circulaire.2026.38`). A title of the site that puts the count first takes as its year the part that is the year of its day, two digits as 19YY (`fr:cnav-circulaire.1985.12`, `fr:cnav-circulaire.2000.23`). Held against the 53 circulaires of the editor, the site's feed and its list of the latest, each PDF's «Référence», and the titles of the site's search. |
+| v0 working draft | 19 December 2026 | The national health insurance fund's circulaires have no kind yet: as of 20 octobre 2026, the day its page prints, the application that serves them is stopped for maintenance, and no circulaire of the CNAM is held. |
+| v0 working draft | 19 December 2026 | The seven numbers of the CNAV that the titles left open are settled from their own texts. A later text under the same number, rectificative or complémentaire, is a new edition of the circulaire (LEXPIN-5-03): one key, the first text `@orig`, the later text the edition of its day (`fr:cnav-circulaire.1982.26@1982-04-14`); the number's year is that of its first text's day (`fr:cnav-circulaire.2001.72`). A later text that replaces one numbered part holds its path (`fr:cnav-circulaire.1983.102@1983-10-26/pnt_6`). «2006/7 du 21/01/2016» is `fr:cnav-circulaire.2016.7`, by its PDF's «Référence». |

@@ -1,6 +1,6 @@
 # LexPin register: Malta (`mt`)
 
-**Version:** v0 working draft, 18 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
+**Version:** v0 working draft, 19 December 2026 · **Status:** public working draft, open for comment · **Editor:** LJ (Tytle)
 
 ## The register for Malta
 
@@ -103,28 +103,52 @@ Some of the acts that the rule names, each with the title that the State's page 
 ## The codes of the regulators
 
 A regulator's rules are not acts in the State's list. The Malta Financial Services Authority Act lets the Authority
-issue and publish Rules (article 16(2)(a)). Each Rule says so: «This Rule is being issued in terms of Article
-16(2)(a) of the Act». Neither Rule held prints a number of a Legal Notice or an identifier of the State's list for
-itself. So each is a code cited by a name, like the codes of Ireland's regulators.
+issue and publish Rules (article 16(2)(a)). Rules 3, 4 and 5 say so: «This Rule is being issued in terms of Article
+16(2)(a) of the Act». Rules 1 and 2 say it in their own words: «The Foreign Currency Lending Rule ('the Rule') issued
+under the MFSA Act is being implemented pursuant to Article 16(2)(a) of the Act», and «The US Dollar Funding Rule
+(‘the Rule’) issued under the MFSA Act [CAP 330] is being implemented pursuant to Article 16(2)(a) of the Act». No Rule
+held prints a number of a Legal Notice or an identifier of the State's list for itself. So each is a code cited by a
+name, like the codes of Ireland's regulators.
 
-The two Rules held number themselves with no year: «RULE 3 OF THE MFSA ACT» and «RULE 4 OF THE MFSA ACT». Here a
-number with no year is a name, as a Chapter's is. So the key is `mfsa-rule-` followed by the number, under the title
-that the Rule prints. Evidence: [`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes).
+The Rules held number themselves: «MFSA RULE 1 of 2012», «MFSA RULE 2 of 2012», «RULE 3 OF THE MFSA ACT», «RULE 4 OF
+THE MFSA ACT» and «RULE 5 OF THE MFSA ACT». The Authority's own page of its Act lists them in one series with no year:
+«MFSA Rule 1 - Foreign Currency Lending Rule», «MFSA Rule 2 - US Dollar Funding», «MFSA Rule 3 - FinTech Regulatory
+Sandbox», «MFSA Rule 4 - Authorisations», «MFSA Rule 5 - Pan-European Personal Pension Product». So «of 2012» is not
+part of the name. Here a number with no year is a name, as a Chapter's is. So the key is `mfsa-rule-` followed by the
+number, under the title that the Rule prints, with no year. Evidence: [`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes).
 
-Each Rule held is in English, and no Maltese text of either is held. No text of a Rule prevails over another, so its
+Each Rule held is in English, and no Maltese text of any is held. No text of a Rule prevails over another, so its
 default language is the language of the text held, English (LEXPIN-5-07). A reference to a Rule writes the labels
 that the English text prints and names no `lang`.
 
 | LexPin | Code | Default language |
 | --- | --- | --- |
+| `mt:mfsa-rule-1` | MFSA Rule 1, Foreign Currency Lending | English (`en`) |
+| `mt:mfsa-rule-2` | MFSA Rule 2, US Dollar Funding | English (`en`) |
 | `mt:mfsa-rule-3` | Rule 3 of the MFSA Act, MFSA FinTech Regulatory Sandbox | English (`en`) |
 | `mt:mfsa-rule-4` | Rule 4 of the MFSA Act, Authorisations | English (`en`) |
+| `mt:mfsa-rule-5` | Rule 5 of the MFSA Act, Pan-European Personal Pension Product | English (`en`) |
 
-Each print lists its versions in a revisions log, each with a day. Its edition is the newest day that the log lists
-(LEXPIN-4-09). Rule 4 as held lists «1.00 30 June 2021 RULE 4 OF THE MFSA ACT ISSUED» and «1.01 02 July 2021
+Rules 3, 4 and 5 list their versions in a revisions log, each with a day. The edition of each is the newest day that
+the log lists (LEXPIN-4-09). Rule 4 as held lists «1.00 30 June 2021 RULE 4 OF THE MFSA ACT ISSUED» and «1.01 02 July 2021
 CORRECTED TYPOGRAPHICAL ERRORS»: it is `mt:mfsa-rule-4@2021-07-02`. Rule 3 as held lists «1.00 22 JULY 2020 RULE 3
 OF THE MFSA ACT ISSUED» and «2.00 13 MARCH 2023 UPDATED WITH VARIOUS CHANGES»: it is `mt:mfsa-rule-3@2023-03-13`.
-Each Rule's text as first issued is `@orig`, and neither of those texts is held.
+Rule 5 as held lists one version, «1.00 13 JULY 2022 RULE 5 OF THE MFSA ACT ISSUED»: it is the text as first issued,
+`mt:mfsa-rule-5@orig`. Rules 1 and 2 print no revisions log; each page foot prints its days. Rule 2's prints «Date of
+Issue: 21st December 2012» and no other day: it is `mt:mfsa-rule-2@orig`. Rule 1's prints «Date of Issue: 14th
+December 2012» and «Date of Last Revision: 11th March 2014», and its text cites «the Financial Conglomerates
+Regulations [L.N. 182 of 2013]», a text of a later year than its first issue: it is `mt:mfsa-rule-1@2014-03-11`. The
+first texts of Rules 1, 3 and 4 are their `@orig`, and none of them is held.
+
+The first day of each (LEXPIN-5-03). Rules 1 and 2 each say «This Rule shall come into force on 1st January 2013.»: the
+first day of each `@orig` is 1 January 2013, not its Date of Issue. Rule 1 as held prints no day from which its
+revision applies, so the first day of `mt:mfsa-rule-1@2014-03-11` is the day it states, 11 March 2014. Rule 5 says
+«This Rule will be applicable from the date of publication.» The Authority's circular of the Rule prints «13 July
+2022» for itself, and no other day, and says «The MFSA Rule on the Pan European Personal Pension Product will be
+published on the MFSA website together with this circular and will come into force on the date of publication of the
+said circular.» So the first day of `mt:mfsa-rule-5@orig` is 13 July 2022: the day the circular prints for itself,
+taken as its publication day because it states no other. A second, weaker witness: the addresses of the Rule and of
+the circular sit in the Authority's upload folder of 2022/07.
 
 The Central Bank of Malta issues directives under its Act, which defines one: «''directive'' means a directive issued
 by the Bank under this Act». No directive held prints a number of a Legal Notice or an identifier of the State's list
@@ -401,3 +425,4 @@ until a reader names the edition (LEXPIN-4-01).
 | v0 working draft | 13 December 2026 | The register is rewritten in plain language: long sentences split, plain words, repeats cut. Words only: no rule, key, example, evidence path, quote, number or rule word changed. |
 | v0 working draft | 13 December 2026 | The codes of two more regulators, from their texts that the editor downloaded by hand: the Central Bank of Malta's directives, numbered with no year, are `mt:cbm-directive-` and the number (15 held, from `mt:cbm-directive-1` to `mt:cbm-directive-21`), and the Accountancy Board's directives are `mt:accountancy-board-directive-1` to `mt:accountancy-board-directive-7`. The Bank prints «CBM» for itself; the Board prints no short name, so its key writes the Board's name. Each code lists its editions: the day of issue is `@orig`, each day of amendment an edition. A directive that replaces one of the same number is a new edition of the same code, since the subject is the same: the Bank's Nos 1 and 6, the Board's Nos 1 to 4. No number held is used again for another subject. A text that prints a year and no day of its own (the Board's texts of 2016) has no edition that a reference can name yet. Their default language is English: the Bank's Act lets a directive be in English only, and the Board's Act makes the English text prevail. The Board's CPE Scheme and accreditation rules have no number and no key yet. The opening and the default language now speak of a regulator's codes, no longer of its Rules. Evidence: [`mt/registers/regulator-codes/`](../evidence.md#e-mt-registers-regulator-codes) and [`mt/registers/state-prints/`](../evidence.md#e-mt-registers-state-prints). |
 | v0 working draft | 18 December 2026 | The guidelines of the Commissioner for Tax and Customs, which the Value Added Tax Act gives the effect of regulations (article 75(2)), have the kind `cftc-gl`. A guideline prints no number, so its key is the year of the first day it prints and a short name of its subject (LEXPIN-4-08), and each of the 29 held has a row (`mt:cftc-gl.2025.small-enterprises`). A later «Updated» day is an edition (`mt:cftc-gl.2015.electronically-supplied-services@2026-04-07`). The default language is English for the 28 held in English only, and Maltese for the one printed in both languages, a Government Notice: the Constitution's article 74 makes the Maltese text of any law prevail, and its «law» includes «any instrument having the force of law» (article 124(1)). The kind's name comes from the «CfTC» the guidelines print. The table of kinds now heads its last column "Its key". Evidence: [`mt/tax-code/vat-act-cap-406-guidelines/`](../evidence.md#e-mt-tax-code-vat-act-cap-406-guidelines). |
+| v0 working draft | 19 December 2026 | Three more Rules of the Malta Financial Services Authority, from the editor's downloads: `mt:mfsa-rule-1`, `mt:mfsa-rule-2` and `mt:mfsa-rule-5`. Rules 1 and 2 print «of 2012» after their number; the Authority's page lists all five in one series with no year, so the year is not part of the name. Rule 1 as held is `mt:mfsa-rule-1@2014-03-11` («Date of Last Revision: 11th March 2014»); Rules 2 and 5 as held are their `@orig`. Rules 1 and 2 come into force on 1 January 2013 by their own words; Rule 5 on 13 July 2022, the day of the Authority's circular that puts it in force. |
